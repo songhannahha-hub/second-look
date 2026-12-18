@@ -25,7 +25,7 @@ def ok(name: str, cond: bool) -> None:
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=shutil.which("chromium") or shutil.which("google-chrome"), args=["--no-sandbox"])
+    b = p.chromium.launch(executable_path=shutil.which("chromium") or shutil.which("google-chrome") or p.chromium.executable_path, args=["--no-sandbox"])
     pg = b.new_page(viewport={"width": 1360, "height": 1000})
     pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     pg.on("pageerror", lambda e: errors.append(str(e)))

@@ -1,12 +1,30 @@
-name: offline tests
+name: Offline verification
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
-        with: { python-version: "3.13" }
+        with:
+          python-version: ${{ matrix.python }}
       - run: make setup
       - run: make kit-checks
       - run: make test
+      - if: matrix.python == '3.12'
+        run: |
+          .venv/bin/python -m pip install playwright
+          .venv/bin/python -m playwright install --with-deps chromium
+          .venv/bin/python -m secondlook serve &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --retry 10 --retry-connrefused http://127.0.0.1:8000/api/session >/dev/null
+          .venv/bin/python scripts/browser_check.py
