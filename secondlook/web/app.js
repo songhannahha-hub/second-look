@@ -70,18 +70,28 @@ function markText(text, spans) {
   for (const [a, b] of at) { if (b <= pos) continue; const s = Math.max(a, pos); out.push(text.slice(pos, s), h("mark", {}, text.slice(s, b))); pos = b; }
   return [...out, text.slice(pos)];
 }
+const glosses = new Map([
+  ["120 bộ nha bé. Đợt rồi giao 2 lần chị chạy qua chạy lại đuối luôn á", "120 packs, please. Running back and forth for two deliveries last time wore me out."],
+  ["Nếu gom 1 chuyến không kịp thì em cho đi 2 đợt được không chị?", "If we can’t combine everything in time, can we send it in two trips?"],
+  ["Để chị hỏi nhỏ bên kho cái đã", "Let me check with our warehouse colleague first."],
+  ["Dạ, em chờ chị", "Sure, I’ll wait for you."]
+]);
 function renderChat() {
   const { thread } = state.view.decision;
   $("card").textContent = `Order card: style ${thread.card.style}, size ${thread.card.size}. Mixed three-pack, one black, one navy, one grey.`;
   const d0 = state.view.decision, e = d0.extraction;
   $("qty").value = e.packs ?? "";
+  $("jump").textContent = ACTIONS[d0.action][1] + " ↓";
   $("summary").replaceChildren(h("strong", {}, e.packs == null ? "Quantity unresolved" : packs(e.packs)),
     h("span", {}, "Delivery · " + RECEIPT[e.receipt]));
   const authority = {buyer:"Buyer instruction", sales:"Staff · cannot grant permission", signed_po:"Signed PO · binding", warehouse:"Warehouse · internal",other_order:"Other order · excluded"};
+  $("translate").hidden = !thread.messages.some(m=>glosses.has(m.text));
+  $("translate").onclick = () => { state.english=!state.english; renderChat(); $("translate").focus(); };
+  $("translate").textContent = state.english ? "Hide English" : "Show English";
   const lit = state.lit ?? [];
   $("messages").replaceChildren(...thread.messages.map((m) => {
     const spans = lit.filter((s) => s.message_id === m.id).map((s) => s.quote);
-    return h("li", { class: `msg ${m.role}${spans.length ? " lit" : ""}`, id: `msg-${m.id}` }, h("span", { class: "who" }, m.id + "  /  " + authority[m.role], e.superseded.some(x=>x.old.message_id===m.id) ? " · Earlier instruction revised" : ""), h("span", { lang: m.role === "signed_po" ? "en" : "vi" }, markText(m.text, spans)));
+    return h("li", { class: `msg ${m.role}${spans.length ? " lit" : ""}`, id: `msg-${m.id}` }, h("span", { class: "who" }, m.id + "  /  " + authority[m.role], e.superseded.some(x=>x.old.message_id===m.id) ? " · Earlier instruction revised" : ""), h("span", { lang: m.role === "signed_po" ? "en" : "vi" }, markText(m.text, spans)), state.english && glosses.has(m.text) && h("p",{class:"soft"},glosses.get(m.text)));
   }));
   const d = state.view.decision, split = d.options.find((o) => o.plan.kind === "two_drops")?.plan;
   const ask = d.draft?.to === "buyer" && d.action === "ask_delivery" ? d.draft.text : null;
@@ -103,8 +113,9 @@ function renderChat() {
 const group = {primary:"Fulfill", consolidate:"Fulfill", two_drops:"Fulfill", verify_transfer:"Verify", ask_delivery:"Clarify", ask_unit:"Clarify", review_po:"Escalate", human_review:"Escalate", defer:"Defer", cancel:"Close", quote:"Quote"};
 for(const g of new Set(Object.values(group))) $("filter").append(h("option",{value:g},g));
 function queue(){
+  if (!state.session?.examples[0]?.action) return;
   const q=$("search").value.trim().toLowerCase(), f=$("filter").value;
-  const rows=state.session.examples.filter(x=>[x.id,x.card.style,x.first].join(" ").toLowerCase().includes(q) && (!f || group[x.action]===f));
+  const rows=state.session.examples.map(x=>x.id===state.id ? {...x,action:state.view.decision.action} : x).filter(x=>[x.id,x.card.style,x.first].join(" ").toLowerCase().includes(q) && (!f || group[x.action]===f));
   $("items").replaceChildren(...rows.map(x=>h("button",{class:"ticket","aria-current":String(x.id===state.id),onclick:()=>selectCase(x.id)},
     h("strong",{},x.id+" · "+x.card.size), h("span",{class:ACTIONS[x.action][0]},group[x.action]),h("small",{lang:"vi"},x.first))));
   if(!rows.length) $("items").textContent="No matches. Clear search or change the filter.";
@@ -303,7 +314,10 @@ function metrics(t){
     grid.replaceChildren(...Object.entries(t.fields_correct).map(([key,fields])=>{
       const v=t.results[key+"/"+policy.value], latency=t.latency[key];
       const bar=(label,value,max)=>h("div",{},label+" · "+value+"/"+max,h("progress",{value,max,"aria-label":label}));
-      return h("article",{},h("h2",{},READER[key]??key),bar("Next action",v.correct_action,v.scenarios),
+      const usage=t.models?.[key];
+      const cost=usage?.usd!=null && v.conversations_all_correct ? "$"+(usage.usd/v.conversations_all_correct).toFixed(5) : "unknown";
+      return h("article",{},h("h2",{},READER[key]??key),
+        usage && h("small",{},usage.input_tokens+" in / "+usage.output_tokens+" out · "+v.model_errors+" scenario errors · "+cost+" per all-four success"),bar("Next action",v.correct_action,v.scenarios),
         bar("All four right",v.conversations_all_correct,v.conversations),bar("Quantity",fields.packs,v.conversations),
         bar("Delivery permission",fields.receipt,v.conversations),
         h("strong",{},v.wrong_commitments+" wrong proposals / "+v.plans_proposed),
@@ -342,12 +356,12 @@ async function renderResults() {
   root.replaceChildren(...[
     h("h1", {}, "When should the system ask?"),
     metrics(t),
-    h("p",{}, "Claude Haiku, Sonnet and Opus · pending independent runs. Tokens and cost per correct resolution are unmeasured."),
+    !t.models && h("p",{}, "Claude Haiku, Sonnet and Opus · pending independent runs. Tokens and cost per correct resolution are unmeasured."),
     h("p", {}, `${t.conversations} test conversations, each under four stock situations. That is ${n} scenarios but only ${t.conversations} independent samples of language. Everything is synthetic, and no native speaker has checked the labels.`),
     h("p", {}, `With every conversation read perfectly, asking whenever permission is missing sends ${r["answer_key/ask_if_missing"].unnecessary_questions} needless questions to buyers. Asking only when the answer matters sends ${oa("answer_key").unnecessary_questions}, and still asks all ${oa("answer_key").necessary_questions} that count. That saving comes from ordinary code, not from a model.`),
     gallery(await api("/web/errors.json")),
     h("div", {}, h("h2", {}, "Test conversations"), table(t)),
-    Object.keys(r).some((k) => k.startsWith("claude/")) ? null : h("p", {}, h("strong", {}, "Claude has not been run. "), "There are no Claude numbers here because no paid request has been authorized. See the README for the command."),
+    t.models ? null : h("p", {}, h("strong", {}, "Claude has not been run. "), "There are no Claude numbers here because no paid request has been authorized. See the README for the command."),
     h("div", {}, h("h2", {}, "What to distrust"), h("ul", { style: "padding-left:1.2rem;max-width:68ch" },
       h("li", {}, "The supplied SQL contains 11 phrases that match only test conversations, which raises a contamination concern."),
       h("li", {}, "Whoever wrote the new rules had read that SQL. With those phrases removed, the rules score lower. This sensitivity check cannot establish a clean score or intent."),

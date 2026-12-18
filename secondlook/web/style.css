@@ -198,3 +198,6 @@ input,button,select,textarea{border-color:#afc2c7;border-radius:6px}
  .compose select{flex:1}
  .bar button{padding:.35rem;font-size:12px}
 }
+#translate{justify-self:start;font-size:13px}
+#translate[hidden],#jump{display:none}
+@media(max-width:860px){#jump{display:block;color:var(--pen);font-weight:600}}

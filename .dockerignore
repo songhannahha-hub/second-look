@@ -1,0 +1,10 @@
+**
+!requirements-app.txt
+!secondlook/
+!secondlook/**
+**/__pycache__/
+!cases/demo.jsonl
+!cases/dev.jsonl
+!mini/*.parquet
+!conversation_baseline.sql
+!reports/results/**

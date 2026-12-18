@@ -97,3 +97,24 @@ def test_gallery_is_development_only(web):
     dev = {x["id"] for x in web.get("/api/session").json()["examples"] if x["split"] == "dev"}
     assert len(data) == 19
     assert all(x["thread"] in dev and x["observed"] != x["expected"] for x in data)
+
+
+def test_model_reports_keep_separate_fields(tmp_path, monkeypatch, web):
+    import json
+    from secondlook import api
+    root = tmp_path / "reports/results"
+    for i in range(3):
+        folder = root / ("test" if not i else f"test-claude-{i}")
+        folder.mkdir(parents=True)
+        meta = {"created": "mock", "conversations": 1, "scenarios": 4,
+                "claude": {"model": f"mock-{i}", "prompt_and_schema": "same"} if i else None}
+        (folder / "manifest.json").write_text(json.dumps(meta))
+        rd = "claude" if i else "sql"
+        data = {"results": {rd+"/outcome_aware": {}}, "usage": {"requests": 1},
+                "fields_correct": {rd: {"packs": i}}, "latency": {}}
+        (folder / "scores.json").write_text(json.dumps(data))
+    monkeypatch.setattr(api, "ROOT", tmp_path)
+    test = web.get("/api/results").json()["test"]
+    assert len(test["models"]) == 2
+    assert len(test["results"]) == 3
+    assert test["fields_correct"]["mock-2 · same"]["packs"] == 2

@@ -47,6 +47,9 @@ with sync_playwright() as p:
         pg.locator(f"label:has(input[name=transfer][value={v}])").click()
 
     ok("opens on T02 with a confirmed transfer", title("Combine both hubs"))
+    pg.locator("#translate").click()
+    ok("English glosses preserve Vietnamese", "wore me out" in pg.inner_text("#messages") and "đuối" in pg.inner_text("#messages"))
+    pg.locator("#translate").click()
     pg.get_by_role("button", name="Reset").click(); note("Reset")  # noqa: E702
     transfer("pending"); ok("pending goes to dispatch", title("Check the transfer"))  # noqa: E702
     transfer("closed"); ok("closed asks the buyer", title("Ask the buyer about two"))  # noqa: E702

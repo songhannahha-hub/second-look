@@ -9,3 +9,9 @@ runs/
 private/
 # Working briefs. They contain personal context, so they stay out of the public repo.
 CLAUDE_BUILD.md
+.env.*
+!.env.example
+*.sqlite*
+*.db
+*.pem
+*.key

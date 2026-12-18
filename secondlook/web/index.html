@@ -23,7 +23,7 @@
     <h2>Investigations</h2>
     <input id="search" type="search" aria-label="Search investigations" placeholder="Search order or text">
     <select id="filter" aria-label="Filter by decision"><option value="">All decisions</option></select>
-    <p class="soft">Rules · Original conditions</p>
+    <p class="soft">Active decision · Others at default</p>
     <div id="items"></div>
   </aside>
   <section class="chat" aria-label="Conversation">
@@ -40,8 +40,10 @@
       <label>Buyer's first message <textarea id="new-text" rows="2" required></textarea></label>
       <div class="row"><button class="primary">Start</button><button type="button" id="new-cancel" class="quiet">Cancel</button></div>
     </form>
+    <a id="jump" href="#decision"></a>
     <div id="card" class="card"></div>
     <div id="summary"></div>
+    <button type="button" class="quiet" hidden id="translate">Show English</button>
     <ol id="messages" class="messages"></ol>
     <form id="quantity" class="row">
       <label>Revise packs <input id="qty" type="number" required min="1" max="9999"></label>

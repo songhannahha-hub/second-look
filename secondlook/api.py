@@ -57,14 +57,14 @@ class Competing(Record):
     idempotency_key: str = Field(min_length=1, max_length=80)
 
 
-def create_app(db: str | Path | None = None, scale: Scale | None = None, claude_http: Any = None) -> FastAPI:
+def create_app(db: str | Path | None = None, scale: Scale | None = None, claude_http: Any = None, *, demo_host: str | None = None) -> FastAPI:
     app = FastAPI(title="Second Look", version=__version__, docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
     # Local tool: refuse other host names so a web page cannot reach it by DNS tricks.
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=[demo_host] if demo_host else ["127.0.0.1", "localhost", "testserver"])
 
     readers: dict[str, Any] = {"rules": rules.extract, "sql": sql_baseline.extract}
     claude = None
-    if os.environ.get("SECOND_LOOK_LIVE") == "1" and os.environ.get("ANTHROPIC_API_KEY"):
+    if not demo_host and os.environ.get("SECOND_LOOK_LIVE") == "1" and os.environ.get("ANTHROPIC_API_KEY"):
         from .extract.claude import ClaudeExtractor
 
         claude = ClaudeExtractor(max_requests=int(os.environ.get("SECOND_LOOK_MAX_REQUESTS", "5")),
@@ -183,7 +183,16 @@ def create_app(db: str | Path | None = None, scale: Scale | None = None, claude_
                 if split not in out:
                     out[split] = {**score, **{k: man[k] for k in ("created", "conversations", "scenarios")}}
                 else:
-                    out[split]["results"] |= {k: v for k, v in score["results"].items() if not k.startswith("answer_key")}
+                    if not man.get("claude"):
+                        continue
+                    meta = man["claude"]
+                    name = meta["model"] + " · " + meta["prompt_and_schema"][:8]
+                    dest = out[split]
+                    dest.setdefault("models", {})[name] = score["usage"]
+                    dest["fields_correct"][name] = score["fields_correct"]["claude"]
+                    dest["latency"][name] = score["latency"].get("claude")
+                    dest["results"].update({k.replace("claude/", name + "/", 1): v
+                                            for k, v in score["results"].items() if k.startswith("claude/")})
         return out
 
     @app.get("/")
