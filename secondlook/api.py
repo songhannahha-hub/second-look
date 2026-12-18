@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import os
+from functools import lru_cache
+from uuid import uuid4
 from pathlib import Path
 from typing import Any
 
@@ -20,7 +22,7 @@ from .domain import Message, OrderThread, ProductCard, Record, Role, Situation
 from .extract import rules, sql_baseline
 from .policy import ClarificationPolicy, World, blocked
 from .sandbox import Refused, Sandbox, approval_token
-from .service import Decision
+from .service import Decision, review
 
 WEB = Path(__file__).parent / "web"
 START = Situation(transfer="confirmed")
@@ -80,6 +82,13 @@ def create_app(db: str | Path | None = None, scale: Scale | None = None, claude_
     async def unknown(_: Request, e: UnknownProduct) -> JSONResponse:
         return JSONResponse({"code": "UNKNOWN_PRODUCT", "message": str(e)}, 422)
 
+    @app.get("/api/queue")
+    @lru_cache(maxsize=1)
+    def queue() -> list[dict]:
+        """Initial snapshots, independent of draft edits or holds."""
+        return [{"id": k, "action": review(t, START, box.inventory, rules.extract(t), "rules").action}
+                for k, (_, t) in examples().items()]
+
     @app.get("/api/session")
     def session() -> dict[str, Any]:
         return {
@@ -99,7 +108,7 @@ def create_app(db: str | Path | None = None, scale: Scale | None = None, claude_
         if not body.card or not body.text or not body.text.strip():
             raise Refused("INCOMPLETE", "Enter the buyer's first message and choose a product.")
         box.inventory.capacity(body.card)  # rejects unknown products before saving
-        n = box.db.execute("SELECT count(*) FROM case_state WHERE case_id LIKE 'new-%'").fetchone()[0] + 1
+        n = uuid4().hex[:12]
         box.open_case(f"new-{n}", OrderThread(card=body.card, messages=(Message(id="m1", role="buyer", text=body.text),)), START)
         return {"case_id": f"new-{n}"}
 
@@ -113,6 +122,13 @@ def create_app(db: str | Path | None = None, scale: Scale | None = None, claude_
                 return JSONResponse({"code": "CLAUDE_FAILED", "message": f"Claude did not return a usable reading: {e}"}, 502)
             raise
         version, thread, _ = box.case(case_id)
+        alternatives = []
+        held = box.other_holds(thread.card, case_id)
+        for status, extra in [("confirmed", 0), ("pending", 0), ("closed", 0), ("closed", 20)]:
+            situation = Situation(transfer=status, extra_hold_hub2=extra)
+            alt = review(d.thread, situation, box.inventory, d.extraction, reader, policy, held)
+            alternatives.append({"situation": situation, "action": alt.action,
+                                 "available": alt.capacity.hub1 + alt.capacity.hub2})
         compare = []
         combos = [("sql", "outcome_aware"), *((r, p) for r in ("rules", reader) for p in ("ask_if_missing", "ask_if_short", "outcome_aware"))]
         for r, p in dict.fromkeys(combos):
@@ -121,7 +137,7 @@ def create_app(db: str | Path | None = None, scale: Scale | None = None, claude_
         return {
             "case_id": case_id, "version": version, "decision": d.model_dump(mode="json"), "binding": d.binding,
             "token": approval_token(d), "hold": box.active_hold(case_id), "other_holds": box.other_holds(thread.card, case_id),
-            "compare": compare, "answers": _answers(d), "events": box.events(case_id)[-30:],
+            "alternatives": alternatives, "compare": compare, "answers": _answers(d), "events": box.events(case_id)[-30:],
         }  # fmt: skip
 
     @app.post("/api/cases/{case_id}/messages")

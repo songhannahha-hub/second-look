@@ -10,8 +10,8 @@
 <body>
 <a class="skip" href="#decision">Skip to the decision</a>
 <header class="bar">
-  <strong class="name">Second Look</strong>
-  <span class="sandbox">Synthetic orders. Local sandbox. Nothing is sent to anyone.</span>
+  <strong class="name"><svg aria-hidden="true" viewBox="0 0 32 26" width="32" height="26"><g fill="none" stroke-width="3"><circle cx="11" cy="13" r="9" stroke="#65dfcb"/><circle cx="21" cy="13" r="9" stroke="white"/></g></svg>Second Look</strong>
+  <span class="sandbox">Sandbox · Synthetic orders · No messages sent</span>
   <nav aria-label="Views">
     <button type="button" id="tab-desk" aria-pressed="true">Order desk</button>
     <button type="button" id="tab-results" aria-pressed="false">Test results</button>
@@ -19,6 +19,13 @@
 </header>
 <div id="notice" role="status" aria-live="polite"></div>
 <main id="desk" class="desk">
+  <aside id="queue" aria-label="Investigations">
+    <h2>Investigations</h2>
+    <input id="search" type="search" aria-label="Search investigations" placeholder="Search order or text">
+    <select id="filter" aria-label="Filter by decision"><option value="">All decisions</option></select>
+    <p class="soft">Rules · Original conditions</p>
+    <div id="items"></div>
+  </aside>
   <section class="chat" aria-label="Conversation">
     <div class="pick">
       <label for="example">Conversation</label>
@@ -34,8 +41,14 @@
       <div class="row"><button class="primary">Start</button><button type="button" id="new-cancel" class="quiet">Cancel</button></div>
     </form>
     <div id="card" class="card"></div>
+    <div id="summary"></div>
     <ol id="messages" class="messages"></ol>
+    <form id="quantity" class="row">
+      <label>Revise packs <input id="qty" type="number" required min="1" max="9999"></label>
+      <button>Append correction</button>
+    </form>
     <form id="compose" class="compose">
+      <strong>Try a reply</strong>
       <div class="quick" id="quick" aria-label="Example replies"></div>
       <div class="row">
         <label class="sr" for="role">Who is writing</label>

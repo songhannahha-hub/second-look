@@ -4,6 +4,7 @@ Optional: needs `pip install playwright` and a local Chrome. Start the app first
 (make demo), then: python scripts/browser_check.py http://127.0.0.1:8000
 """
 
+import shutil
 import sys
 from pathlib import Path
 
@@ -24,7 +25,7 @@ def ok(name: str, cond: bool) -> None:
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch(channel="chrome", args=["--no-sandbox"])
+    b = p.chromium.launch(executable_path=shutil.which("chromium") or shutil.which("google-chrome"), args=["--no-sandbox"])
     pg = b.new_page(viewport={"width": 1360, "height": 1000})
     pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
     pg.on("pageerror", lambda e: errors.append(str(e)))
@@ -86,12 +87,41 @@ with sync_playwright() as p:
     pg.screenshot(path=IMG / "results.png", full_page=True)
     ok("results show denominators", "/104" in pg.inner_text("#results"))
 
+    pg.locator(".gallery select").select_option(index=1)
+    ok("development cases switch", pg.locator(".gallery select").input_value()=="1")
+    pg.get_by_label("Routing policy", exact=True).select_option("ask_if_missing")
+    ok("routing comparison recomputes", "57/104" in pg.inner_text(".metricGrid"))
+    pg.locator("#tab-desk").click()
+    pg.locator("#search").fill("T02")
+    pg.locator(".ticket").first.click()
+    pg.wait_for_function("document.querySelector('#example').value==='T02'")
+    pg.locator("#search").fill("")
+    pg.select_option("#filter","Clarify")
+    ok("decision filter", pg.locator(".ticket span").count()>0 and set(pg.locator(".ticket span").all_text_contents())=={"Clarify"})
+    pg.select_option("#filter","")
+    pg.get_by_role("button", name="Reset").click()
+    note("Reset")
+    for i, label in enumerate(["Combine both hubs","Check the transfer","Ask the buyer about two","Don't promise"]):
+        pg.locator(".rail button").nth(i).click()
+        ok("preset "+str(i),title(label))
+    pg.fill("#qty","65")
+    pg.locator("#quantity button").click()
+    ok("quantity correction",title("Send it all from hub 1") and "65 packs" in pg.inner_text("#summary"))
+    pg.get_by_role("button", name="Reset").click()
+    ok("reset restores 120",title("Combine both hubs") and "120 packs" in pg.inner_text("#summary"))
+    pg.locator(".rail button").nth(2).click()
+    title("Ask the buyer about two")
+    pg.get_by_text("Require one delivery (PO)").click()
+    ok("signed restriction",title("Don't promise"))
+    pg.get_by_role("button", name="Reset").click()
+    note("Reset")
+
     k = b.new_page(viewport={"width": 1360, "height": 900}); k.goto(URL); k.wait_for_selector(".act h1")  # noqa: E702
     k.keyboard.press("Tab"); ok("first Tab reaches the skip link", k.evaluate("document.activeElement.className") == "skip")  # noqa: E702
     k.locator("input[name=transfer]:checked").focus(); k.keyboard.press("ArrowRight")  # noqa: E702
     k.wait_for_function("document.querySelector('.act h1').textContent.includes('dispatch')")
     ok("arrow keys change the transfer and keep focus", k.evaluate("document.activeElement.value") == "pending")
-    for w in (390, 320):
+    for w in (1440, 1280, 1024, 390, 320):
         m = b.new_page(viewport={"width": w, "height": 844}); m.goto(URL); m.wait_for_selector(".act h1")  # noqa: E702
         ok(f"no sideways scroll at {w}px", m.evaluate("document.documentElement.scrollWidth") <= w)
         if w == 390:

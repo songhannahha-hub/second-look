@@ -37,7 +37,7 @@ const ACTIONS = {
   human_review: ["stop", "Read this one yourself"],
 };
 const ROLE = { buyer: "Buyer", sales: "Our sales staff", signed_po: "Signed purchase order", warehouse: "Warehouse", other_order: "Message about another order" };
-const READER = { rules: "Rules", sql: "Supplied SQL", claude: "Claude", answer_key: "Perfect reader", rules_no_leaks: "Rules, leaked phrases removed" };
+const READER = { rules: "Rules", sql: "Supplied SQL", claude: "Claude", answer_key: "Perfect reader", rules_no_leaks: "Rules, flagged phrases removed" };
 const POLICY = { ask_if_missing: "Ask whenever permission is missing", ask_if_short: "Ask if hub 1 is short", outcome_aware: "Ask only if the answer matters" };
 const RECEIPT = { one: "One delivery", many: "More than one is fine", primary: "Hub 1 stock only", unknown: "Not agreed" };
 const GATE = { ok: "A live order", cancel: "Withdrawn", check: "Only asking", unit: "Unit not settled", conflict: "Breaks the signed order" };
@@ -73,10 +73,15 @@ function markText(text, spans) {
 function renderChat() {
   const { thread } = state.view.decision;
   $("card").textContent = `Order card: style ${thread.card.style}, size ${thread.card.size}. Mixed three-pack, one black, one navy, one grey.`;
+  const d0 = state.view.decision, e = d0.extraction;
+  $("qty").value = e.packs ?? "";
+  $("summary").replaceChildren(h("strong", {}, e.packs == null ? "Quantity unresolved" : packs(e.packs)),
+    h("span", {}, "Delivery · " + RECEIPT[e.receipt]));
+  const authority = {buyer:"Buyer instruction", sales:"Staff · cannot grant permission", signed_po:"Signed PO · binding", warehouse:"Warehouse · internal",other_order:"Other order · excluded"};
   const lit = state.lit ?? [];
   $("messages").replaceChildren(...thread.messages.map((m) => {
     const spans = lit.filter((s) => s.message_id === m.id).map((s) => s.quote);
-    return h("li", { class: `msg ${m.role}${spans.length ? " lit" : ""}`, id: `msg-${m.id}` }, h("span", { class: "who" }, ROLE[m.role]), h("span", { lang: m.role === "signed_po" ? "en" : "vi" }, markText(m.text, spans)));
+    return h("li", { class: `msg ${m.role}${spans.length ? " lit" : ""}`, id: `msg-${m.id}` }, h("span", { class: "who" }, m.id + "  /  " + authority[m.role], e.superseded.some(x=>x.old.message_id===m.id) ? " · Earlier instruction revised" : ""), h("span", { lang: m.role === "signed_po" ? "en" : "vi" }, markText(m.text, spans)));
   }));
   const d = state.view.decision, split = d.options.find((o) => o.plan.kind === "two_drops")?.plan;
   const ask = d.draft?.to === "buyer" && d.action === "ask_delivery" ? d.draft.text : null;
@@ -84,6 +89,7 @@ function renderChat() {
     ["Buyer agrees to two trips", [ask && ["sales", ask], ["buyer", ask ? "Ừ được em" : "Giao 2 chuyến cũng được nha em"]]],
     ["Buyer refuses", [ask && ["sales", ask], ["buyer", ask ? "Không em, một chuyến thôi" : "Giao một chuyến thôi nha em"]]],
     ["Buyer cuts the order to 70", [["buyer", "Thôi lấy 70 bộ thôi em"]]],
+    ["Require one delivery (PO)", [["signed_po","Single delivery required. No partial shipments."]]],
     ["Sales claims approval", [["sales", "Khách duyệt 2 chuyến rồi nha"]]],
   ];
   $("quick").replaceChildren(...quick.map(([label, turns]) => h("button", { type: "button", onclick: () => attempt(async () => {
@@ -93,6 +99,42 @@ function renderChat() {
 }
 
 // ----------------------------------------------------------------- right side
+
+const group = {primary:"Fulfill", consolidate:"Fulfill", two_drops:"Fulfill", verify_transfer:"Verify", ask_delivery:"Clarify", ask_unit:"Clarify", review_po:"Escalate", human_review:"Escalate", defer:"Defer", cancel:"Close", quote:"Quote"};
+for(const g of new Set(Object.values(group))) $("filter").append(h("option",{value:g},g));
+function queue(){
+  const q=$("search").value.trim().toLowerCase(), f=$("filter").value;
+  const rows=state.session.examples.filter(x=>[x.id,x.card.style,x.first].join(" ").toLowerCase().includes(q) && (!f || group[x.action]===f));
+  $("items").replaceChildren(...rows.map(x=>h("button",{class:"ticket","aria-current":String(x.id===state.id),onclick:()=>selectCase(x.id)},
+    h("strong",{},x.id+" · "+x.card.size), h("span",{class:ACTIONS[x.action][0]},group[x.action]),h("small",{lang:"vi"},x.first))));
+  if(!rows.length) $("items").textContent="No matches. Clear search or change the filter.";
+}
+$("search").oninput=$("filter").onchange=queue;
+function selectCase(id){
+  state.pending=null;
+  attempt(async()=>{
+    if(state.visited?.has(id) || id.startsWith("new-")){state.id=id;await refresh({fresh:true});}
+    else await open({example:id});
+  });
+}
+$("quantity").onsubmit=event=>{
+  event.preventDefault();
+  $("role").value="buyer";
+  $("text").value="Thôi lấy "+$("qty").value+" bộ thôi em";
+  $("compose").requestSubmit();
+};
+function explorer(d){
+  const {hub1:a,hub2:b}=d.capacity;
+  const words=["Confirmed","Unknown","Blocked","Blocked + hold 20"];
+  const labels={consolidate:"Consolidate",verify_transfer:"Check dispatch",ask_delivery:"Ask buyer",two_drops:"Two trips",primary:"One hub"};
+  return h("section",{class:"explore"},h("h2",{},"Same conversation · four conditions"),
+    h("p",{}, "Hub 1  ·  "+a+"   +   Hub 2  ·  "+b+"   =   "+packs(a+b)+" available"),
+    h("div",{class:"rail"},state.view.alternatives.map(({action,situation,available},i)=>
+      h("button",{class:ACTIONS[action][0],"aria-pressed":String(situation.transfer===d.situation.transfer && situation.extra_hold_hub2===d.situation.extra_hold_hub2),
+        onclick:()=>attempt(async()=>{await api("/api/cases/"+state.id+"/situation","PUT",situation);await refresh()})},
+        h("small",{},String.fromCharCode(65+i)+" / "+words[i]),h("strong",{},labels[action]??group[action]),packs(available)))),
+    h("small",{},"Two hubs can supply one delivery. Only separate arrivals need split permission."));
+}
 
 function controls(d) {
   const s = d.situation;
@@ -109,7 +151,7 @@ function controls(d) {
         const want = e.target.value, had = state.reader;
         if (want === "claude" && !confirm("Reading this conversation with Claude sends it to the API and uses one paid request. Continue?")) { e.target.value = had; return; }
         state.reader = want;
-        attempt(async () => { try { await refresh({ fresh: true }); } catch (err) { state.reader = had; $("reader").value = had; throw err; } finally { state.session = await api("/api/session"); } });
+        attempt(async () => { try { await refresh({ fresh: true }); } catch (err) { state.reader = had; $("reader").value = had; throw err; } finally { state.session.claude = (await api("/api/session")).claude; } });
       } }, readers.map(([v, l]) => h("option", { value: v, selected: state.reader === v, disabled: v === "claude" && !state.session.claude.on }, l)))),
     h("button", { type: "button", class: "quiet", onclick: () => attempt(async () => { await api("/api/reset", "POST"); state.reader = "rules"; await open({ example: state.id.startsWith("new-") ? "T02" : state.id }); }, "Reset. Holds released and the conversation restored.") }, "Reset"));
 }
@@ -240,17 +282,54 @@ function engineer(v) {
 
 function renderWork() {
   const v = state.view, d = v.decision, focus = document.activeElement, keep = focus?.id || (focus?.name === "transfer" && "transfer");
-  $("decision").replaceChildren(...[controls(d), action(d), fork(v), facts(d), stock(d), approval(v), comparison(v), engineer(v)].filter(Boolean));
+  $("decision").replaceChildren(...[explorer(d), action(d), controls(d), facts(d), fork(v), stock(d), approval(v), comparison(v), engineer(v)].filter(Boolean));
   if (keep === "transfer") document.querySelector("input[name=transfer]:checked")?.focus(); else if (keep) $(keep)?.focus();
 }
 function render() {
   const opt = [...$("example").options].some((o) => o.value === state.id);
   if (!opt) $("example").append(h("option", { value: state.id }, `${state.id}: your conversation`));
   $("example").value = state.id;
+  (state.visited ??= new Set()).add(state.id);
+  if(state.session.examples[0].action) queue();
   renderChat(); renderWork();
 }
 
 // -------------------------------------------------------------------- results
+
+function metrics(t){
+  const grid=h("div",{class:"metricGrid"});
+  const policy=h("select",{"aria-label":"Routing policy"},Object.entries(POLICY).map(([value,label])=>h("option",{value,selected:value==="outcome_aware"},label)));
+  function paint(){
+    grid.replaceChildren(...Object.entries(t.fields_correct).map(([key,fields])=>{
+      const v=t.results[key+"/"+policy.value], latency=t.latency[key];
+      const bar=(label,value,max)=>h("div",{},label+" · "+value+"/"+max,h("progress",{value,max,"aria-label":label}));
+      return h("article",{},h("h2",{},READER[key]??key),bar("Next action",v.correct_action,v.scenarios),
+        bar("All four right",v.conversations_all_correct,v.conversations),bar("Quantity",fields.packs,v.conversations),
+        bar("Delivery permission",fields.receipt,v.conversations),
+        h("strong",{},v.wrong_commitments+" wrong proposals / "+v.plans_proposed),
+        v.unnecessary_questions+" needless questions · "+v.missed_questions+" missed",
+        latency && h("small",{},"Reading p50 / p95 · "+latency.p50_ms+" / "+latency.p95_ms+" ms"));
+    }));
+  }
+  policy.onchange=paint; paint();
+  return h("section",{},h("label",{},"Routing policy  ",policy),grid);
+}
+function gallery(errors){
+  const menu=h("select",{"aria-label":"Development failure"},errors.map((x,i)=>h("option",{value:i},x.thread+" · transfer "+x.transfer+" · hold "+x.hold)));
+  const body=h("div");
+  function draw(){
+    const x=errors[menu.value];
+    const impact=PLAN[x.observed] ? "An incorrect plan could be promised if the review gate were bypassed." :
+      group[x.observed]==="Clarify" ? "The buyer gets an avoidable interruption." : "The order may be delayed or sent to the wrong reviewer.";
+    body.replaceChildren(h("p",{},h("strong",{},"Expected · "),ACTIONS[x.expected][1]),
+      h("p",{},h("strong",{},"SQL proposed · "),ACTIONS[x.observed][1]),
+      h("p",{}, "Field differences · "+(x.fields.join(", ")||"review routing")+". "+impact),
+      h("hr"),...x.turns.map(m=>h("p",{},h("strong",{},ROLE[m.role]+" · "),m.text)));
+  }
+  menu.onchange=draw; draw();
+  return h("section",{class:"gallery"},h("h2",{},"Failure review · development only"),
+    "Supplied SQL with outcome-aware routing. Compare the source messages with the two decisions.",menu,body);
+}
 
 async function renderResults() {
   const data = await api("/api/results"), root = $("results");
@@ -261,14 +340,17 @@ async function renderResults() {
     h("tbody", {}, Object.entries(d.results).map(([k, v]) => { const [rd, p] = k.split("/"); return h("tr", { class: p === "outcome_aware" ? "on" : null }, h("th", { scope: "row" }, READER[rd] ?? rd), h("td", {}, POLICY[p]),
       [`${v.correct_action}/${v.scenarios}`, `${v.conversations_all_correct}/${v.conversations}`, v.unnecessary_questions, `${v.missed_questions} of ${v.necessary_questions}`, `${v.wrong_commitments} of ${v.plans_proposed} plans`].map((x) => h("td", { class: "num" }, String(x)))); }))));
   root.replaceChildren(...[
-    h("h1", {}, `Rules tuned to ${data.dev ? `${data.dev.results["rules/outcome_aware"].correct_action} of ${data.dev.scenarios}` : "their examples"} got ${oa("rules").correct_action} of ${n} on conversations they were not tuned on`),
+    h("h1", {}, "When should the system ask?"),
+    metrics(t),
+    h("p",{}, "Claude Haiku, Sonnet and Opus · pending independent runs. Tokens and cost per correct resolution are unmeasured."),
     h("p", {}, `${t.conversations} test conversations, each under four stock situations. That is ${n} scenarios but only ${t.conversations} independent samples of language. Everything is synthetic, and no native speaker has checked the labels.`),
     h("p", {}, `With every conversation read perfectly, asking whenever permission is missing sends ${r["answer_key/ask_if_missing"].unnecessary_questions} needless questions to buyers. Asking only when the answer matters sends ${oa("answer_key").unnecessary_questions}, and still asks all ${oa("answer_key").necessary_questions} that count. That saving comes from ordinary code, not from a model.`),
+    gallery(await api("/web/errors.json")),
     h("div", {}, h("h2", {}, "Test conversations"), table(t)),
     Object.keys(r).some((k) => k.startsWith("claude/")) ? null : h("p", {}, h("strong", {}, "Claude has not been run. "), "There are no Claude numbers here because no paid request has been authorized. See the README for the command."),
     h("div", {}, h("h2", {}, "What to distrust"), h("ul", { style: "padding-left:1.2rem;max-width:68ch" },
-      h("li", {}, "The supplied SQL contains 11 phrases that match only test conversations, so its score is flattering."),
-      h("li", {}, "Whoever wrote the new rules had read that SQL. With those phrases removed, the rules score lower. The truth is somewhere between the two rows."),
+      h("li", {}, "The supplied SQL contains 11 phrases that match only test conversations, which raises a contamination concern."),
+      h("li", {}, "Whoever wrote the new rules had read that SQL. With those phrases removed, the rules score lower. This sensitivity check cannot establish a clean score or intent."),
       h("li", {}, "The kit chose the four stock situations. How often a question is needless here says nothing about a real shop."))),
     data.dev ? h("details", {}, h("summary", {}, "Development conversations, used for tuning"), h("div", {}, table(data.dev))) : "",
     h("p", { class: "soft" }, `Scored ${t.created}. Files: reports/results/test. Reproduce with make eval.`)].filter(Boolean));
@@ -282,7 +364,7 @@ function show(which) {
 // ---------------------------------------------------------------------- start
 
 $("tab-desk").onclick = () => show("desk"); $("tab-results").onclick = () => show("results");
-$("example").onchange = (e) => { state.pending = null; attempt(() => e.target.value.startsWith("new-") ? ((state.id = e.target.value), refresh({ fresh: true })) : open({ example: e.target.value })); };
+$("example").onchange = e => selectCase(e.target.value);
 $("compose").onsubmit = (e) => { e.preventDefault(); attempt(async () => { await api(`/api/cases/${state.id}/messages`, "POST", { role: $("role").value, text: $("text").value }); $("text").value = ""; await refresh(); }); };
 $("new-open").onclick = () => { $("new-form").hidden = false; $("new-text").focus(); };
 $("new-cancel").onclick = () => { $("new-form").hidden = true; $("new-open").focus(); };
@@ -292,4 +374,7 @@ attempt(async () => {
   state.session = await api("/api/session");
   $("example").replaceChildren(...state.session.examples.map((x) => h("option", { value: x.id }, `${x.id}: ${x.first.slice(0, 46)}${x.first.length > 46 ? "…" : ""}`)));
   await open({ example: "T02" });
+  const rows=await api("/api/queue");
+  for(const x of state.session.examples) x.action=rows.find(r=>r.id===x.id).action;
+  queue();
 });

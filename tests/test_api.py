@@ -80,3 +80,20 @@ def test_other_hosts_and_answer_files_are_out_of_reach(web):
     for path in ("/web/../../eval/gold.jsonl", "/web/%2e%2e/%2e%2e/eval/gold.jsonl", "/eval/gold.jsonl", "/cases/test.jsonl"):
         assert web.get(path).status_code == 404
     assert len(web.get("/api/session").json()["examples"]) == 26
+
+
+def test_scenarios_reuse_the_reading_and_do_not_mutate(web):
+    v = view(web)
+    assert [(x["action"], x["available"]) for x in v["alternatives"]] == [
+        ("consolidate", 120), ("verify_transfer", 120), ("ask_delivery", 120), ("defer", 100)
+    ]
+    assert v["binding"] == view(web)["binding"]
+    web.post("/api/cases/T02/messages", json={"role": "buyer", "text": "Thôi lấy 65 bộ thôi em"})
+    assert {x["action"] for x in view(web)["alternatives"]} == {"primary"}
+
+
+def test_gallery_is_development_only(web):
+    data = web.get("/web/errors.json").json()
+    dev = {x["id"] for x in web.get("/api/session").json()["examples"] if x["split"] == "dev"}
+    assert len(data) == 19
+    assert all(x["thread"] in dev and x["observed"] != x["expected"] for x in data)

@@ -124,3 +124,77 @@ pre { margin: 0; background: #f3f5f9; padding: .8rem; overflow: auto; max-height
 /* Grid tracks default to their content's width; let them shrink instead. */
 .chat, .compose, .work, details > div, .results { grid-template-columns: minmax(0, 1fr); }
 details ul { padding-left: 1.2rem; }
+
+/* Investigation workspace */
+:root{--ink:#152e37;--soft:#506570;--line:#d9e2e5;--desk:#f5f8f8;--pen:#006a67;--pen-wash:#e0f4f1;--go:#006a54;--go-wash:#e2f6ee;--ask:#5841aa;--ask-wash:#f1edff}
+body{font-size:14px}
+.bar{padding:.75rem 1.45rem;background:#102c36}
+.bar .name{display:flex;align-items:center;gap:.65rem;letter-spacing:-.035em}
+.bar .sandbox{font-size:12px}
+.bar button{border:0;font-size:14px}
+input,button,select,textarea{border-color:#afc2c7;border-radius:6px}
+.desk{grid-template-columns: minmax(205px,17vw) minmax(350px,34vw) minmax(0,1fr)}
+#queue{padding:1.2rem .85rem;position:sticky;top:0;max-height:100vh;overflow:auto}
+#queue input,#queue select{width:100%;margin-bottom:.5rem}
+#queue p{font-size:12px;margin:.45rem 0}
+.ticket{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.35rem;text-align:left;border:1px solid transparent;background:none;padding:.76rem .55rem;border-bottom-color:var(--line);border-radius:0;font-size:13px}
+.ticket:hover{background:white}
+.ticket[aria-current=true]{background:#d9eeed;box-shadow:inset 3px 0 var(--pen);border-radius:4px}
+.ticket span{font-size:11px;color:var(--tone);background:var(--wash);padding:2px 6px;border-radius:5px}
+.ticket small{grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:var(--soft)}
+.chat,.work{padding:1.35rem 1.5rem;background:white;gap:1.15rem;position:static;min-height:100%}
+.chat{align-content:start;border-inline:1px solid var(--line);background:#fbfcfd}
+.pick label,.explore h2,#queue h2{font-size:1rem;letter-spacing:-.02em;font-weight:600}
+.pick select{font-size:13px}
+.card{font-size:13px}
+#summary{display:flex;gap:.6rem;justify-content:space-between;flex-wrap:wrap;padding:.7rem .8rem;border-block:1px solid var(--line);background:#edf4f5}
+.msg{border-radius:8px;background:#edf1f4;line-height:1.6;padding:.6rem .85rem;overflow-wrap:anywhere}
+.msg.buyer{background:#def3ee}
+.msg.buyer .who{color:var(--go)}
+.msg .who{font-size:11px;font-weight:600;margin-bottom:3px}
+#qty{width:5.4rem}
+#quantity{border-top:1px solid var(--line);padding-top:1rem}
+.quick button,#quantity button{font-size:12px;background:white;border-color:#bccdd1;padding:.35rem .5rem}
+.quick button:hover,#quantity button:hover{background:var(--pen-wash)}
+.explore h2{margin-bottom:.2rem}
+.explore p{font-weight:600;color:var(--pen)}
+.explore small{color:var(--soft);font-size:12px}
+.rail,.metricGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin:.8rem 0 .45rem}
+.rail button{display:grid;text-align:left;align-content:space-between;padding:.65rem .55rem;gap:.32rem;color:var(--soft);font-size:12px;border-color:var(--line);border-top:3px solid var(--tone)}
+.rail button strong{color:var(--tone);font-size:14px}
+.rail button[aria-pressed=true],.rail button:hover{background:var(--wash);border-color:var(--tone)}
+.act{background:var(--wash);border-left-width:4px;border-radius:4px;padding:1rem}
+.act h1{font-size:1.4rem;letter-spacing:-.03em}
+.act .why,.act .next,.act .was,.draft .vi{font-size:14px}
+.act .draft{padding:.6rem;background:#ffffffad}
+.ops{gap:.8rem}
+.ops legend,.ops .lab,.seg,.ops select{font-size:13px}
+.seg label{padding:.4rem .55rem}
+.results{max-width:1440px;margin:auto}
+.metricGrid{grid-template-columns:repeat(3,1fr)}
+.metricGrid article,.gallery{background:var(--desk);border:1px solid var(--line);border-radius:8px;padding:1rem;display:grid;gap:.65rem}
+.metricGrid progress{width:100%;accent-color:var(--pen)}
+.gallery select{max-width:100%;width:100%}
+@media(max-width:1190px){
+ .desk{grid-template-columns:40% 60%}
+ #queue{position:static;grid-column:1/-1;display:flex;gap:.75rem;align-items:center;padding:.65rem 1rem;flex-wrap:wrap}
+ #queue h2,#queue input,#queue select,#queue p{width:auto;margin:0}
+ #items{display:flex;width:100%;overflow:auto}
+ .ticket{min-width:185px}
+}
+@media(max-width:860px){
+ .desk,.metricGrid{grid-template-columns:minmax(0,1fr)}
+ .chat,.work{min-height:auto;padding:1rem}
+ #queue h2,#queue p,.bar .sandbox{display:none}
+ #queue input,#queue select{min-width:0;flex:1}
+ .ticket{min-width:145px}
+ .ticket small{display:none}
+ .bar{padding:.7rem 1rem}
+}
+@media(max-width:580px){
+ .rail{grid-template-columns:repeat(2,1fr)}
+ .compose .row{flex-wrap:wrap}
+ .compose input{flex-basis:100%}
+ .compose select{flex:1}
+ .bar button{padding:.35rem;font-size:12px}
+}

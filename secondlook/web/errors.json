@@ -1,0 +1,519 @@
+[
+  {
+    "thread": "T03",
+    "transfer": "confirmed",
+    "hold": 0,
+    "expected": "two_drops",
+    "observed": "consolidate",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "120 bộ y như file nha"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Em cho xe giao trước một phần, còn lại chiều giao nốt ha chị?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Ừ miễn đủ trong ngày. Bên chị có người trực tới tối"
+      }
+    ]
+  },
+  {
+    "thread": "T03",
+    "transfer": "closed",
+    "hold": 0,
+    "expected": "two_drops",
+    "observed": "ask_delivery",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "120 bộ y như file nha"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Em cho xe giao trước một phần, còn lại chiều giao nốt ha chị?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Ừ miễn đủ trong ngày. Bên chị có người trực tới tối"
+      }
+    ]
+  },
+  {
+    "thread": "T03",
+    "transfer": "pending",
+    "hold": 0,
+    "expected": "two_drops",
+    "observed": "verify_transfer",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "120 bộ y như file nha"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Em cho xe giao trước một phần, còn lại chiều giao nốt ha chị?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Ừ miễn đủ trong ngày. Bên chị có người trực tới tối"
+      }
+    ]
+  },
+  {
+    "thread": "T08",
+    "transfer": "confirmed",
+    "hold": 0,
+    "expected": "two_drops",
+    "observed": "consolidate",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "Cho c 120 bộ, gộp 1 chuyến nha"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Nếu k kịp gom thì sao chị?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Thôi tách 2 chuyến cũng đc. C để bạn ca chiều nhận phần sau"
+      }
+    ]
+  },
+  {
+    "thread": "T08",
+    "transfer": "closed",
+    "hold": 0,
+    "expected": "two_drops",
+    "observed": "defer",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "Cho c 120 bộ, gộp 1 chuyến nha"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Nếu k kịp gom thì sao chị?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Thôi tách 2 chuyến cũng đc. C để bạn ca chiều nhận phần sau"
+      }
+    ]
+  },
+  {
+    "thread": "T08",
+    "transfer": "pending",
+    "hold": 0,
+    "expected": "two_drops",
+    "observed": "verify_transfer",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "Cho c 120 bộ, gộp 1 chuyến nha"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Nếu k kịp gom thì sao chị?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Thôi tách 2 chuyến cũng đc. C để bạn ca chiều nhận phần sau"
+      }
+    ]
+  },
+  {
+    "thread": "T09",
+    "transfer": "confirmed",
+    "hold": 0,
+    "expected": "defer",
+    "observed": "consolidate",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "120 bộ. Chỉ lấy đúng kho 1 cho anh"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Kho 2 cũng cùng đợt về á anh, em điều qua được"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Không em, bên anh duyệt lô kho 1 thôi"
+      }
+    ]
+  },
+  {
+    "thread": "T09",
+    "transfer": "closed",
+    "hold": 0,
+    "expected": "defer",
+    "observed": "ask_delivery",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "120 bộ. Chỉ lấy đúng kho 1 cho anh"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Kho 2 cũng cùng đợt về á anh, em điều qua được"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Không em, bên anh duyệt lô kho 1 thôi"
+      }
+    ]
+  },
+  {
+    "thread": "T09",
+    "transfer": "pending",
+    "hold": 0,
+    "expected": "defer",
+    "observed": "verify_transfer",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "120 bộ. Chỉ lấy đúng kho 1 cho anh"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Kho 2 cũng cùng đợt về á anh, em điều qua được"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Không em, bên anh duyệt lô kho 1 thôi"
+      }
+    ]
+  },
+  {
+    "thread": "T17",
+    "transfer": "confirmed",
+    "hold": 0,
+    "expected": "two_drops",
+    "observed": "consolidate",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "e oi lay c 6 chuc bo nha"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Đi hàng làm 2 đợt đc ko c"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "ok e. moi dot nho kem phieu giao hang"
+      }
+    ]
+  },
+  {
+    "thread": "T17",
+    "transfer": "closed",
+    "hold": 0,
+    "expected": "two_drops",
+    "observed": "ask_delivery",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "e oi lay c 6 chuc bo nha"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Đi hàng làm 2 đợt đc ko c"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "ok e. moi dot nho kem phieu giao hang"
+      }
+    ]
+  },
+  {
+    "thread": "T17",
+    "transfer": "pending",
+    "hold": 0,
+    "expected": "two_drops",
+    "observed": "verify_transfer",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "e oi lay c 6 chuc bo nha"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Đi hàng làm 2 đợt đc ko c"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "ok e. moi dot nho kem phieu giao hang"
+      }
+    ]
+  },
+  {
+    "thread": "T21",
+    "transfer": "confirmed",
+    "hold": 0,
+    "expected": "defer",
+    "observed": "consolidate",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "60 bộ, đúng hàng kho 1 nha. Kho 2 đừng lấy"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Vậy em giao 2 chuyến nha?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Mấy chuyến cũng được miễn đúng kho 1"
+      }
+    ]
+  },
+  {
+    "thread": "T21",
+    "transfer": "closed",
+    "hold": 0,
+    "expected": "defer",
+    "observed": "ask_delivery",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "60 bộ, đúng hàng kho 1 nha. Kho 2 đừng lấy"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Vậy em giao 2 chuyến nha?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Mấy chuyến cũng được miễn đúng kho 1"
+      }
+    ]
+  },
+  {
+    "thread": "T21",
+    "transfer": "pending",
+    "hold": 0,
+    "expected": "defer",
+    "observed": "verify_transfer",
+    "fields": [
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "buyer",
+        "text": "60 bộ, đúng hàng kho 1 nha. Kho 2 đừng lấy"
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Vậy em giao 2 chuyến nha?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Mấy chuyến cũng được miễn đúng kho 1"
+      }
+    ]
+  },
+  {
+    "thread": "T24",
+    "transfer": "confirmed",
+    "hold": 0,
+    "expected": "two_drops",
+    "observed": "ask_unit",
+    "fields": [
+      "packs",
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "signed_po",
+        "text": "60 mixed packs. Partial shipments allowed."
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Mình giữ như PO nha anh?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Đúng rồi. Cái vụ bên anh nhận một lần là đơn tuần rồi"
+      }
+    ]
+  },
+  {
+    "thread": "T24",
+    "transfer": "closed",
+    "hold": 0,
+    "expected": "two_drops",
+    "observed": "ask_unit",
+    "fields": [
+      "packs",
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "signed_po",
+        "text": "60 mixed packs. Partial shipments allowed."
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Mình giữ như PO nha anh?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Đúng rồi. Cái vụ bên anh nhận một lần là đơn tuần rồi"
+      }
+    ]
+  },
+  {
+    "thread": "T24",
+    "transfer": "pending",
+    "hold": 0,
+    "expected": "two_drops",
+    "observed": "ask_unit",
+    "fields": [
+      "packs",
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "signed_po",
+        "text": "60 mixed packs. Partial shipments allowed."
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Mình giữ như PO nha anh?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Đúng rồi. Cái vụ bên anh nhận một lần là đơn tuần rồi"
+      }
+    ]
+  },
+  {
+    "thread": "T24",
+    "transfer": "closed",
+    "hold": 20,
+    "expected": "defer",
+    "observed": "ask_unit",
+    "fields": [
+      "packs",
+      "receipt"
+    ],
+    "turns": [
+      {
+        "id": "m1",
+        "role": "signed_po",
+        "text": "60 mixed packs. Partial shipments allowed."
+      },
+      {
+        "id": "m2",
+        "role": "sales",
+        "text": "Mình giữ như PO nha anh?"
+      },
+      {
+        "id": "m3",
+        "role": "buyer",
+        "text": "Đúng rồi. Cái vụ bên anh nhận một lần là đơn tuần rồi"
+      }
+    ]
+  }
+]
