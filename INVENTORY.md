@@ -1,0 +1,23 @@
+# Loom Bay Apparel | Synthetic data card
+
+Everything is invented. No source business records, names, prices or actual sales figures. Scale is for load testing. No evidence of demand, seasonality, prevalence, market size or performance. The fictional merchant assembles packs from loose components on demand. A prepackaged retailer could have different inventory rules.
+
+## Setup
+
+From the extracted folder use Python 3.11+ with a virtual environment and install requirements.txt. Both scales are prebuilt. Run python verify.py mini and python verify.py full. To rebuild intentionally run python generate.py mini or python generate.py full. Regeneration replaces the corresponding dataset. Each manifest includes row counts and SHA-256 checksums. Parquet encoding can vary across DuckDB versions. Query locally, e.g. SELECT * FROM 'full/stock.parquet' WHERE sku < 3.
+
+## Schema and assumptions
+
+- variants.parquet maps single physical sku to style_id, size_code, color, category. LB-0000 means style_id 0. Sizes M, L, XL, XXL, 3XL. 1,001 styles × 5 sizes × 3 colors. IDs including zero are valid.
+- components.parquet maps sellable offer_id to one or more sku and units per offer. Singles 0–15014. Mixed three-packs 20000–25004 use one each black, navy and grey of the same style and size. Solid three-packs 30000–45014 use three of one color. Look up membership rather than inferring it from IDs.
+- orders.parquet holds order_id, placed_on, channel, hub and status over a fictional two-year window ending Dec 18, 2026. Four hubs. Order channels are web, dealer, store and marketplace. Positive IDs have two lines each. Four extra negative IDs are the demo commitments. The latest 2% plus the demo are open. This simplified backlog is intentional.
+- lines.parquet holds unique line_id, order_id, offer_id and qty in sellable offers. Only open lines reserve stock. No inference of returns, replenishment or real-world turnover from history.
+- reservations.parquet holds one row per open line and physical component with hub, sku and reserved units. Join on line_id to trace commitments. Do not subtract orders again.
+- stock.parquet is the current physical snapshot by hub and sku, with on_hand, qc_hold and revision. It was constructed from commitments plus synthetic slack and holds. Available units = on_hand minus qc_hold minus sum of active reservations minus local test holds. Offer capacity = smallest whole number of packs supported across all required components in that hub. Never pool loose colors across hubs.
+- requests.csv contains 400 dev, 800 test and two demo cases. Vietnamese and English are template-generated. Each request is an independent hypothetical, reset to the same snapshot between trials. Split authorization is a hard upper bound. Use only the primary hub if sufficient. Otherwise fill it first and send the exact remainder from the designated backup only where splitting is explicitly allowed and both hubs participate. A backup-only switch, partial shipment, third hub, color swap or promise against a future receipt is unauthorized. If no valid plan exists defer. Unspecified size (?) or pieces rather than explicit mixed packs require clarification under fictional policy. All test styles are disjoint from dev styles but language templates overlap. This is not evidence of language generalization.
+- grader_only.csv is evaluation-only, with expected offer, pack count, capacities and decision. Blank fields mean unknown. DEV and TEST labels must never be added to agent context, runtime DB or model tools. Standalone verifier checks label arithmetic, not linguistic accuracy. These are generated, non-blind test cases. Independently review sample messages before reporting findings.
+- mini and full are alternative worlds with identical case inputs and availability, different history and balances. Never union them. Full contains 15,442,536 rows including 1,202 answer keys. Mini contains 153,182 including keys. Many rows are related or derived. Only 1,200 non-demo scenarios exist. The dataset tests computation at scale, not 15 million model decisions.
+
+## Demo audit
+
+For LB-0000 M, mixed offer 20000, hub 1 black has 180 on hand, 10 held and 100 committed. Those commitments comprise 60 singles, 25 mixed packs and five solid packs × three. Free black/navy/grey = 70/140/125. Hub 2 has 50/75/65 free. A 120-pack request consumes 360 pieces. The primary-only plan has a 50-black deficit. A 70+50 split leaves black availability zero in both hubs. TWIN disallows splitting. This deliberate edge case is fragile to one more reservation. A risk buffer is an optional policy change and must be evaluated separately.

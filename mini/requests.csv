@@ -1,0 +1,1203 @@
+case_id,split,language,message,primary_hub,backup_hub,split_authorized
+R0000,dev,vi,"Mã LB-0283 cỡ M, cần 74 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,3,False
+R0001,dev,en,"Please hold 80 mixed 3-packs, LB-0088 / XXL. Use hub 2. Split any remainder to hub 1.",2,1,True
+R0002,dev,vi,"Mã LB-0242 cỡ L, cần 63 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,4,False
+R0003,dev,vi,"Mã LB-0261 cỡ 3XL, cần 80 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,3,False
+R0004,dev,vi,"Giữ giúp chị 45 bộ 3 phối màu mã LB-0142, size ?. Ưu tiên kho 2. Không tách kho.",2,1,False
+R0005,dev,en,"Need LB-0170, size ?, 66 mixed 3-packs. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0006,dev,vi,Chốt đơn LB-0088 / L / 48 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,3,False
+R0007,dev,vi,"Giữ giúp chị 46 bộ 3 phối màu mã LB-0077, size ?. Ưu tiên kho 4. Không tách kho.",4,1,False
+R0008,dev,vi,"Mã LB-0256 cỡ 3XL, cần 80 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.",1,2,True
+R0009,dev,en,"Please hold 78 mixed 3-packs, LB-0099 / 3XL. Use hub 1. Split any remainder to hub 3.",1,3,True
+R0010,dev,vi,"Mã LB-0249 cỡ XL, cần 44 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.",1,2,True
+R0011,dev,vi,Chốt đơn LB-0035 / 3XL / 62 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,3,False
+R0012,dev,vi,Chốt đơn LB-0196 / 3XL / 36 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,3,False
+R0013,dev,en,"Need LB-0276, size M, 59 mixed 3-packs. Use hub 3. Split any remainder to hub 4.",3,4,True
+R0014,dev,vi,"Giữ giúp chị 54 bộ 3 phối màu mã LB-0061, size L. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0015,dev,vi,Chốt đơn LB-0165 / L / 39 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.,1,2,True
+R0016,dev,en,"Please hold 8 mixed 3-packs, LB-0183 / XXL. Use hub 4. No split shipments.",4,1,False
+R0017,dev,en,Can you reserve 107 mixed 3-packs of LB-0116 in XL? Use hub 4. No split shipments.,4,3,False
+R0018,dev,vi,Chốt đơn LB-0041 / 3XL / 61 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,1,False
+R0019,dev,vi,Chốt đơn LB-0234 / M / 82 cái nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.,3,2,True
+R0020,dev,en,Can you reserve 68 mixed 3-packs of LB-0034 in L? Use hub 2. No split shipments.,2,4,False
+R0021,dev,vi,"Giữ giúp chị 54 bộ 3 phối màu mã LB-0132, size 3XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0022,dev,en,"Please hold 17 mixed 3-packs, LB-0001 / ?. Use hub 1. No split shipments.",1,3,False
+R0023,dev,en,"Please hold 60 mixed 3-packs, LB-0256 / XL. Use hub 4. No split shipments.",4,3,False
+R0024,dev,vi,"Mã LB-0073 cỡ 3XL, cần 70 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,2,False
+R0025,dev,vi,"Giữ giúp chị 80 bộ 3 phối màu mã LB-0115, size 3XL. Ưu tiên kho 1. Không tách kho.",1,3,False
+R0026,dev,en,"Need LB-0107, size XL, 103 mixed 3-packs. Use hub 3. No split shipments.",3,2,False
+R0027,dev,en,Can you reserve 50 mixed 3-packs of LB-0096 in L? Use hub 2. No split shipments.,2,4,False
+R0028,dev,en,"Need LB-0044, size M, 149 mixed 3-packs. Use hub 4. No split shipments.",4,1,False
+R0029,dev,en,"Need LB-0190, size M, 75 mixed 3-packs. Use hub 4. No split shipments.",4,2,False
+R0030,dev,vi,"Mã LB-0159 cỡ XXL, cần 48 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,4,False
+R0031,dev,vi,"Giữ giúp chị 81 bộ 3 phối màu mã LB-0106, size M. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0032,dev,vi,"Mã LB-0103 cỡ XXL, cần 35 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0033,dev,en,"Please hold 80 mixed 3-packs, LB-0173 / L. Use hub 4. No split shipments.",4,3,False
+R0034,dev,en,"Please hold 51 mixed 3-packs, LB-0108 / XXL. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0035,dev,vi,"Mã LB-0177 cỡ L, cần 81 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.",3,2,True
+R0036,dev,en,Can you reserve 11 mixed 3-packs of LB-0173 in M? Use hub 2. No split shipments.,2,1,False
+R0037,dev,en,"Please hold 71 mixed 3-packs, LB-0023 / M. Use hub 1. No split shipments.",1,3,False
+R0038,dev,vi,Chốt đơn LB-0146 / ? / 82 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,3,False
+R0039,dev,vi,"Giữ giúp chị 66 bộ 3 phối màu mã LB-0025, size XXL. Ưu tiên kho 2. Không tách kho.",2,4,False
+R0040,dev,vi,"Giữ giúp chị 53 bộ 3 phối màu mã LB-0289, size XL. Ưu tiên kho 1. Không tách kho.",1,3,False
+R0041,dev,vi,"Giữ giúp chị 84 bộ 3 phối màu mã LB-0204, size ?. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R0042,dev,en,"Need LB-0114, size XXL, 75 mixed 3-packs. Use hub 1. No split shipments.",1,4,False
+R0043,dev,en,"Need LB-0004, size ?, 16 mixed 3-packs. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0044,dev,vi,"Giữ giúp chị 79 bộ 3 phối màu mã LB-0198, size ?. Ưu tiên kho 2. Không tách kho.",2,4,False
+R0045,dev,en,"Need LB-0144, size 3XL, 25 pieces. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0046,dev,vi,Chốt đơn LB-0170 / L / 71 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,2,False
+R0047,dev,vi,"Mã LB-0172 cỡ M, cần 54 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0048,dev,vi,"Giữ giúp chị 50 bộ 3 phối màu mã LB-0116, size ?. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0049,dev,vi,"Giữ giúp chị 95 cái mã LB-0285, size 3XL. Ưu tiên kho 4. Không tách kho.",4,1,False
+R0050,dev,vi,Chốt đơn LB-0189 / XL / 27 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R0051,dev,vi,"Mã LB-0001 cỡ L, cần 71 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,1,False
+R0052,dev,en,Can you reserve 137 mixed 3-packs of LB-0130 in M? Use hub 4. No split shipments.,4,3,False
+R0053,dev,en,"Please hold 13 mixed 3-packs, LB-0042 / XL. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0054,dev,en,"Please hold 76 mixed 3-packs, LB-0135 / XL. Use hub 2. No split shipments.",2,4,False
+R0055,dev,en,Can you reserve 79 mixed 3-packs of LB-0174 in L? Use hub 3. No split shipments.,3,1,False
+R0056,dev,vi,Chốt đơn LB-0130 / L / 4 cái nhé. Ưu tiên kho 3. Không tách kho.,3,2,False
+R0057,dev,en,Can you reserve 96 mixed 3-packs of LB-0152 in M? Use hub 3. No split shipments.,3,1,False
+R0058,dev,en,Can you reserve 50 mixed 3-packs of LB-0287 in L? Use hub 3. Split any remainder to hub 4.,3,4,True
+R0059,dev,vi,"Mã LB-0208 cỡ L, cần 81 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,1,False
+R0060,dev,en,"Need LB-0123, size 3XL, 94 mixed 3-packs. Use hub 3. No split shipments.",3,2,False
+R0061,dev,vi,Chốt đơn LB-0184 / L / 32 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R0062,dev,en,Can you reserve 22 mixed 3-packs of LB-0274 in XXL? Use hub 2. No split shipments.,2,4,False
+R0063,dev,vi,Chốt đơn LB-0055 / M / 26 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.,1,4,True
+R0064,dev,en,"Please hold 52 mixed 3-packs, LB-0182 / L. Use hub 4. Split any remainder to hub 3.",4,3,True
+R0065,dev,en,"Need LB-0277, size XL, 29 mixed 3-packs. Use hub 3. Split any remainder to hub 4.",3,4,True
+R0066,dev,vi,Chốt đơn LB-0084 / XL / 89 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R0067,dev,vi,"Giữ giúp chị 52 bộ 3 phối màu mã LB-0116, size L. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0068,dev,vi,"Giữ giúp chị 29 bộ 3 phối màu mã LB-0080, size XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0069,dev,en,"Please hold 79 mixed 3-packs, LB-0057 / M. Use hub 4. No split shipments.",4,1,False
+R0070,dev,vi,Chốt đơn LB-0037 / M / 43 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,2,False
+R0071,dev,vi,Chốt đơn LB-0199 / L / 42 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R0072,dev,vi,"Mã LB-0263 cỡ ?, cần 56 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,4,False
+R0073,dev,vi,Chốt đơn LB-0292 / XL / 2 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.,3,2,True
+R0074,dev,vi,"Mã LB-0169 cỡ XXL, cần 34 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0075,dev,en,Can you reserve 63 mixed 3-packs of LB-0081 in L? Use hub 2. Split any remainder to hub 4.,2,4,True
+R0076,dev,vi,Chốt đơn LB-0119 / XL / 79 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.,3,1,True
+R0077,dev,vi,"Giữ giúp chị 30 bộ 3 phối màu mã LB-0164, size XXL. Ưu tiên kho 2. Không tách kho.",2,3,False
+R0078,dev,vi,"Mã LB-0141 cỡ XXL, cần 11 cái. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,1,False
+R0079,dev,vi,"Mã LB-0297 cỡ 3XL, cần 62 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,2,False
+R0080,dev,vi,Chốt đơn LB-0111 / M / 61 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.,2,3,True
+R0081,dev,vi,"Giữ giúp chị 62 bộ 3 phối màu mã LB-0228, size M. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0082,dev,vi,"Giữ giúp chị 10 bộ 3 phối màu mã LB-0117, size ?. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0083,dev,en,"Please hold 79 mixed 3-packs, LB-0057 / XL. Use hub 1. No split shipments.",1,3,False
+R0084,dev,vi,"Giữ giúp chị 117 cái mã LB-0086, size M. Ưu tiên kho 2. Không tách kho.",2,1,False
+R0085,dev,en,"Need LB-0285, size ?, 61 mixed 3-packs. Use hub 4. No split shipments.",4,1,False
+R0086,dev,vi,"Giữ giúp chị 93 bộ 3 phối màu mã LB-0087, size XL. Ưu tiên kho 3. Không tách kho.",3,4,False
+R0087,dev,en,"Need LB-0148, size M, 74 mixed 3-packs. Use hub 4. No split shipments.",4,1,False
+R0088,dev,en,"Please hold 27 mixed 3-packs, LB-0281 / M. Use hub 3. Split any remainder to hub 2.",3,2,True
+R0089,dev,en,Can you reserve 99 mixed 3-packs of LB-0183 in ?? Use hub 3. No split shipments.,3,1,False
+R0090,dev,en,"Need LB-0122, size XXL, 38 mixed 3-packs. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0091,dev,vi,Chốt đơn LB-0039 / M / 112 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,1,False
+R0092,dev,en,"Please hold 89 mixed 3-packs, LB-0016 / L. Use hub 2. No split shipments.",2,3,False
+R0093,dev,en,"Please hold 53 pieces, LB-0186 / L. Use hub 4. No split shipments.",4,1,False
+R0094,dev,vi,Chốt đơn LB-0197 / XL / 62 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,1,False
+R0095,dev,en,"Please hold 16 pieces, LB-0265 / 3XL. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0096,dev,en,"Please hold 16 mixed 3-packs, LB-0113 / 3XL. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0097,dev,en,"Please hold 78 mixed 3-packs, LB-0076 / XXL. Use hub 3. Split any remainder to hub 2.",3,2,True
+R0098,dev,en,"Please hold 32 mixed 3-packs, LB-0227 / M. Use hub 1. Split any remainder to hub 4.",1,4,True
+R0099,dev,en,"Need LB-0274, size ?, 52 mixed 3-packs. Use hub 1. Split any remainder to hub 3.",1,3,True
+R0100,dev,vi,Chốt đơn LB-0261 / M / 66 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.,2,4,True
+R0101,dev,vi,"Giữ giúp chị 76 bộ 3 phối màu mã LB-0158, size XL. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0102,dev,en,Can you reserve 35 mixed 3-packs of LB-0195 in 3XL? Use hub 1. Split any remainder to hub 2.,1,2,True
+R0103,dev,vi,Chốt đơn LB-0098 / XXL / 81 cái nhé. Ưu tiên kho 4. Không tách kho.,4,3,False
+R0104,dev,vi,"Giữ giúp chị 11 bộ 3 phối màu mã LB-0070, size 3XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0105,dev,vi,Chốt đơn LB-0127 / XXL / 99 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.,1,2,True
+R0106,dev,vi,"Mã LB-0137 cỡ XXL, cần 54 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0107,dev,en,Can you reserve 5 mixed 3-packs of LB-0294 in 3XL? Use hub 2. No split shipments.,2,1,False
+R0108,dev,vi,"Giữ giúp chị 56 bộ 3 phối màu mã LB-0273, size ?. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.",3,2,True
+R0109,dev,vi,"Mã LB-0064 cỡ ?, cần 45 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,4,False
+R0110,dev,en,"Need LB-0167, size XXL, 27 mixed 3-packs. Use hub 2. Split any remainder to hub 1.",2,1,True
+R0111,dev,en,Can you reserve 15 mixed 3-packs of LB-0071 in M? Use hub 2. Split any remainder to hub 3.,2,3,True
+R0112,dev,en,Can you reserve 79 mixed 3-packs of LB-0255 in 3XL? Use hub 2. No split shipments.,2,3,False
+R0113,dev,en,Can you reserve 54 mixed 3-packs of LB-0127 in 3XL? Use hub 3. No split shipments.,3,2,False
+R0114,dev,en,Can you reserve 85 mixed 3-packs of LB-0148 in XL? Use hub 2. Split any remainder to hub 3.,2,3,True
+R0115,dev,en,"Need LB-0093, size XXL, 18 mixed 3-packs. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0116,dev,en,Can you reserve 58 mixed 3-packs of LB-0173 in ?? Use hub 4. No split shipments.,4,3,False
+R0117,dev,vi,Chốt đơn LB-0164 / XL / 80 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.,1,4,True
+R0118,dev,vi,"Giữ giúp chị 58 bộ 3 phối màu mã LB-0149, size 3XL. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.",1,2,True
+R0119,dev,vi,"Mã LB-0133 cỡ XL, cần 114 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,3,False
+R0120,dev,en,"Please hold 52 mixed 3-packs, LB-0046 / L. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0121,dev,en,Can you reserve 24 mixed 3-packs of LB-0197 in M? Use hub 2. Split any remainder to hub 3.,2,3,True
+R0122,dev,vi,"Mã LB-0005 cỡ XXL, cần 47 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R0123,dev,en,"Need LB-0074, size L, 36 pieces. Use hub 4. Split any remainder to hub 3.",4,3,True
+R0124,dev,vi,Chốt đơn LB-0241 / XL / 28 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,2,False
+R0125,dev,vi,Chốt đơn LB-0215 / XXL / 44 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,4,False
+R0126,dev,vi,"Mã LB-0062 cỡ XL, cần 93 cái. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0127,dev,en,Can you reserve 106 mixed 3-packs of LB-0172 in ?? Use hub 2. Split any remainder to hub 3.,2,3,True
+R0128,dev,en,Can you reserve 97 mixed 3-packs of LB-0174 in XL? Use hub 1. No split shipments.,1,4,False
+R0129,dev,vi,"Giữ giúp chị 28 bộ 3 phối màu mã LB-0107, size XL. Ưu tiên kho 2. Không tách kho.",2,3,False
+R0130,dev,vi,Chốt đơn LB-0273 / XL / 82 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.,1,4,True
+R0131,dev,en,"Need LB-0049, size XXL, 45 mixed 3-packs. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0132,dev,en,"Need LB-0042, size M, 29 mixed 3-packs. Use hub 4. No split shipments.",4,3,False
+R0133,dev,vi,Chốt đơn LB-0081 / XXL / 40 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R0134,dev,en,"Need LB-0212, size L, 70 mixed 3-packs. Use hub 2. No split shipments.",2,4,False
+R0135,dev,vi,Chốt đơn LB-0119 / XL / 43 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R0136,dev,en,"Need LB-0117, size XXL, 55 pieces. Use hub 3. No split shipments.",3,1,False
+R0137,dev,en,"Please hold 22 mixed 3-packs, LB-0137 / XL. Use hub 2. No split shipments.",2,1,False
+R0138,dev,vi,Chốt đơn LB-0082 / M / 9 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,1,False
+R0139,dev,vi,"Mã LB-0203 cỡ M, cần 14 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0140,dev,vi,"Mã LB-0038 cỡ XL, cần 75 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,3,False
+R0141,dev,vi,Chốt đơn LB-0061 / XXL / 24 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.,3,1,True
+R0142,dev,vi,Chốt đơn LB-0115 / XXL / 39 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.,1,2,True
+R0143,dev,vi,"Mã LB-0190 cỡ M, cần 84 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,2,False
+R0144,dev,vi,"Giữ giúp chị 50 cái mã LB-0149, size XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0145,dev,vi,Chốt đơn LB-0050 / XL / 80 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.,2,3,True
+R0146,dev,vi,Chốt đơn LB-0288 / L / 26 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.,1,2,True
+R0147,dev,en,"Please hold 54 mixed 3-packs, LB-0164 / XL. Use hub 3. No split shipments.",3,4,False
+R0148,dev,en,Can you reserve 2 mixed 3-packs of LB-0232 in ?? Use hub 1. No split shipments.,1,2,False
+R0149,dev,en,"Need LB-0264, size L, 52 mixed 3-packs. Use hub 2. No split shipments.",2,1,False
+R0150,dev,vi,Chốt đơn LB-0151 / M / 49 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,2,False
+R0151,dev,vi,"Giữ giúp chị 77 bộ 3 phối màu mã LB-0208, size XXL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0152,dev,vi,Chốt đơn LB-0238 / XL / 40 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.,4,1,True
+R0153,dev,en,"Please hold 62 mixed 3-packs, LB-0023 / L. Use hub 3. No split shipments.",3,2,False
+R0154,dev,en,"Need LB-0114, size ?, 84 mixed 3-packs. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0155,dev,en,"Need LB-0082, size M, 45 mixed 3-packs. Use hub 1. Split any remainder to hub 4.",1,4,True
+R0156,dev,vi,"Mã LB-0177 cỡ XL, cần 93 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R0157,dev,en,"Please hold 71 mixed 3-packs, LB-0182 / M. Use hub 3. No split shipments.",3,1,False
+R0158,dev,vi,"Giữ giúp chị 111 bộ 3 phối màu mã LB-0005, size 3XL. Ưu tiên kho 3. Không tách kho.",3,4,False
+R0159,dev,vi,"Giữ giúp chị 68 bộ 3 phối màu mã LB-0092, size M. Ưu tiên kho 4. Không tách kho.",4,3,False
+R0160,dev,en,Can you reserve 57 mixed 3-packs of LB-0156 in L? Use hub 4. Split any remainder to hub 1.,4,1,True
+R0161,dev,en,Can you reserve 54 mixed 3-packs of LB-0190 in L? Use hub 4. Split any remainder to hub 3.,4,3,True
+R0162,dev,vi,Chốt đơn LB-0170 / XXL / 84 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,2,False
+R0163,dev,vi,"Giữ giúp chị 20 bộ 3 phối màu mã LB-0200, size L. Ưu tiên kho 2. Không tách kho.",2,4,False
+R0164,dev,vi,"Giữ giúp chị 85 bộ 3 phối màu mã LB-0014, size 3XL. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0165,dev,vi,Chốt đơn LB-0172 / M / 125 cái nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R0166,dev,en,Can you reserve 66 mixed 3-packs of LB-0149 in L? Use hub 4. Split any remainder to hub 3.,4,3,True
+R0167,dev,vi,"Giữ giúp chị 70 bộ 3 phối màu mã LB-0187, size XXL. Ưu tiên kho 2. Không tách kho.",2,1,False
+R0168,dev,en,"Need LB-0096, size XL, 89 mixed 3-packs. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0169,dev,en,Can you reserve 12 mixed 3-packs of LB-0194 in M? Use hub 1. Split any remainder to hub 3.,1,3,True
+R0170,dev,vi,"Giữ giúp chị 59 bộ 3 phối màu mã LB-0243, size L. Ưu tiên kho 1. Không tách kho.",1,4,False
+R0171,dev,en,"Please hold 33 mixed 3-packs, LB-0031 / ?. Use hub 2. No split shipments.",2,4,False
+R0172,dev,en,"Need LB-0081, size L, 100 mixed 3-packs. Use hub 3. No split shipments.",3,1,False
+R0173,dev,vi,"Giữ giúp chị 88 bộ 3 phối màu mã LB-0140, size XXL. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0174,dev,en,"Please hold 70 mixed 3-packs, LB-0129 / L. Use hub 2. No split shipments.",2,3,False
+R0175,dev,vi,"Giữ giúp chị 50 bộ 3 phối màu mã LB-0211, size XL. Ưu tiên kho 1. Không tách kho.",1,3,False
+R0176,dev,vi,"Mã LB-0239 cỡ L, cần 37 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0177,dev,en,"Need LB-0088, size L, 55 mixed 3-packs. Use hub 2. No split shipments.",2,1,False
+R0178,dev,vi,"Mã LB-0177 cỡ XXL, cần 34 cái. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,4,False
+R0179,dev,en,"Need LB-0118, size XL, 16 mixed 3-packs. Use hub 3. Split any remainder to hub 4.",3,4,True
+R0180,dev,en,"Need LB-0236, size XXL, 15 pieces. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0181,dev,vi,"Giữ giúp chị 70 cái mã LB-0200, size 3XL. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.",1,2,True
+R0182,dev,vi,"Mã LB-0209 cỡ XL, cần 65 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.",1,2,True
+R0183,dev,en,"Need LB-0140, size 3XL, 42 mixed 3-packs. Use hub 4. Split any remainder to hub 3.",4,3,True
+R0184,dev,vi,"Mã LB-0121 cỡ 3XL, cần 67 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0185,dev,en,Can you reserve 26 mixed 3-packs of LB-0040 in XL? Use hub 1. Split any remainder to hub 4.,1,4,True
+R0186,dev,vi,Chốt đơn LB-0269 / M / 27 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.,2,1,True
+R0187,dev,vi,"Mã LB-0215 cỡ L, cần 65 cái. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R0188,dev,en,"Please hold 17 mixed 3-packs, LB-0094 / XXL. Use hub 3. No split shipments.",3,4,False
+R0189,dev,en,"Need LB-0288, size L, 82 mixed 3-packs. Use hub 3. No split shipments.",3,2,False
+R0190,dev,en,"Please hold 74 mixed 3-packs, LB-0229 / ?. Use hub 4. Split any remainder to hub 2.",4,2,True
+R0191,dev,vi,"Giữ giúp chị 11 bộ 3 phối màu mã LB-0106, size 3XL. Ưu tiên kho 1. Không tách kho.",1,2,False
+R0192,dev,vi,Chốt đơn LB-0030 / 3XL / 106 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,1,False
+R0193,dev,vi,"Giữ giúp chị 71 cái mã LB-0259, size L. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.",1,2,True
+R0194,dev,vi,Chốt đơn LB-0002 / ? / 27 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,1,False
+R0195,dev,en,"Please hold 15 mixed 3-packs, LB-0221 / XXL. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0196,dev,vi,"Mã LB-0089 cỡ L, cần 44 cái. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0197,dev,en,"Need LB-0145, size 3XL, 23 mixed 3-packs. Use hub 4. No split shipments.",4,3,False
+R0198,dev,en,"Please hold 92 mixed 3-packs, LB-0230 / XXL. Use hub 1. Split any remainder to hub 4.",1,4,True
+R0199,dev,en,Can you reserve 31 mixed 3-packs of LB-0028 in L? Use hub 3. Split any remainder to hub 1.,3,1,True
+R0200,dev,vi,"Mã LB-0223 cỡ XL, cần 24 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,2,False
+R0201,dev,en,Can you reserve 81 mixed 3-packs of LB-0159 in XXL? Use hub 3. No split shipments.,3,4,False
+R0202,dev,en,"Please hold 79 mixed 3-packs, LB-0173 / L. Use hub 4. No split shipments.",4,2,False
+R0203,dev,en,"Please hold 131 mixed 3-packs, LB-0170 / XL. Use hub 2. No split shipments.",2,4,False
+R0204,dev,vi,"Giữ giúp chị 117 bộ 3 phối màu mã LB-0191, size M. Ưu tiên kho 1. Không tách kho.",1,4,False
+R0205,dev,en,"Need LB-0190, size 3XL, 109 mixed 3-packs. Use hub 2. No split shipments.",2,4,False
+R0206,dev,vi,Chốt đơn LB-0083 / XXL / 81 cái nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.,1,2,True
+R0207,dev,en,"Need LB-0154, size XXL, 6 mixed 3-packs. Use hub 2. Split any remainder to hub 3.",2,3,True
+R0208,dev,en,"Need LB-0056, size 3XL, 51 mixed 3-packs. Use hub 4. No split shipments.",4,1,False
+R0209,dev,en,"Need LB-0214, size L, 132 mixed 3-packs. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0210,dev,en,"Please hold 99 mixed 3-packs, LB-0222 / L. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0211,dev,vi,Chốt đơn LB-0268 / 3XL / 83 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,1,False
+R0212,dev,vi,"Mã LB-0265 cỡ XXL, cần 60 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0213,dev,en,Can you reserve 57 mixed 3-packs of LB-0068 in L? Use hub 4. Split any remainder to hub 2.,4,2,True
+R0214,dev,vi,Chốt đơn LB-0038 / XL / 105 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.,2,1,True
+R0215,dev,vi,Chốt đơn LB-0033 / 3XL / 27 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R0216,dev,vi,"Mã LB-0032 cỡ ?, cần 52 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,4,False
+R0217,dev,en,"Please hold 48 mixed 3-packs, LB-0062 / 3XL. Use hub 2. No split shipments.",2,4,False
+R0218,dev,vi,Chốt đơn LB-0038 / XXL / 59 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,2,False
+R0219,dev,vi,Chốt đơn LB-0269 / M / 52 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,1,False
+R0220,dev,en,"Need LB-0184, size XXL, 4 mixed 3-packs. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0221,dev,en,"Need LB-0067, size L, 4 mixed 3-packs. Use hub 4. Split any remainder to hub 2.",4,2,True
+R0222,dev,vi,"Giữ giúp chị 1 bộ 3 phối màu mã LB-0107, size XXL. Ưu tiên kho 2. Không tách kho.",2,3,False
+R0223,dev,en,Can you reserve 81 mixed 3-packs of LB-0117 in 3XL? Use hub 1. No split shipments.,1,2,False
+R0224,dev,en,Can you reserve 18 mixed 3-packs of LB-0114 in ?? Use hub 4. Split any remainder to hub 3.,4,3,True
+R0225,dev,vi,Chốt đơn LB-0095 / M / 122 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,2,False
+R0226,dev,vi,"Giữ giúp chị 25 bộ 3 phối màu mã LB-0089, size 3XL. Ưu tiên kho 3. Không tách kho.",3,1,False
+R0227,dev,en,"Please hold 72 mixed 3-packs, LB-0144 / M. Use hub 1. No split shipments.",1,2,False
+R0228,dev,vi,"Giữ giúp chị 71 bộ 3 phối màu mã LB-0001, size XL. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.",1,3,True
+R0229,dev,vi,Chốt đơn LB-0174 / M / 62 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,1,False
+R0230,dev,vi,"Giữ giúp chị 57 bộ 3 phối màu mã LB-0150, size L. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0231,dev,en,Can you reserve 42 mixed 3-packs of LB-0134 in L? Use hub 1. No split shipments.,1,3,False
+R0232,dev,en,"Need LB-0281, size ?, 13 mixed 3-packs. Use hub 4. Split any remainder to hub 3.",4,3,True
+R0233,dev,en,Can you reserve 87 mixed 3-packs of LB-0213 in XXL? Use hub 4. No split shipments.,4,1,False
+R0234,dev,vi,"Mã LB-0249 cỡ XL, cần 42 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,4,False
+R0235,dev,en,Can you reserve 85 mixed 3-packs of LB-0036 in L? Use hub 1. Split any remainder to hub 2.,1,2,True
+R0236,dev,vi,"Mã LB-0102 cỡ 3XL, cần 55 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,1,False
+R0237,dev,en,Can you reserve 53 mixed 3-packs of LB-0006 in M? Use hub 3. No split shipments.,3,1,False
+R0238,dev,vi,"Mã LB-0204 cỡ XL, cần 49 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,2,False
+R0239,dev,en,"Need LB-0120, size XL, 91 mixed 3-packs. Use hub 4. No split shipments.",4,3,False
+R0240,dev,vi,"Giữ giúp chị 64 bộ 3 phối màu mã LB-0246, size L. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.",1,2,True
+R0241,dev,en,"Please hold 23 mixed 3-packs, LB-0140 / 3XL. Use hub 4. Split any remainder to hub 2.",4,2,True
+R0242,dev,vi,Chốt đơn LB-0205 / L / 91 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.,2,3,True
+R0243,dev,en,"Please hold 64 mixed 3-packs, LB-0252 / M. Use hub 4. No split shipments.",4,3,False
+R0244,dev,vi,Chốt đơn LB-0143 / L / 32 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.,1,3,True
+R0245,dev,en,Can you reserve 131 mixed 3-packs of LB-0107 in L? Use hub 4. Split any remainder to hub 1.,4,1,True
+R0246,dev,en,"Need LB-0274, size 3XL, 52 mixed 3-packs. Use hub 1. No split shipments.",1,2,False
+R0247,dev,vi,Chốt đơn LB-0064 / M / 38 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.,4,2,True
+R0248,dev,en,"Please hold 42 mixed 3-packs, LB-0144 / ?. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0249,dev,vi,Chốt đơn LB-0096 / XXL / 44 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.,1,4,True
+R0250,dev,vi,"Mã LB-0244 cỡ 3XL, cần 69 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,2,False
+R0251,dev,en,"Need LB-0003, size ?, 52 mixed 3-packs. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0252,dev,vi,"Mã LB-0162 cỡ M, cần 88 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0253,dev,vi,"Giữ giúp chị 33 bộ 3 phối màu mã LB-0052, size 3XL. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0254,dev,vi,Chốt đơn LB-0106 / 3XL / 41 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,4,False
+R0255,dev,vi,Chốt đơn LB-0273 / L / 2 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R0256,dev,vi,Chốt đơn LB-0066 / XL / 83 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,1,False
+R0257,dev,en,"Please hold 66 mixed 3-packs, LB-0003 / L. Use hub 3. No split shipments.",3,4,False
+R0258,dev,vi,"Mã LB-0035 cỡ XL, cần 26 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0259,dev,vi,"Mã LB-0077 cỡ M, cần 93 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0260,dev,vi,"Giữ giúp chị 17 bộ 3 phối màu mã LB-0001, size XL. Ưu tiên kho 1. Không tách kho.",1,2,False
+R0261,dev,vi,Chốt đơn LB-0044 / M / 76 cái nhé. Ưu tiên kho 4. Không tách kho.,4,1,False
+R0262,dev,vi,Chốt đơn LB-0214 / L / 58 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R0263,dev,en,"Need LB-0273, size XXL, 82 pieces. Use hub 3. No split shipments.",3,2,False
+R0264,dev,vi,"Mã LB-0265 cỡ XXL, cần 70 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,2,False
+R0265,dev,en,"Need LB-0133, size L, 143 mixed 3-packs. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0266,dev,vi,Chốt đơn LB-0231 / L / 42 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,3,False
+R0267,dev,vi,"Mã LB-0131 cỡ 3XL, cần 39 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0268,dev,en,"Please hold 68 mixed 3-packs, LB-0188 / L. Use hub 2. No split shipments.",2,1,False
+R0269,dev,en,"Please hold 110 mixed 3-packs, LB-0166 / L. Use hub 1. Split any remainder to hub 3.",1,3,True
+R0270,dev,en,"Please hold 76 mixed 3-packs, LB-0014 / L. Use hub 4. No split shipments.",4,3,False
+R0271,dev,en,Can you reserve 120 mixed 3-packs of LB-0178 in XXL? Use hub 3. Split any remainder to hub 4.,3,4,True
+R0272,dev,en,Can you reserve 86 mixed 3-packs of LB-0187 in L? Use hub 3. Split any remainder to hub 1.,3,1,True
+R0273,dev,en,Can you reserve 40 mixed 3-packs of LB-0053 in XL? Use hub 1. No split shipments.,1,3,False
+R0274,dev,en,"Please hold 58 mixed 3-packs, LB-0079 / M. Use hub 3. No split shipments.",3,1,False
+R0275,dev,vi,"Giữ giúp chị 56 bộ 3 phối màu mã LB-0036, size XXL. Ưu tiên kho 1. Không tách kho.",1,2,False
+R0276,dev,vi,Chốt đơn LB-0168 / L / 48 cái nhé. Ưu tiên kho 1. Không tách kho.,1,3,False
+R0277,dev,vi,"Giữ giúp chị 70 bộ 3 phối màu mã LB-0006, size XL. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0278,dev,vi,"Mã LB-0258 cỡ XXL, cần 92 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.",1,3,True
+R0279,dev,en,"Please hold 76 mixed 3-packs, LB-0153 / XL. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0280,dev,en,"Please hold 68 mixed 3-packs, LB-0237 / XL. Use hub 3. No split shipments.",3,1,False
+R0281,dev,vi,Chốt đơn LB-0218 / 3XL / 75 cái nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R0282,dev,vi,"Mã LB-0210 cỡ M, cần 46 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,1,False
+R0283,dev,en,"Need LB-0152, size L, 8 mixed 3-packs. Use hub 1. Split any remainder to hub 3.",1,3,True
+R0284,dev,en,Can you reserve 80 mixed 3-packs of LB-0015 in ?? Use hub 2. No split shipments.,2,1,False
+R0285,dev,en,Can you reserve 34 mixed 3-packs of LB-0269 in 3XL? Use hub 1. No split shipments.,1,3,False
+R0286,dev,en,Can you reserve 99 mixed 3-packs of LB-0035 in 3XL? Use hub 4. No split shipments.,4,3,False
+R0287,dev,vi,"Mã LB-0004 cỡ ?, cần 31 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R0288,dev,vi,Chốt đơn LB-0030 / 3XL / 62 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,1,False
+R0289,dev,en,"Need LB-0248, size 3XL, 29 mixed 3-packs. Use hub 3. No split shipments.",3,1,False
+R0290,dev,en,"Need LB-0081, size L, 77 mixed 3-packs. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0291,dev,vi,"Giữ giúp chị 8 bộ 3 phối màu mã LB-0244, size 3XL. Ưu tiên kho 3. Không tách kho.",3,1,False
+R0292,dev,en,Can you reserve 9 mixed 3-packs of LB-0190 in XL? Use hub 2. No split shipments.,2,4,False
+R0293,dev,en,"Please hold 67 mixed 3-packs, LB-0102 / XL. Use hub 2. Split any remainder to hub 3.",2,3,True
+R0294,dev,vi,"Mã LB-0006 cỡ M, cần 100 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0295,dev,en,Can you reserve 52 mixed 3-packs of LB-0172 in ?? Use hub 1. No split shipments.,1,2,False
+R0296,dev,en,"Need LB-0237, size XXL, 44 mixed 3-packs. Use hub 2. No split shipments.",2,4,False
+R0297,dev,vi,"Giữ giúp chị 21 bộ 3 phối màu mã LB-0204, size L. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0298,dev,vi,Chốt đơn LB-0113 / XXL / 107 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,1,False
+R0299,dev,vi,Chốt đơn LB-0028 / M / 24 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.,4,1,True
+R0300,dev,en,"Need LB-0271, size XXL, 12 mixed 3-packs. Use hub 4. No split shipments.",4,1,False
+R0301,dev,vi,"Mã LB-0033 cỡ 3XL, cần 96 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,1,False
+R0302,dev,vi,"Giữ giúp chị 72 bộ 3 phối màu mã LB-0271, size XL. Ưu tiên kho 3. Không tách kho.",3,4,False
+R0303,dev,en,"Please hold 81 mixed 3-packs, LB-0254 / L. Use hub 2. No split shipments.",2,1,False
+R0304,dev,en,"Please hold 27 mixed 3-packs, LB-0133 / M. Use hub 3. No split shipments.",3,2,False
+R0305,dev,vi,"Mã LB-0266 cỡ XXL, cần 45 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R0306,dev,vi,"Mã LB-0253 cỡ ?, cần 75 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0307,dev,en,"Please hold 113 mixed 3-packs, LB-0155 / 3XL. Use hub 1. No split shipments.",1,4,False
+R0308,dev,en,"Please hold 117 mixed 3-packs, LB-0191 / M. Use hub 1. No split shipments.",1,4,False
+R0309,dev,en,"Please hold 2 mixed 3-packs, LB-0272 / 3XL. Use hub 4. Split any remainder to hub 2.",4,2,True
+R0310,dev,en,Can you reserve 28 mixed 3-packs of LB-0237 in ?? Use hub 3. Split any remainder to hub 2.,3,2,True
+R0311,dev,en,"Need LB-0215, size XL, 54 mixed 3-packs. Use hub 1. Split any remainder to hub 4.",1,4,True
+R0312,dev,vi,"Mã LB-0209 cỡ XXL, cần 85 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0313,dev,en,Can you reserve 14 mixed 3-packs of LB-0077 in M? Use hub 4. Split any remainder to hub 2.,4,2,True
+R0314,dev,en,"Please hold 67 mixed 3-packs, LB-0180 / L. Use hub 4. No split shipments.",4,2,False
+R0315,dev,vi,"Giữ giúp chị 96 bộ 3 phối màu mã LB-0227, size M. Ưu tiên kho 4. Không tách kho.",4,3,False
+R0316,dev,vi,Chốt đơn LB-0237 / ? / 23 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R0317,dev,en,"Please hold 90 mixed 3-packs, LB-0237 / L. Use hub 3. No split shipments.",3,1,False
+R0318,dev,vi,"Mã LB-0120 cỡ ?, cần 83 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.",3,2,True
+R0319,dev,vi,"Mã LB-0016 cỡ XL, cần 126 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R0320,dev,en,"Please hold 53 mixed 3-packs, LB-0103 / XL. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0321,dev,vi,Chốt đơn LB-0025 / ? / 85 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,2,False
+R0322,dev,en,Can you reserve 77 mixed 3-packs of LB-0227 in L? Use hub 2. No split shipments.,2,3,False
+R0323,dev,vi,"Giữ giúp chị 35 bộ 3 phối màu mã LB-0215, size 3XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0324,dev,en,Can you reserve 25 mixed 3-packs of LB-0269 in ?? Use hub 2. Split any remainder to hub 3.,2,3,True
+R0325,dev,vi,"Giữ giúp chị 15 bộ 3 phối màu mã LB-0090, size XXL. Ưu tiên kho 4. Không tách kho.",4,2,False
+R0326,dev,vi,"Giữ giúp chị 91 cái mã LB-0052, size L. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0327,dev,vi,"Mã LB-0275 cỡ XL, cần 51 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0328,dev,en,"Please hold 2 mixed 3-packs, LB-0287 / 3XL. Use hub 4. No split shipments.",4,1,False
+R0329,dev,en,Can you reserve 44 mixed 3-packs of LB-0080 in L? Use hub 3. Split any remainder to hub 4.,3,4,True
+R0330,dev,en,"Need LB-0067, size XL, 39 mixed 3-packs. Use hub 2. No split shipments.",2,3,False
+R0331,dev,en,"Please hold 36 mixed 3-packs, LB-0167 / M. Use hub 4. Split any remainder to hub 2.",4,2,True
+R0332,dev,vi,"Mã LB-0110 cỡ XL, cần 119 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,3,False
+R0333,dev,vi,"Mã LB-0273 cỡ M, cần 6 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0334,dev,en,"Please hold 3 mixed 3-packs, LB-0213 / XL. Use hub 1. No split shipments.",1,4,False
+R0335,dev,vi,Chốt đơn LB-0057 / XL / 48 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,3,False
+R0336,dev,en,Can you reserve 64 mixed 3-packs of LB-0124 in 3XL? Use hub 4. Split any remainder to hub 1.,4,1,True
+R0337,dev,en,Can you reserve 7 mixed 3-packs of LB-0275 in ?? Use hub 3. Split any remainder to hub 1.,3,1,True
+R0338,dev,vi,"Giữ giúp chị 12 bộ 3 phối màu mã LB-0237, size 3XL. Ưu tiên kho 1. Không tách kho.",1,2,False
+R0339,dev,en,"Please hold 73 mixed 3-packs, LB-0239 / L. Use hub 2. No split shipments.",2,3,False
+R0340,dev,vi,Chốt đơn LB-0099 / L / 36 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R0341,dev,vi,"Mã LB-0166 cỡ ?, cần 55 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,3,False
+R0342,dev,vi,"Giữ giúp chị 20 bộ 3 phối màu mã LB-0180, size M. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0343,dev,en,Can you reserve 13 mixed 3-packs of LB-0221 in L? Use hub 4. Split any remainder to hub 1.,4,1,True
+R0344,dev,vi,Chốt đơn LB-0218 / L / 40 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,1,False
+R0345,dev,en,"Need LB-0071, size ?, 72 mixed 3-packs. Use hub 3. No split shipments.",3,2,False
+R0346,dev,vi,Chốt đơn LB-0290 / XL / 44 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,3,False
+R0347,dev,vi,"Giữ giúp chị 58 bộ 3 phối màu mã LB-0057, size XXL. Ưu tiên kho 3. Không tách kho.",3,1,False
+R0348,dev,en,Can you reserve 12 mixed 3-packs of LB-0082 in L? Use hub 3. Split any remainder to hub 4.,3,4,True
+R0349,dev,en,Can you reserve 62 mixed 3-packs of LB-0012 in L? Use hub 3. No split shipments.,3,4,False
+R0350,dev,vi,"Giữ giúp chị 62 bộ 3 phối màu mã LB-0083, size XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0351,dev,vi,Chốt đơn LB-0002 / XL / 50 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.,2,4,True
+R0352,dev,en,"Need LB-0199, size L, 45 pieces. Use hub 2. No split shipments.",2,1,False
+R0353,dev,vi,"Giữ giúp chị 25 bộ 3 phối màu mã LB-0264, size L. Ưu tiên kho 3. Không tách kho.",3,2,False
+R0354,dev,vi,"Mã LB-0283 cỡ M, cần 10 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,3,False
+R0355,dev,vi,"Mã LB-0059 cỡ XL, cần 64 cái. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0356,dev,en,Can you reserve 73 pieces of LB-0073 in 3XL? Use hub 1. Split any remainder to hub 3.,1,3,True
+R0357,dev,vi,Chốt đơn LB-0183 / 3XL / 49 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,1,False
+R0358,dev,vi,Chốt đơn LB-0249 / L / 47 cái nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.,4,1,True
+R0359,dev,en,"Please hold 87 mixed 3-packs, LB-0286 / XL. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0360,dev,en,Can you reserve 66 mixed 3-packs of LB-0178 in M? Use hub 3. Split any remainder to hub 1.,3,1,True
+R0361,dev,vi,"Mã LB-0102 cỡ ?, cần 95 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,2,False
+R0362,dev,vi,"Mã LB-0210 cỡ XXL, cần 9 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,1,False
+R0363,dev,en,"Please hold 52 mixed 3-packs, LB-0080 / M. Use hub 2. Split any remainder to hub 1.",2,1,True
+R0364,dev,en,"Please hold 33 mixed 3-packs, LB-0007 / XXL. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0365,dev,vi,Chốt đơn LB-0066 / 3XL / 48 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,3,False
+R0366,dev,en,Can you reserve 22 mixed 3-packs of LB-0278 in 3XL? Use hub 2. Split any remainder to hub 3.,2,3,True
+R0367,dev,en,Can you reserve 20 pieces of LB-0190 in L? Use hub 3. Split any remainder to hub 1.,3,1,True
+R0368,dev,vi,"Mã LB-0003 cỡ XXL, cần 90 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,1,False
+R0369,dev,en,"Need LB-0258, size XL, 94 mixed 3-packs. Use hub 3. No split shipments.",3,2,False
+R0370,dev,vi,Chốt đơn LB-0266 / XXL / 39 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,3,False
+R0371,dev,vi,"Giữ giúp chị 29 bộ 3 phối màu mã LB-0175, size L. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0372,dev,en,"Need LB-0064, size 3XL, 34 mixed 3-packs. Use hub 1. No split shipments.",1,3,False
+R0373,dev,en,"Please hold 51 pieces, LB-0101 / L. Use hub 4. No split shipments.",4,1,False
+R0374,dev,en,Can you reserve 38 mixed 3-packs of LB-0277 in 3XL? Use hub 1. No split shipments.,1,4,False
+R0375,dev,vi,"Mã LB-0035 cỡ XL, cần 45 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0376,dev,en,"Please hold 54 mixed 3-packs, LB-0142 / ?. Use hub 1. No split shipments.",1,2,False
+R0377,dev,vi,Chốt đơn LB-0298 / XXL / 37 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.,3,4,True
+R0378,dev,en,"Need LB-0162, size L, 61 mixed 3-packs. Use hub 4. No split shipments.",4,3,False
+R0379,dev,en,Can you reserve 51 pieces of LB-0210 in 3XL? Use hub 3. Split any remainder to hub 1.,3,1,True
+R0380,dev,vi,Chốt đơn LB-0275 / M / 121 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,2,False
+R0381,dev,vi,Chốt đơn LB-0002 / XL / 33 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,4,False
+R0382,dev,en,"Please hold 37 mixed 3-packs, LB-0146 / 3XL. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0383,dev,en,Can you reserve 80 mixed 3-packs of LB-0177 in L? Use hub 3. Split any remainder to hub 1.,3,1,True
+R0384,dev,en,Can you reserve 62 mixed 3-packs of LB-0139 in M? Use hub 4. Split any remainder to hub 3.,4,3,True
+R0385,dev,en,"Need LB-0060, size 3XL, 50 mixed 3-packs. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0386,dev,vi,"Mã LB-0208 cỡ M, cần 27 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,4,False
+R0387,dev,vi,"Mã LB-0112 cỡ L, cần 66 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0388,dev,en,"Please hold 26 mixed 3-packs, LB-0101 / M. Use hub 3. No split shipments.",3,1,False
+R0389,dev,en,Can you reserve 90 mixed 3-packs of LB-0198 in L? Use hub 3. No split shipments.,3,2,False
+R0390,dev,vi,"Giữ giúp chị 22 bộ 3 phối màu mã LB-0189, size XXL. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0391,dev,vi,"Giữ giúp chị 35 bộ 3 phối màu mã LB-0197, size L. Ưu tiên kho 4. Không tách kho.",4,2,False
+R0392,dev,vi,"Giữ giúp chị 69 bộ 3 phối màu mã LB-0196, size M. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.",1,3,True
+R0393,dev,en,Can you reserve 55 mixed 3-packs of LB-0278 in L? Use hub 2. Split any remainder to hub 4.,2,4,True
+R0394,dev,vi,"Giữ giúp chị 29 bộ 3 phối màu mã LB-0267, size XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.",3,2,True
+R0395,dev,vi,Chốt đơn LB-0012 / XL / 26 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.,1,4,True
+R0396,dev,en,"Need LB-0076, size XL, 67 mixed 3-packs. Use hub 1. Split any remainder to hub 4.",1,4,True
+R0397,dev,en,"Please hold 58 mixed 3-packs, LB-0056 / L. Use hub 4. No split shipments.",4,3,False
+R0398,dev,en,Can you reserve 50 mixed 3-packs of LB-0101 in XXL? Use hub 4. No split shipments.,4,3,False
+R0399,dev,vi,Chốt đơn LB-0200 / ? / 2 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R0400,test,vi,Chốt đơn LB-0901 / XL / 127 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.,2,4,True
+R0401,test,en,"Please hold 83 mixed 3-packs, LB-0786 / XL. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0402,test,vi,"Giữ giúp chị 39 bộ 3 phối màu mã LB-0749, size M. Ưu tiên kho 1. Không tách kho.",1,3,False
+R0403,test,vi,Chốt đơn LB-0632 / XL / 13 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R0404,test,en,"Please hold 53 mixed 3-packs, LB-0532 / XXL. Use hub 2. No split shipments.",2,1,False
+R0405,test,en,"Please hold 97 mixed 3-packs, LB-0661 / L. Use hub 2. No split shipments.",2,4,False
+R0406,test,en,Can you reserve 38 mixed 3-packs of LB-0510 in 3XL? Use hub 2. Split any remainder to hub 1.,2,1,True
+R0407,test,vi,"Mã LB-0529 cỡ XXL, cần 51 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R0408,test,vi,"Giữ giúp chị 63 bộ 3 phối màu mã LB-0823, size XL. Ưu tiên kho 1. Không tách kho.",1,2,False
+R0409,test,en,Can you reserve 44 mixed 3-packs of LB-0699 in XXL? Use hub 2. Split any remainder to hub 3.,2,3,True
+R0410,test,en,Can you reserve 50 pieces of LB-0987 in L? Use hub 2. Split any remainder to hub 1.,2,1,True
+R0411,test,vi,"Mã LB-0964 cỡ M, cần 39 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.",3,2,True
+R0412,test,vi,Chốt đơn LB-0628 / ? / 19 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.,3,1,True
+R0413,test,vi,"Giữ giúp chị 59 cái mã LB-0547, size M. Ưu tiên kho 1. Không tách kho.",1,2,False
+R0414,test,en,"Please hold 17 mixed 3-packs, LB-0668 / XXL. Use hub 2. No split shipments.",2,3,False
+R0415,test,vi,Chốt đơn LB-0593 / XXL / 40 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.,3,1,True
+R0416,test,vi,Chốt đơn LB-0538 / XXL / 117 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,2,False
+R0417,test,vi,Chốt đơn LB-0576 / L / 71 cái nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.,3,4,True
+R0418,test,en,Can you reserve 127 mixed 3-packs of LB-0492 in XXL? Use hub 4. No split shipments.,4,2,False
+R0419,test,en,"Please hold 45 mixed 3-packs, LB-0325 / M. Use hub 4. No split shipments.",4,2,False
+R0420,test,vi,"Giữ giúp chị 41 bộ 3 phối màu mã LB-0499, size XXL. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0421,test,en,"Please hold 72 mixed 3-packs, LB-0381 / ?. Use hub 4. No split shipments.",4,2,False
+R0422,test,vi,"Mã LB-0662 cỡ M, cần 66 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R0423,test,en,"Please hold 1 mixed 3-packs, LB-0346 / 3XL. Use hub 4. No split shipments.",4,1,False
+R0424,test,en,"Please hold 92 mixed 3-packs, LB-0305 / L. Use hub 4. Split any remainder to hub 2.",4,2,True
+R0425,test,vi,"Giữ giúp chị 71 bộ 3 phối màu mã LB-0883, size XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0426,test,vi,"Giữ giúp chị 9 bộ 3 phối màu mã LB-0667, size 3XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0427,test,vi,"Giữ giúp chị 71 bộ 3 phối màu mã LB-0388, size 3XL. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0428,test,en,"Please hold 51 mixed 3-packs, LB-0459 / XL. Use hub 4. No split shipments.",4,1,False
+R0429,test,vi,"Mã LB-0637 cỡ ?, cần 88 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,4,False
+R0430,test,en,"Need LB-0713, size XXL, 30 mixed 3-packs. Use hub 3. No split shipments.",3,4,False
+R0431,test,vi,"Mã LB-0638 cỡ XXL, cần 72 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R0432,test,en,Can you reserve 137 pieces of LB-0422 in M? Use hub 4. No split shipments.,4,3,False
+R0433,test,en,Can you reserve 44 mixed 3-packs of LB-0805 in L? Use hub 4. No split shipments.,4,2,False
+R0434,test,en,Can you reserve 48 mixed 3-packs of LB-0516 in M? Use hub 1. No split shipments.,1,4,False
+R0435,test,vi,"Giữ giúp chị 4 bộ 3 phối màu mã LB-0525, size ?. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0436,test,en,"Please hold 80 mixed 3-packs, LB-0882 / 3XL. Use hub 3. Split any remainder to hub 4.",3,4,True
+R0437,test,en,Can you reserve 105 mixed 3-packs of LB-0756 in XXL? Use hub 1. Split any remainder to hub 4.,1,4,True
+R0438,test,en,"Please hold 36 mixed 3-packs, LB-0697 / XL. Use hub 3. Split any remainder to hub 4.",3,4,True
+R0439,test,en,"Need LB-0771, size 3XL, 113 pieces. Use hub 3. No split shipments.",3,4,False
+R0440,test,en,"Please hold 19 pieces, LB-0599 / M. Use hub 1. No split shipments.",1,4,False
+R0441,test,en,"Please hold 5 mixed 3-packs, LB-0914 / XXL. Use hub 1. No split shipments.",1,4,False
+R0442,test,en,"Need LB-0381, size M, 35 mixed 3-packs. Use hub 4. No split shipments.",4,1,False
+R0443,test,en,"Please hold 117 mixed 3-packs, LB-0322 / ?. Use hub 4. No split shipments.",4,1,False
+R0444,test,vi,"Mã LB-0674 cỡ M, cần 34 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0445,test,vi,"Mã LB-0685 cỡ 3XL, cần 107 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,3,False
+R0446,test,en,"Please hold 20 mixed 3-packs, LB-0345 / L. Use hub 2. Split any remainder to hub 1.",2,1,True
+R0447,test,en,"Need LB-0755, size L, 46 mixed 3-packs. Use hub 2. Split any remainder to hub 1.",2,1,True
+R0448,test,vi,"Mã LB-0537 cỡ M, cần 87 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0449,test,vi,Chốt đơn LB-0588 / ? / 43 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.,1,4,True
+R0450,test,vi,Chốt đơn LB-0979 / XXL / 90 cái nhé. Ưu tiên kho 2. Không tách kho.,2,3,False
+R0451,test,en,"Need LB-0647, size M, 11 mixed 3-packs. Use hub 1. No split shipments.",1,2,False
+R0452,test,en,"Need LB-0965, size M, 70 mixed 3-packs. Use hub 1. Split any remainder to hub 3.",1,3,True
+R0453,test,en,"Please hold 71 mixed 3-packs, LB-0634 / L. Use hub 3. Split any remainder to hub 2.",3,2,True
+R0454,test,vi,"Mã LB-0616 cỡ XL, cần 82 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.",3,2,True
+R0455,test,en,Can you reserve 52 mixed 3-packs of LB-0737 in M? Use hub 3. No split shipments.,3,4,False
+R0456,test,vi,Chốt đơn LB-0706 / M / 29 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,4,False
+R0457,test,en,Can you reserve 38 mixed 3-packs of LB-0633 in XL? Use hub 4. No split shipments.,4,2,False
+R0458,test,vi,"Mã LB-0359 cỡ L, cần 17 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0459,test,vi,"Giữ giúp chị 143 bộ 3 phối màu mã LB-0746, size XL. Ưu tiên kho 4. Không tách kho.",4,1,False
+R0460,test,vi,"Mã LB-0725 cỡ XXL, cần 75 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,4,False
+R0461,test,vi,"Giữ giúp chị 94 cái mã LB-0762, size M. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0462,test,vi,Chốt đơn LB-0590 / L / 35 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.,4,2,True
+R0463,test,en,"Need LB-0804, size 3XL, 8 mixed 3-packs. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0464,test,en,Can you reserve 26 mixed 3-packs of LB-0381 in 3XL? Use hub 3. No split shipments.,3,2,False
+R0465,test,vi,Chốt đơn LB-0665 / XL / 81 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.,1,4,True
+R0466,test,vi,"Mã LB-0519 cỡ L, cần 58 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,2,False
+R0467,test,vi,"Mã LB-0942 cỡ L, cần 4 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.",1,2,True
+R0468,test,vi,"Giữ giúp chị 65 bộ 3 phối màu mã LB-0647, size XL. Ưu tiên kho 2. Không tách kho.",2,1,False
+R0469,test,vi,Chốt đơn LB-0353 / XXL / 100 cái nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.,1,2,True
+R0470,test,vi,"Giữ giúp chị 43 bộ 3 phối màu mã LB-0356, size XXL. Ưu tiên kho 3. Không tách kho.",3,4,False
+R0471,test,vi,"Giữ giúp chị 101 bộ 3 phối màu mã LB-0670, size M. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0472,test,vi,"Giữ giúp chị 44 bộ 3 phối màu mã LB-0688, size XL. Ưu tiên kho 4. Không tách kho.",4,3,False
+R0473,test,vi,"Mã LB-0831 cỡ M, cần 41 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0474,test,vi,"Mã LB-0367 cỡ ?, cần 96 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0475,test,en,"Please hold 41 mixed 3-packs, LB-0763 / M. Use hub 4. No split shipments.",4,1,False
+R0476,test,en,Can you reserve 71 pieces of LB-0347 in L? Use hub 1. No split shipments.,1,4,False
+R0477,test,vi,"Mã LB-0354 cỡ XL, cần 66 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,3,False
+R0478,test,en,Can you reserve 81 mixed 3-packs of LB-0930 in XL? Use hub 1. Split any remainder to hub 4.,1,4,True
+R0479,test,en,"Please hold 47 mixed 3-packs, LB-0738 / M. Use hub 3. Split any remainder to hub 4.",3,4,True
+R0480,test,en,"Need LB-0860, size XXL, 98 mixed 3-packs. Use hub 1. No split shipments.",1,4,False
+R0481,test,vi,Chốt đơn LB-0363 / 3XL / 22 cái nhé. Ưu tiên kho 1. Không tách kho.,1,3,False
+R0482,test,vi,"Giữ giúp chị 57 bộ 3 phối màu mã LB-0477, size ?. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0483,test,en,"Please hold 86 mixed 3-packs, LB-0936 / 3XL. Use hub 4. No split shipments.",4,1,False
+R0484,test,vi,"Giữ giúp chị 52 bộ 3 phối màu mã LB-0727, size XL. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0485,test,en,"Need LB-0342, size L, 87 mixed 3-packs. Use hub 2. Split any remainder to hub 1.",2,1,True
+R0486,test,en,Can you reserve 85 pieces of LB-0995 in L? Use hub 4. No split shipments.,4,1,False
+R0487,test,en,Can you reserve 42 mixed 3-packs of LB-0320 in 3XL? Use hub 2. Split any remainder to hub 3.,2,3,True
+R0488,test,en,"Please hold 40 mixed 3-packs, LB-0489 / L. Use hub 1. No split shipments.",1,4,False
+R0489,test,en,Can you reserve 93 pieces of LB-0900 in XL? Use hub 1. No split shipments.,1,3,False
+R0490,test,vi,Chốt đơn LB-0501 / 3XL / 36 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,3,False
+R0491,test,vi,"Mã LB-0744 cỡ XXL, cần 49 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,3,False
+R0492,test,en,"Need LB-0838, size XXL, 35 mixed 3-packs. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0493,test,en,"Need LB-0536, size L, 110 mixed 3-packs. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0494,test,en,"Please hold 14 mixed 3-packs, LB-0767 / 3XL. Use hub 3. No split shipments.",3,1,False
+R0495,test,en,Can you reserve 63 mixed 3-packs of LB-0359 in M? Use hub 3. Split any remainder to hub 2.,3,2,True
+R0496,test,en,Can you reserve 9 mixed 3-packs of LB-0526 in XL? Use hub 3. No split shipments.,3,2,False
+R0497,test,vi,"Mã LB-0310 cỡ XL, cần 45 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,2,False
+R0498,test,vi,"Mã LB-0855 cỡ M, cần 100 cái. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,3,False
+R0499,test,en,Can you reserve 55 mixed 3-packs of LB-0497 in M? Use hub 1. Split any remainder to hub 2.,1,2,True
+R0500,test,vi,"Giữ giúp chị 160 bộ 3 phối màu mã LB-0551, size 3XL. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0501,test,vi,Chốt đơn LB-0533 / 3XL / 137 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.,4,2,True
+R0502,test,en,"Need LB-0310, size L, 77 mixed 3-packs. Use hub 3. No split shipments.",3,2,False
+R0503,test,vi,"Mã LB-0722 cỡ ?, cần 77 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,3,False
+R0504,test,vi,Chốt đơn LB-0924 / L / 105 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.,4,1,True
+R0505,test,vi,Chốt đơn LB-0729 / XXL / 106 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R0506,test,en,"Please hold 57 pieces, LB-0389 / L. Use hub 1. Split any remainder to hub 4.",1,4,True
+R0507,test,vi,"Mã LB-0600 cỡ M, cần 19 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0508,test,en,"Please hold 64 mixed 3-packs, LB-0926 / XL. Use hub 4. No split shipments.",4,3,False
+R0509,test,en,"Please hold 19 mixed 3-packs, LB-0667 / XL. Use hub 2. Split any remainder to hub 3.",2,3,True
+R0510,test,vi,Chốt đơn LB-0952 / XL / 68 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,4,False
+R0511,test,vi,"Giữ giúp chị 149 cái mã LB-0759, size XL. Ưu tiên kho 1. Không tách kho.",1,4,False
+R0512,test,vi,Chốt đơn LB-0885 / M / 68 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R0513,test,vi,Chốt đơn LB-0766 / 3XL / 111 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,2,False
+R0514,test,vi,"Mã LB-0866 cỡ 3XL, cần 19 cái. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,2,False
+R0515,test,en,"Need LB-0535, size XL, 56 mixed 3-packs. Use hub 1. No split shipments.",1,2,False
+R0516,test,en,"Please hold 13 mixed 3-packs, LB-0714 / M. Use hub 2. No split shipments.",2,1,False
+R0517,test,en,Can you reserve 57 mixed 3-packs of LB-1000 in ?? Use hub 2. No split shipments.,2,1,False
+R0518,test,vi,"Mã LB-0709 cỡ L, cần 27 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0519,test,vi,Chốt đơn LB-0346 / M / 75 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.,4,2,True
+R0520,test,vi,Chốt đơn LB-0926 / ? / 35 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R0521,test,en,Can you reserve 12 mixed 3-packs of LB-0557 in XXL? Use hub 3. No split shipments.,3,1,False
+R0522,test,vi,"Mã LB-0388 cỡ 3XL, cần 32 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,1,False
+R0523,test,vi,"Mã LB-0671 cỡ XXL, cần 30 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R0524,test,en,"Need LB-0651, size XXL, 105 mixed 3-packs. Use hub 2. Split any remainder to hub 1.",2,1,True
+R0525,test,vi,Chốt đơn LB-0646 / ? / 81 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,4,False
+R0526,test,en,Can you reserve 137 mixed 3-packs of LB-0733 in XL? Use hub 1. Split any remainder to hub 4.,1,4,True
+R0527,test,en,Can you reserve 69 mixed 3-packs of LB-0651 in XL? Use hub 1. Split any remainder to hub 3.,1,3,True
+R0528,test,vi,"Giữ giúp chị 77 bộ 3 phối màu mã LB-0488, size XXL. Ưu tiên kho 1. Không tách kho.",1,3,False
+R0529,test,vi,"Mã LB-0920 cỡ ?, cần 51 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.",1,3,True
+R0530,test,vi,"Mã LB-0940 cỡ L, cần 92 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,2,False
+R0531,test,en,"Need LB-0828, size ?, 110 mixed 3-packs. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0532,test,en,Can you reserve 10 mixed 3-packs of LB-0453 in 3XL? Use hub 1. Split any remainder to hub 3.,1,3,True
+R0533,test,vi,"Giữ giúp chị 43 bộ 3 phối màu mã LB-0528, size 3XL. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0534,test,en,"Need LB-0488, size ?, 69 mixed 3-packs. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0535,test,vi,"Mã LB-0936 cỡ L, cần 125 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R0536,test,vi,Chốt đơn LB-0386 / M / 94 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R0537,test,vi,Chốt đơn LB-0381 / XL / 8 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.,2,3,True
+R0538,test,en,"Need LB-0981, size 3XL, 109 mixed 3-packs. Use hub 2. Split any remainder to hub 3.",2,3,True
+R0539,test,en,"Need LB-0571, size XL, 92 mixed 3-packs. Use hub 1. No split shipments.",1,3,False
+R0540,test,en,"Please hold 106 mixed 3-packs, LB-0400 / 3XL. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0541,test,en,Can you reserve 74 mixed 3-packs of LB-0384 in 3XL? Use hub 3. Split any remainder to hub 1.,3,1,True
+R0542,test,vi,"Giữ giúp chị 65 cái mã LB-0840, size M. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0543,test,en,"Please hold 32 mixed 3-packs, LB-0630 / M. Use hub 3. No split shipments.",3,2,False
+R0544,test,vi,"Mã LB-0359 cỡ XL, cần 31 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0545,test,vi,Chốt đơn LB-0401 / XL / 71 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,3,False
+R0546,test,vi,Chốt đơn LB-0460 / XL / 10 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,1,False
+R0547,test,vi,Chốt đơn LB-0492 / XL / 45 cái nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.,2,3,True
+R0548,test,en,"Need LB-0534, size 3XL, 76 mixed 3-packs. Use hub 3. No split shipments.",3,4,False
+R0549,test,en,"Need LB-0399, size L, 66 mixed 3-packs. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0550,test,en,Can you reserve 33 mixed 3-packs of LB-0475 in 3XL? Use hub 4. Split any remainder to hub 3.,4,3,True
+R0551,test,en,"Please hold 100 mixed 3-packs, LB-0704 / M. Use hub 2. Split any remainder to hub 1.",2,1,True
+R0552,test,en,Can you reserve 29 mixed 3-packs of LB-0399 in XL? Use hub 2. Split any remainder to hub 4.,2,4,True
+R0553,test,en,"Please hold 112 mixed 3-packs, LB-0404 / M. Use hub 3. Split any remainder to hub 2.",3,2,True
+R0554,test,en,"Please hold 110 pieces, LB-0735 / XXL. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0555,test,vi,Chốt đơn LB-0324 / XL / 42 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.,4,1,True
+R0556,test,vi,"Mã LB-0670 cỡ 3XL, cần 39 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,3,False
+R0557,test,en,"Please hold 82 pieces, LB-0528 / M. Use hub 3. No split shipments.",3,1,False
+R0558,test,en,Can you reserve 36 mixed 3-packs of LB-0443 in XL? Use hub 1. No split shipments.,1,2,False
+R0559,test,en,"Please hold 16 mixed 3-packs, LB-0805 / XL. Use hub 4. Split any remainder to hub 2.",4,2,True
+R0560,test,en,"Please hold 3 mixed 3-packs, LB-0423 / L. Use hub 3. No split shipments.",3,1,False
+R0561,test,vi,"Giữ giúp chị 50 bộ 3 phối màu mã LB-0790, size L. Ưu tiên kho 1. Không tách kho.",1,3,False
+R0562,test,en,"Please hold 78 mixed 3-packs, LB-0902 / 3XL. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0563,test,vi,Chốt đơn LB-0546 / L / 54 cái nhé. Ưu tiên kho 3. Không tách kho.,3,1,False
+R0564,test,en,"Please hold 115 mixed 3-packs, LB-0899 / XXL. Use hub 3. Split any remainder to hub 2.",3,2,True
+R0565,test,vi,"Mã LB-0651 cỡ 3XL, cần 42 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,4,False
+R0566,test,vi,Chốt đơn LB-0823 / 3XL / 53 cái nhé. Ưu tiên kho 3. Không tách kho.,3,1,False
+R0567,test,vi,"Giữ giúp chị 31 bộ 3 phối màu mã LB-0817, size L. Ưu tiên kho 3. Không tách kho.",3,2,False
+R0568,test,en,"Please hold 129 pieces, LB-0496 / XXL. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0569,test,vi,"Giữ giúp chị 34 bộ 3 phối màu mã LB-0805, size XL. Ưu tiên kho 2. Không tách kho.",2,3,False
+R0570,test,vi,"Mã LB-0933 cỡ 3XL, cần 21 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,4,False
+R0571,test,vi,Chốt đơn LB-0786 / XL / 47 cái nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.,2,3,True
+R0572,test,en,"Please hold 66 mixed 3-packs, LB-0714 / 3XL. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0573,test,en,"Need LB-0544, size XL, 134 mixed 3-packs. Use hub 2. Split any remainder to hub 3.",2,3,True
+R0574,test,en,Can you reserve 60 pieces of LB-0989 in 3XL? Use hub 2. Split any remainder to hub 1.,2,1,True
+R0575,test,vi,"Mã LB-0831 cỡ XL, cần 114 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,1,False
+R0576,test,vi,"Mã LB-0765 cỡ XL, cần 36 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,2,False
+R0577,test,en,"Please hold 29 mixed 3-packs, LB-0407 / 3XL. Use hub 3. No split shipments.",3,4,False
+R0578,test,vi,"Mã LB-0803 cỡ L, cần 90 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.",3,2,True
+R0579,test,en,Can you reserve 71 mixed 3-packs of LB-0347 in M? Use hub 4. No split shipments.,4,2,False
+R0580,test,vi,"Mã LB-0585 cỡ 3XL, cần 79 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0581,test,en,Can you reserve 92 mixed 3-packs of LB-0422 in 3XL? Use hub 4. Split any remainder to hub 3.,4,3,True
+R0582,test,vi,"Mã LB-0850 cỡ XL, cần 15 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,1,False
+R0583,test,vi,Chốt đơn LB-0890 / ? / 53 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R0584,test,en,"Need LB-0588, size M, 86 mixed 3-packs. Use hub 1. Split any remainder to hub 4.",1,4,True
+R0585,test,en,"Need LB-0785, size M, 52 mixed 3-packs. Use hub 1. No split shipments.",1,4,False
+R0586,test,vi,"Giữ giúp chị 34 cái mã LB-0342, size L. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.",1,3,True
+R0587,test,vi,"Mã LB-0428 cỡ 3XL, cần 19 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,1,False
+R0588,test,vi,Chốt đơn LB-0345 / ? / 81 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,2,False
+R0589,test,en,"Please hold 1 mixed 3-packs, LB-0745 / XXL. Use hub 3. No split shipments.",3,4,False
+R0590,test,en,"Please hold 68 mixed 3-packs, LB-0433 / XL. Use hub 4. No split shipments.",4,3,False
+R0591,test,vi,"Giữ giúp chị 10 bộ 3 phối màu mã LB-0905, size XL. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0592,test,en,Can you reserve 34 pieces of LB-0527 in M? Use hub 4. No split shipments.,4,1,False
+R0593,test,en,Can you reserve 119 mixed 3-packs of LB-0782 in M? Use hub 1. Split any remainder to hub 4.,1,4,True
+R0594,test,vi,Chốt đơn LB-0643 / XL / 63 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,4,False
+R0595,test,en,"Need LB-0581, size XL, 52 mixed 3-packs. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0596,test,vi,"Mã LB-0685 cỡ L, cần 12 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,1,False
+R0597,test,en,"Please hold 79 mixed 3-packs, LB-0865 / XL. Use hub 4. No split shipments.",4,1,False
+R0598,test,en,Can you reserve 118 mixed 3-packs of LB-0348 in 3XL? Use hub 2. No split shipments.,2,1,False
+R0599,test,vi,Chốt đơn LB-0841 / 3XL / 75 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,1,False
+R0600,test,en,Can you reserve 39 mixed 3-packs of LB-0885 in 3XL? Use hub 3. No split shipments.,3,1,False
+R0601,test,en,Can you reserve 88 mixed 3-packs of LB-0955 in L? Use hub 4. Split any remainder to hub 3.,4,3,True
+R0602,test,en,Can you reserve 110 mixed 3-packs of LB-0828 in L? Use hub 3. No split shipments.,3,2,False
+R0603,test,vi,Chốt đơn LB-0413 / XL / 75 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R0604,test,en,"Please hold 141 mixed 3-packs, LB-0522 / XXL. Use hub 1. No split shipments.",1,3,False
+R0605,test,vi,"Mã LB-0606 cỡ XXL, cần 84 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,2,False
+R0606,test,en,"Please hold 20 mixed 3-packs, LB-0652 / 3XL. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0607,test,en,"Please hold 73 mixed 3-packs, LB-0461 / M. Use hub 3. Split any remainder to hub 4.",3,4,True
+R0608,test,vi,Chốt đơn LB-0506 / M / 59 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.,1,4,True
+R0609,test,en,"Need LB-0620, size XL, 50 mixed 3-packs. Use hub 4. No split shipments.",4,3,False
+R0610,test,en,"Need LB-0359, size XL, 68 mixed 3-packs. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0611,test,vi,Chốt đơn LB-0577 / M / 33 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.,1,3,True
+R0612,test,en,"Please hold 92 mixed 3-packs, LB-0502 / L. Use hub 2. No split shipments.",2,4,False
+R0613,test,vi,"Giữ giúp chị 38 cái mã LB-0988, size XXL. Ưu tiên kho 4. Không tách kho.",4,3,False
+R0614,test,vi,"Giữ giúp chị 82 cái mã LB-0419, size XL. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.",1,3,True
+R0615,test,en,"Need LB-0734, size M, 32 mixed 3-packs. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0616,test,vi,"Mã LB-0562 cỡ M, cần 43 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R0617,test,vi,"Giữ giúp chị 56 bộ 3 phối màu mã LB-0749, size ?. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0618,test,en,Can you reserve 70 mixed 3-packs of LB-0893 in XL? Use hub 4. Split any remainder to hub 1.,4,1,True
+R0619,test,vi,"Giữ giúp chị 47 bộ 3 phối màu mã LB-0365, size XXL. Ưu tiên kho 3. Không tách kho.",3,2,False
+R0620,test,en,Can you reserve 65 mixed 3-packs of LB-0754 in XXL? Use hub 3. Split any remainder to hub 1.,3,1,True
+R0621,test,vi,"Giữ giúp chị 74 bộ 3 phối màu mã LB-0461, size M. Ưu tiên kho 3. Không tách kho.",3,4,False
+R0622,test,vi,"Mã LB-0906 cỡ 3XL, cần 88 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,3,False
+R0623,test,vi,"Giữ giúp chị 72 bộ 3 phối màu mã LB-0877, size ?. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0624,test,vi,Chốt đơn LB-0600 / XL / 73 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,1,False
+R0625,test,vi,"Giữ giúp chị 78 bộ 3 phối màu mã LB-0345, size XL. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0626,test,en,Can you reserve 21 pieces of LB-0588 in XL? Use hub 3. No split shipments.,3,2,False
+R0627,test,vi,"Giữ giúp chị 82 bộ 3 phối màu mã LB-0735, size 3XL. Ưu tiên kho 1. Không tách kho.",1,3,False
+R0628,test,en,Can you reserve 3 mixed 3-packs of LB-0940 in L? Use hub 3. Split any remainder to hub 4.,3,4,True
+R0629,test,en,Can you reserve 6 mixed 3-packs of LB-0654 in 3XL? Use hub 3. Split any remainder to hub 2.,3,2,True
+R0630,test,en,Can you reserve 19 mixed 3-packs of LB-0657 in XL? Use hub 1. Split any remainder to hub 4.,1,4,True
+R0631,test,en,"Please hold 12 mixed 3-packs, LB-0831 / L. Use hub 2. No split shipments.",2,4,False
+R0632,test,en,"Need LB-0378, size ?, 96 mixed 3-packs. Use hub 2. Split any remainder to hub 3.",2,3,True
+R0633,test,en,"Need LB-0738, size L, 60 mixed 3-packs. Use hub 4. Split any remainder to hub 2.",4,2,True
+R0634,test,en,"Please hold 97 mixed 3-packs, LB-0946 / M. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0635,test,en,Can you reserve 57 mixed 3-packs of LB-0607 in XL? Use hub 1. No split shipments.,1,2,False
+R0636,test,en,Can you reserve 95 mixed 3-packs of LB-0572 in XXL? Use hub 1. No split shipments.,1,3,False
+R0637,test,vi,"Giữ giúp chị 64 bộ 3 phối màu mã LB-0981, size XXL. Ưu tiên kho 3. Không tách kho.",3,2,False
+R0638,test,en,"Need LB-0386, size M, 71 mixed 3-packs. Use hub 1. Split any remainder to hub 4.",1,4,True
+R0639,test,vi,Chốt đơn LB-0655 / M / 51 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,2,False
+R0640,test,vi,"Giữ giúp chị 93 bộ 3 phối màu mã LB-0749, size XL. Ưu tiên kho 1. Không tách kho.",1,2,False
+R0641,test,en,"Please hold 68 mixed 3-packs, LB-0953 / XL. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0642,test,vi,"Mã LB-0376 cỡ L, cần 36 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0643,test,en,Can you reserve 77 mixed 3-packs of LB-0326 in M? Use hub 2. Split any remainder to hub 3.,2,3,True
+R0644,test,vi,"Mã LB-0336 cỡ XL, cần 48 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0645,test,en,"Need LB-0347, size 3XL, 87 mixed 3-packs. Use hub 4. Split any remainder to hub 3.",4,3,True
+R0646,test,en,"Need LB-0655, size ?, 78 mixed 3-packs. Use hub 4. No split shipments.",4,1,False
+R0647,test,vi,Chốt đơn LB-0642 / XXL / 11 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.,2,1,True
+R0648,test,en,Can you reserve 51 mixed 3-packs of LB-0936 in XXL? Use hub 2. No split shipments.,2,4,False
+R0649,test,en,Can you reserve 10 mixed 3-packs of LB-0750 in M? Use hub 2. Split any remainder to hub 3.,2,3,True
+R0650,test,en,Can you reserve 35 mixed 3-packs of LB-0811 in XXL? Use hub 3. Split any remainder to hub 2.,3,2,True
+R0651,test,vi,"Mã LB-0462 cỡ M, cần 40 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0652,test,en,"Please hold 7 mixed 3-packs, LB-0654 / L. Use hub 3. No split shipments.",3,4,False
+R0653,test,vi,"Mã LB-0484 cỡ ?, cần 95 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0654,test,vi,"Mã LB-0482 cỡ L, cần 57 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0655,test,en,"Need LB-0748, size XL, 41 mixed 3-packs. Use hub 4. No split shipments.",4,2,False
+R0656,test,vi,Chốt đơn LB-0368 / 3XL / 42 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,1,False
+R0657,test,vi,Chốt đơn LB-0615 / M / 78 cái nhé. Ưu tiên kho 1. Không tách kho.,1,2,False
+R0658,test,vi,"Mã LB-0447 cỡ XL, cần 60 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,3,False
+R0659,test,vi,"Mã LB-0712 cỡ XXL, cần 27 cái. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0660,test,vi,"Mã LB-0463 cỡ XXL, cần 53 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,3,False
+R0661,test,en,"Need LB-0416, size XL, 11 mixed 3-packs. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0662,test,vi,"Mã LB-0823 cỡ ?, cần 57 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0663,test,en,Can you reserve 8 mixed 3-packs of LB-0737 in L? Use hub 4. No split shipments.,4,3,False
+R0664,test,vi,"Mã LB-0752 cỡ XL, cần 43 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R0665,test,en,Can you reserve 70 mixed 3-packs of LB-0758 in XXL? Use hub 4. Split any remainder to hub 1.,4,1,True
+R0666,test,vi,"Giữ giúp chị 76 bộ 3 phối màu mã LB-0372, size XL. Ưu tiên kho 1. Không tách kho.",1,3,False
+R0667,test,en,"Please hold 29 mixed 3-packs, LB-0567 / 3XL. Use hub 2. No split shipments.",2,3,False
+R0668,test,vi,"Giữ giúp chị 15 cái mã LB-0484, size XL. Ưu tiên kho 1. Không tách kho.",1,3,False
+R0669,test,vi,"Mã LB-0984 cỡ XL, cần 46 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R0670,test,vi,"Mã LB-0729 cỡ XL, cần 87 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,2,False
+R0671,test,en,"Need LB-0386, size 3XL, 43 pieces. Use hub 3. No split shipments.",3,2,False
+R0672,test,vi,"Giữ giúp chị 27 bộ 3 phối màu mã LB-0439, size XXL. Ưu tiên kho 3. Không tách kho.",3,4,False
+R0673,test,vi,"Giữ giúp chị 57 bộ 3 phối màu mã LB-0924, size M. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0674,test,en,"Please hold 72 mixed 3-packs, LB-0995 / XL. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0675,test,vi,"Mã LB-0590 cỡ 3XL, cần 72 cái. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,2,False
+R0676,test,en,"Please hold 92 mixed 3-packs, LB-0667 / XL. Use hub 1. No split shipments.",1,3,False
+R0677,test,vi,Chốt đơn LB-0808 / XXL / 11 cái nhé. Ưu tiên kho 4. Không tách kho.,4,3,False
+R0678,test,en,"Please hold 24 mixed 3-packs, LB-0829 / ?. Use hub 1. Split any remainder to hub 4.",1,4,True
+R0679,test,vi,"Giữ giúp chị 68 bộ 3 phối màu mã LB-0800, size XL. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0680,test,vi,Chốt đơn LB-0371 / M / 47 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,4,False
+R0681,test,en,"Please hold 64 mixed 3-packs, LB-0412 / M. Use hub 1. No split shipments.",1,3,False
+R0682,test,vi,"Giữ giúp chị 55 bộ 3 phối màu mã LB-0491, size 3XL. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0683,test,vi,"Mã LB-0877 cỡ XXL, cần 34 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,3,False
+R0684,test,vi,"Giữ giúp chị 68 bộ 3 phối màu mã LB-0856, size 3XL. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R0685,test,vi,"Giữ giúp chị 92 bộ 3 phối màu mã LB-0461, size L. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0686,test,vi,Chốt đơn LB-0824 / L / 64 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.,4,2,True
+R0687,test,vi,"Giữ giúp chị 97 bộ 3 phối màu mã LB-0953, size ?. Ưu tiên kho 1. Không tách kho.",1,2,False
+R0688,test,en,"Need LB-0485, size 3XL, 45 mixed 3-packs. Use hub 2. Split any remainder to hub 1.",2,1,True
+R0689,test,en,"Please hold 44 mixed 3-packs, LB-0426 / M. Use hub 1. No split shipments.",1,2,False
+R0690,test,vi,"Giữ giúp chị 5 bộ 3 phối màu mã LB-0770, size 3XL. Ưu tiên kho 1. Không tách kho.",1,4,False
+R0691,test,vi,Chốt đơn LB-0495 / 3XL / 70 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,4,False
+R0692,test,en,"Need LB-0690, size L, 61 mixed 3-packs. Use hub 2. No split shipments.",2,1,False
+R0693,test,en,"Need LB-0470, size L, 52 mixed 3-packs. Use hub 3. No split shipments.",3,2,False
+R0694,test,vi,"Mã LB-0402 cỡ XL, cần 41 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,2,False
+R0695,test,vi,"Giữ giúp chị 134 bộ 3 phối màu mã LB-0486, size M. Ưu tiên kho 2. Không tách kho.",2,3,False
+R0696,test,vi,"Mã LB-0835 cỡ M, cần 112 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0697,test,en,Can you reserve 73 mixed 3-packs of LB-0540 in ?? Use hub 3. Split any remainder to hub 1.,3,1,True
+R0698,test,vi,"Mã LB-0894 cỡ ?, cần 73 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,1,False
+R0699,test,en,Can you reserve 62 pieces of LB-0315 in L? Use hub 2. No split shipments.,2,3,False
+R0700,test,vi,Chốt đơn LB-0802 / 3XL / 40 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,3,False
+R0701,test,en,"Need LB-0317, size 3XL, 53 mixed 3-packs. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0702,test,vi,Chốt đơn LB-0473 / M / 73 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.,3,2,True
+R0703,test,en,"Please hold 29 mixed 3-packs, LB-0686 / ?. Use hub 3. Split any remainder to hub 4.",3,4,True
+R0704,test,en,"Please hold 41 mixed 3-packs, LB-0705 / ?. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0705,test,en,Can you reserve 43 mixed 3-packs of LB-0908 in XL? Use hub 4. No split shipments.,4,1,False
+R0706,test,vi,Chốt đơn LB-0747 / L / 58 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.,4,1,True
+R0707,test,vi,Chốt đơn LB-0804 / XXL / 108 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R0708,test,vi,Chốt đơn LB-0446 / 3XL / 57 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,2,False
+R0709,test,en,Can you reserve 66 mixed 3-packs of LB-0379 in M? Use hub 2. No split shipments.,2,1,False
+R0710,test,en,Can you reserve 24 mixed 3-packs of LB-0552 in XXL? Use hub 1. Split any remainder to hub 2.,1,2,True
+R0711,test,en,"Please hold 1 mixed 3-packs, LB-0764 / XXL. Use hub 2. Split any remainder to hub 3.",2,3,True
+R0712,test,en,"Need LB-0414, size M, 40 mixed 3-packs. Use hub 2. No split shipments.",2,4,False
+R0713,test,en,Can you reserve 43 mixed 3-packs of LB-0603 in XL? Use hub 1. No split shipments.,1,4,False
+R0714,test,vi,Chốt đơn LB-0573 / XL / 67 cái nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.,1,3,True
+R0715,test,vi,Chốt đơn LB-0738 / XL / 5 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,1,False
+R0716,test,vi,Chốt đơn LB-0733 / XXL / 12 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.,1,3,True
+R0717,test,vi,"Mã LB-0781 cỡ 3XL, cần 33 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,1,False
+R0718,test,en,"Please hold 69 mixed 3-packs, LB-0741 / ?. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0719,test,en,"Need LB-0312, size XL, 9 mixed 3-packs. Use hub 4. No split shipments.",4,2,False
+R0720,test,vi,"Mã LB-0510 cỡ 3XL, cần 3 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,1,False
+R0721,test,en,"Please hold 101 mixed 3-packs, LB-0378 / M. Use hub 1. No split shipments.",1,4,False
+R0722,test,vi,Chốt đơn LB-0649 / XL / 52 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,4,False
+R0723,test,vi,"Giữ giúp chị 53 bộ 3 phối màu mã LB-0575, size XL. Ưu tiên kho 3. Không tách kho.",3,1,False
+R0724,test,en,"Need LB-0765, size 3XL, 125 pieces. Use hub 2. No split shipments.",2,3,False
+R0725,test,vi,"Mã LB-0403 cỡ ?, cần 58 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0726,test,en,"Need LB-0409, size ?, 50 mixed 3-packs. Use hub 1. No split shipments.",1,2,False
+R0727,test,vi,"Giữ giúp chị 78 bộ 3 phối màu mã LB-0391, size 3XL. Ưu tiên kho 1. Không tách kho.",1,3,False
+R0728,test,en,"Please hold 73 mixed 3-packs, LB-0828 / M. Use hub 2. Split any remainder to hub 1.",2,1,True
+R0729,test,en,"Need LB-0764, size 3XL, 47 mixed 3-packs. Use hub 3. No split shipments.",3,2,False
+R0730,test,en,"Please hold 14 pieces, LB-0802 / 3XL. Use hub 3. Split any remainder to hub 2.",3,2,True
+R0731,test,en,"Need LB-0312, size M, 39 mixed 3-packs. Use hub 2. No split shipments.",2,4,False
+R0732,test,en,Can you reserve 94 mixed 3-packs of LB-0577 in M? Use hub 4. Split any remainder to hub 1.,4,1,True
+R0733,test,en,"Please hold 98 mixed 3-packs, LB-0918 / 3XL. Use hub 4. No split shipments.",4,1,False
+R0734,test,en,Can you reserve 27 mixed 3-packs of LB-0575 in M? Use hub 2. Split any remainder to hub 4.,2,4,True
+R0735,test,vi,"Giữ giúp chị 3 bộ 3 phối màu mã LB-0856, size 3XL. Ưu tiên kho 1. Không tách kho.",1,4,False
+R0736,test,en,Can you reserve 41 mixed 3-packs of LB-0846 in XXL? Use hub 3. Split any remainder to hub 2.,3,2,True
+R0737,test,en,"Need LB-0813, size ?, 81 mixed 3-packs. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0738,test,en,"Need LB-0351, size XXL, 10 mixed 3-packs. Use hub 1. Split any remainder to hub 3.",1,3,True
+R0739,test,vi,"Giữ giúp chị 41 bộ 3 phối màu mã LB-0316, size ?. Ưu tiên kho 3. Không tách kho.",3,1,False
+R0740,test,vi,Chốt đơn LB-0823 / 3XL / 53 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,3,False
+R0741,test,vi,"Mã LB-0603 cỡ ?, cần 65 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,2,False
+R0742,test,en,"Please hold 38 mixed 3-packs, LB-0715 / 3XL. Use hub 3. No split shipments.",3,2,False
+R0743,test,vi,"Mã LB-0773 cỡ 3XL, cần 95 cái. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,1,False
+R0744,test,vi,"Giữ giúp chị 88 bộ 3 phối màu mã LB-0607, size 3XL. Ưu tiên kho 2. Không tách kho.",2,3,False
+R0745,test,en,"Need LB-0560, size XL, 89 pieces. Use hub 1. No split shipments.",1,3,False
+R0746,test,vi,"Mã LB-0868 cỡ XXL, cần 13 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0747,test,vi,Chốt đơn LB-0385 / XXL / 145 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R0748,test,en,Can you reserve 70 mixed 3-packs of LB-0667 in XXL? Use hub 2. Split any remainder to hub 3.,2,3,True
+R0749,test,en,Can you reserve 39 mixed 3-packs of LB-0589 in ?? Use hub 4. Split any remainder to hub 2.,4,2,True
+R0750,test,en,Can you reserve 66 mixed 3-packs of LB-0382 in 3XL? Use hub 3. Split any remainder to hub 4.,3,4,True
+R0751,test,vi,"Giữ giúp chị 118 cái mã LB-0767, size XL. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0752,test,en,"Please hold 13 pieces, LB-0816 / L. Use hub 2. No split shipments.",2,4,False
+R0753,test,en,"Please hold 113 pieces, LB-0632 / 3XL. Use hub 4. No split shipments.",4,3,False
+R0754,test,en,"Need LB-0948, size L, 97 pieces. Use hub 4. No split shipments.",4,1,False
+R0755,test,en,"Need LB-0976, size XXL, 101 mixed 3-packs. Use hub 4. No split shipments.",4,1,False
+R0756,test,vi,"Mã LB-0317 cỡ XXL, cần 17 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0757,test,en,"Please hold 13 mixed 3-packs, LB-0334 / XL. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0758,test,en,"Need LB-0749, size ?, 84 mixed 3-packs. Use hub 4. No split shipments.",4,3,False
+R0759,test,en,Can you reserve 20 mixed 3-packs of LB-0979 in M? Use hub 4. No split shipments.,4,2,False
+R0760,test,vi,"Mã LB-0602 cỡ L, cần 45 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0761,test,vi,"Giữ giúp chị 65 bộ 3 phối màu mã LB-0908, size 3XL. Ưu tiên kho 4. Không tách kho.",4,1,False
+R0762,test,en,"Please hold 18 mixed 3-packs, LB-0752 / M. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0763,test,vi,Chốt đơn LB-0565 / ? / 48 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R0764,test,vi,"Giữ giúp chị 6 bộ 3 phối màu mã LB-0849, size M. Ưu tiên kho 2. Không tách kho.",2,4,False
+R0765,test,vi,Chốt đơn LB-0620 / XXL / 80 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.,1,3,True
+R0766,test,en,"Need LB-0415, size 3XL, 17 mixed 3-packs. Use hub 3. Split any remainder to hub 2.",3,2,True
+R0767,test,en,Can you reserve 87 mixed 3-packs of LB-0736 in XL? Use hub 1. No split shipments.,1,2,False
+R0768,test,en,"Need LB-0326, size 3XL, 90 mixed 3-packs. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0769,test,vi,"Giữ giúp chị 46 bộ 3 phối màu mã LB-0993, size XL. Ưu tiên kho 1. Không tách kho.",1,2,False
+R0770,test,vi,Chốt đơn LB-0885 / XL / 42 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R0771,test,vi,"Giữ giúp chị 40 bộ 3 phối màu mã LB-0579, size M. Ưu tiên kho 3. Không tách kho.",3,1,False
+R0772,test,vi,"Mã LB-0905 cỡ L, cần 48 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0773,test,vi,"Giữ giúp chị 71 bộ 3 phối màu mã LB-0308, size L. Ưu tiên kho 4. Không tách kho.",4,3,False
+R0774,test,en,"Need LB-0837, size XL, 7 mixed 3-packs. Use hub 2. No split shipments.",2,4,False
+R0775,test,vi,"Giữ giúp chị 50 bộ 3 phối màu mã LB-0576, size XL. Ưu tiên kho 3. Không tách kho.",3,1,False
+R0776,test,vi,"Mã LB-0586 cỡ L, cần 25 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,2,False
+R0777,test,en,"Please hold 95 mixed 3-packs, LB-0923 / 3XL. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0778,test,en,Can you reserve 52 mixed 3-packs of LB-0525 in M? Use hub 4. No split shipments.,4,3,False
+R0779,test,en,"Please hold 25 pieces, LB-0835 / M. Use hub 3. No split shipments.",3,2,False
+R0780,test,en,"Please hold 60 mixed 3-packs, LB-0576 / XXL. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0781,test,vi,"Mã LB-0328 cỡ XL, cần 60 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0782,test,en,"Need LB-0481, size 3XL, 113 mixed 3-packs. Use hub 4. No split shipments.",4,2,False
+R0783,test,en,"Please hold 52 mixed 3-packs, LB-0989 / XXL. Use hub 1. Split any remainder to hub 4.",1,4,True
+R0784,test,vi,Chốt đơn LB-0398 / XXL / 21 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R0785,test,vi,"Mã LB-0648 cỡ M, cần 90 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,2,False
+R0786,test,vi,"Mã LB-0504 cỡ M, cần 33 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,2,False
+R0787,test,en,"Please hold 54 mixed 3-packs, LB-0503 / L. Use hub 3. Split any remainder to hub 4.",3,4,True
+R0788,test,en,"Please hold 47 mixed 3-packs, LB-0341 / XL. Use hub 3. No split shipments.",3,2,False
+R0789,test,en,"Need LB-0448, size M, 22 mixed 3-packs. Use hub 4. No split shipments.",4,2,False
+R0790,test,vi,"Giữ giúp chị 78 cái mã LB-0815, size L. Ưu tiên kho 1. Không tách kho.",1,4,False
+R0791,test,vi,Chốt đơn LB-0346 / L / 38 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R0792,test,vi,"Giữ giúp chị 101 bộ 3 phối màu mã LB-0702, size M. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0793,test,en,"Please hold 73 pieces, LB-0813 / L. Use hub 2. No split shipments.",2,1,False
+R0794,test,en,"Please hold 73 mixed 3-packs, LB-0309 / M. Use hub 4. No split shipments.",4,1,False
+R0795,test,vi,Chốt đơn LB-0823 / XL / 55 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,3,False
+R0796,test,vi,Chốt đơn LB-0338 / XL / 60 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,3,False
+R0797,test,en,"Please hold 62 mixed 3-packs, LB-0836 / M. Use hub 3. No split shipments.",3,1,False
+R0798,test,vi,"Mã LB-0752 cỡ M, cần 33 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,4,False
+R0799,test,vi,"Mã LB-0717 cỡ L, cần 86 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0800,test,vi,Chốt đơn LB-0377 / M / 67 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,2,False
+R0801,test,en,"Please hold 15 pieces, LB-0533 / M. Use hub 3. No split shipments.",3,2,False
+R0802,test,en,"Please hold 124 mixed 3-packs, LB-0843 / ?. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0803,test,vi,"Giữ giúp chị 60 bộ 3 phối màu mã LB-0939, size L. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0804,test,vi,"Mã LB-0599 cỡ ?, cần 55 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.",3,2,True
+R0805,test,vi,Chốt đơn LB-0403 / XL / 87 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,2,False
+R0806,test,vi,"Mã LB-0702 cỡ M, cần 28 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0807,test,vi,"Mã LB-0823 cỡ L, cần 73 cái. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,4,False
+R0808,test,vi,"Giữ giúp chị 45 bộ 3 phối màu mã LB-0558, size XL. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0809,test,en,Can you reserve 61 mixed 3-packs of LB-0358 in XXL? Use hub 4. Split any remainder to hub 3.,4,3,True
+R0810,test,vi,Chốt đơn LB-0688 / L / 70 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R0811,test,en,Can you reserve 76 mixed 3-packs of LB-0533 in L? Use hub 4. Split any remainder to hub 3.,4,3,True
+R0812,test,en,"Please hold 23 mixed 3-packs, LB-0334 / M. Use hub 1. No split shipments.",1,2,False
+R0813,test,en,Can you reserve 15 mixed 3-packs of LB-0420 in 3XL? Use hub 2. No split shipments.,2,4,False
+R0814,test,vi,Chốt đơn LB-0499 / XXL / 42 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,3,False
+R0815,test,vi,Chốt đơn LB-0738 / 3XL / 40 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.,3,4,True
+R0816,test,en,"Need LB-0430, size L, 11 mixed 3-packs. Use hub 3. No split shipments.",3,1,False
+R0817,test,vi,"Mã LB-0899 cỡ L, cần 30 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.",3,2,True
+R0818,test,vi,"Giữ giúp chị 72 bộ 3 phối màu mã LB-0308, size ?. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0819,test,en,"Please hold 36 mixed 3-packs, LB-0472 / ?. Use hub 3. No split shipments.",3,1,False
+R0820,test,vi,"Mã LB-0356 cỡ L, cần 38 cái. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,1,False
+R0821,test,vi,"Giữ giúp chị 17 cái mã LB-0342, size 3XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0822,test,vi,Chốt đơn LB-0892 / XL / 26 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.,2,4,True
+R0823,test,en,"Please hold 106 pieces, LB-0420 / L. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0824,test,en,"Please hold 38 mixed 3-packs, LB-0438 / XL. Use hub 2. No split shipments.",2,3,False
+R0825,test,en,"Need LB-0718, size XXL, 23 mixed 3-packs. Use hub 3. No split shipments.",3,4,False
+R0826,test,en,"Need LB-0460, size 3XL, 42 mixed 3-packs. Use hub 3. No split shipments.",3,1,False
+R0827,test,vi,"Mã LB-0950 cỡ 3XL, cần 125 cái. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R0828,test,en,"Please hold 112 mixed 3-packs, LB-0924 / 3XL. Use hub 3. No split shipments.",3,1,False
+R0829,test,en,Can you reserve 99 mixed 3-packs of LB-0502 in XL? Use hub 2. Split any remainder to hub 3.,2,3,True
+R0830,test,vi,"Giữ giúp chị 116 bộ 3 phối màu mã LB-0996, size 3XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0831,test,vi,Chốt đơn LB-0623 / XXL / 2 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.,4,2,True
+R0832,test,en,Can you reserve 81 mixed 3-packs of LB-0482 in XL? Use hub 3. No split shipments.,3,2,False
+R0833,test,vi,Chốt đơn LB-0674 / 3XL / 42 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,1,False
+R0834,test,vi,"Mã LB-0829 cỡ L, cần 79 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0835,test,en,"Please hold 17 mixed 3-packs, LB-0898 / XXL. Use hub 2. No split shipments.",2,3,False
+R0836,test,en,"Please hold 28 mixed 3-packs, LB-0594 / L. Use hub 3. No split shipments.",3,1,False
+R0837,test,en,"Please hold 87 mixed 3-packs, LB-0685 / XXL. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0838,test,vi,"Mã LB-0443 cỡ M, cần 65 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,3,False
+R0839,test,vi,"Giữ giúp chị 119 bộ 3 phối màu mã LB-0524, size M. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0840,test,vi,"Giữ giúp chị 50 bộ 3 phối màu mã LB-0323, size XXL. Ưu tiên kho 2. Không tách kho.",2,4,False
+R0841,test,vi,"Mã LB-0899 cỡ XL, cần 62 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0842,test,en,"Need LB-0759, size XL, 85 mixed 3-packs. Use hub 4. No split shipments.",4,2,False
+R0843,test,en,Can you reserve 17 mixed 3-packs of LB-0482 in 3XL? Use hub 1. No split shipments.,1,3,False
+R0844,test,en,"Please hold 45 mixed 3-packs, LB-0612 / M. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0845,test,en,Can you reserve 44 mixed 3-packs of LB-0461 in XL? Use hub 3. Split any remainder to hub 4.,3,4,True
+R0846,test,vi,Chốt đơn LB-0612 / ? / 30 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.,3,1,True
+R0847,test,vi,"Mã LB-0873 cỡ XXL, cần 104 cái. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,1,False
+R0848,test,vi,Chốt đơn LB-0645 / XXL / 64 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.,3,1,True
+R0849,test,vi,"Mã LB-0810 cỡ ?, cần 30 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,2,False
+R0850,test,vi,Chốt đơn LB-0787 / L / 4 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.,3,4,True
+R0851,test,en,"Need LB-0497, size 3XL, 17 pieces. Use hub 1. No split shipments.",1,4,False
+R0852,test,vi,Chốt đơn LB-0542 / L / 95 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,1,False
+R0853,test,en,Can you reserve 27 mixed 3-packs of LB-0508 in L? Use hub 4. No split shipments.,4,2,False
+R0854,test,en,"Need LB-0784, size L, 19 mixed 3-packs. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0855,test,vi,Chốt đơn LB-0684 / 3XL / 59 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,2,False
+R0856,test,en,"Need LB-0321, size XXL, 63 mixed 3-packs. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0857,test,vi,"Giữ giúp chị 77 bộ 3 phối màu mã LB-0811, size ?. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0858,test,vi,"Mã LB-0719 cỡ XL, cần 67 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.",1,3,True
+R0859,test,en,Can you reserve 98 mixed 3-packs of LB-0736 in M? Use hub 3. No split shipments.,3,1,False
+R0860,test,vi,"Mã LB-0500 cỡ 3XL, cần 69 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0861,test,en,"Need LB-0825, size L, 69 pieces. Use hub 1. No split shipments.",1,2,False
+R0862,test,vi,"Mã LB-0665 cỡ 3XL, cần 62 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,1,False
+R0863,test,vi,"Mã LB-0523 cỡ XL, cần 6 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,1,False
+R0864,test,en,Can you reserve 63 mixed 3-packs of LB-0497 in XL? Use hub 2. Split any remainder to hub 4.,2,4,True
+R0865,test,en,Can you reserve 73 mixed 3-packs of LB-0827 in 3XL? Use hub 1. Split any remainder to hub 2.,1,2,True
+R0866,test,en,"Please hold 36 pieces, LB-0955 / L. Use hub 4. Split any remainder to hub 2.",4,2,True
+R0867,test,vi,"Giữ giúp chị 127 bộ 3 phối màu mã LB-0580, size L. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0868,test,vi,"Giữ giúp chị 13 bộ 3 phối màu mã LB-0920, size 3XL. Ưu tiên kho 4. Không tách kho.",4,3,False
+R0869,test,en,"Need LB-0941, size XL, 17 pieces. Use hub 3. No split shipments.",3,2,False
+R0870,test,vi,"Mã LB-0381 cỡ XL, cần 80 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,4,False
+R0871,test,vi,"Giữ giúp chị 90 bộ 3 phối màu mã LB-0826, size M. Ưu tiên kho 2. Không tách kho.",2,3,False
+R0872,test,en,Can you reserve 12 mixed 3-packs of LB-0397 in XXL? Use hub 3. Split any remainder to hub 4.,3,4,True
+R0873,test,en,Can you reserve 124 pieces of LB-0741 in XL? Use hub 1. No split shipments.,1,2,False
+R0874,test,vi,Chốt đơn LB-0312 / L / 73 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,2,False
+R0875,test,vi,"Mã LB-0563 cỡ L, cần 28 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0876,test,vi,"Mã LB-0369 cỡ XL, cần 105 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0877,test,en,"Need LB-0696, size XL, 30 mixed 3-packs. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0878,test,vi,Chốt đơn LB-0338 / M / 43 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.,1,4,True
+R0879,test,en,"Need LB-0786, size 3XL, 101 mixed 3-packs. Use hub 4. No split shipments.",4,1,False
+R0880,test,vi,Chốt đơn LB-0703 / XL / 19 cái nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.,4,2,True
+R0881,test,vi,"Giữ giúp chị 90 bộ 3 phối màu mã LB-0358, size 3XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.",3,2,True
+R0882,test,en,"Please hold 9 mixed 3-packs, LB-0342 / M. Use hub 4. No split shipments.",4,3,False
+R0883,test,en,Can you reserve 49 mixed 3-packs of LB-0354 in XL? Use hub 3. No split shipments.,3,1,False
+R0884,test,vi,"Giữ giúp chị 49 bộ 3 phối màu mã LB-0706, size XXL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0885,test,en,"Please hold 4 mixed 3-packs, LB-0353 / ?. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0886,test,en,"Need LB-0911, size L, 82 mixed 3-packs. Use hub 4. No split shipments.",4,3,False
+R0887,test,en,"Please hold 47 mixed 3-packs, LB-0791 / XL. Use hub 4. Split any remainder to hub 2.",4,2,True
+R0888,test,vi,Chốt đơn LB-0554 / 3XL / 65 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.,2,4,True
+R0889,test,en,"Please hold 103 mixed 3-packs, LB-0516 / L. Use hub 3. Split any remainder to hub 2.",3,2,True
+R0890,test,en,"Please hold 139 mixed 3-packs, LB-0591 / XXL. Use hub 4. No split shipments.",4,2,False
+R0891,test,vi,Chốt đơn LB-0569 / ? / 123 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.,4,1,True
+R0892,test,vi,Chốt đơn LB-0642 / 3XL / 37 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,3,False
+R0893,test,en,"Please hold 96 mixed 3-packs, LB-0944 / L. Use hub 4. No split shipments.",4,3,False
+R0894,test,en,"Need LB-0480, size ?, 53 mixed 3-packs. Use hub 2. No split shipments.",2,4,False
+R0895,test,vi,"Giữ giúp chị 99 bộ 3 phối màu mã LB-0709, size ?. Ưu tiên kho 1. Không tách kho.",1,2,False
+R0896,test,en,"Need LB-0730, size L, 83 mixed 3-packs. Use hub 1. No split shipments.",1,2,False
+R0897,test,en,Can you reserve 57 pieces of LB-0534 in XL? Use hub 1. No split shipments.,1,3,False
+R0898,test,vi,"Mã LB-0729 cỡ 3XL, cần 38 cái. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,4,False
+R0899,test,vi,"Giữ giúp chị 62 bộ 3 phối màu mã LB-0985, size 3XL. Ưu tiên kho 4. Không tách kho.",4,3,False
+R0900,test,vi,"Giữ giúp chị 80 bộ 3 phối màu mã LB-0780, size XXL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0901,test,en,"Please hold 55 mixed 3-packs, LB-0925 / XXL. Use hub 2. No split shipments.",2,1,False
+R0902,test,vi,Chốt đơn LB-0371 / XXL / 142 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,1,False
+R0903,test,en,"Please hold 9 mixed 3-packs, LB-0832 / 3XL. Use hub 2. No split shipments.",2,4,False
+R0904,test,vi,"Giữ giúp chị 28 bộ 3 phối màu mã LB-0695, size ?. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.",1,2,True
+R0905,test,en,"Please hold 17 pieces, LB-0750 / XXL. Use hub 3. No split shipments.",3,1,False
+R0906,test,en,"Need LB-0985, size M, 79 mixed 3-packs. Use hub 4. No split shipments.",4,3,False
+R0907,test,vi,"Mã LB-0471 cỡ L, cần 63 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,3,False
+R0908,test,vi,"Giữ giúp chị 67 bộ 3 phối màu mã LB-0406, size ?. Ưu tiên kho 2. Không tách kho.",2,4,False
+R0909,test,en,"Need LB-0506, size ?, 58 mixed 3-packs. Use hub 3. No split shipments.",3,2,False
+R0910,test,en,Can you reserve 3 mixed 3-packs of LB-0514 in L? Use hub 1. No split shipments.,1,4,False
+R0911,test,vi,"Giữ giúp chị 23 cái mã LB-0739, size XL. Ưu tiên kho 2. Không tách kho.",2,4,False
+R0912,test,vi,"Giữ giúp chị 81 bộ 3 phối màu mã LB-0400, size L. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0913,test,vi,"Giữ giúp chị 98 bộ 3 phối màu mã LB-0356, size XL. Ưu tiên kho 3. Không tách kho.",3,4,False
+R0914,test,en,Can you reserve 27 pieces of LB-0765 in XL? Use hub 2. Split any remainder to hub 4.,2,4,True
+R0915,test,en,"Need LB-0507, size L, 70 pieces. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0916,test,en,"Need LB-0497, size XXL, 27 mixed 3-packs. Use hub 3. No split shipments.",3,2,False
+R0917,test,vi,Chốt đơn LB-1000 / XXL / 23 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.,2,4,True
+R0918,test,en,"Please hold 80 mixed 3-packs, LB-0892 / XXL. Use hub 3. No split shipments.",3,4,False
+R0919,test,en,"Need LB-0306, size XXL, 36 mixed 3-packs. Use hub 3. Split any remainder to hub 2.",3,2,True
+R0920,test,en,"Need LB-0378, size M, 100 mixed 3-packs. Use hub 1. No split shipments.",1,4,False
+R0921,test,en,"Please hold 58 mixed 3-packs, LB-0604 / XXL. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0922,test,en,Can you reserve 116 mixed 3-packs of LB-0963 in M? Use hub 2. No split shipments.,2,4,False
+R0923,test,en,"Please hold 82 mixed 3-packs, LB-0838 / L. Use hub 2. No split shipments.",2,3,False
+R0924,test,vi,"Giữ giúp chị 94 bộ 3 phối màu mã LB-0659, size ?. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0925,test,vi,"Mã LB-0994 cỡ XL, cần 24 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0926,test,vi,Chốt đơn LB-0498 / XXL / 54 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.,2,1,True
+R0927,test,vi,"Mã LB-0837 cỡ L, cần 2 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,4,False
+R0928,test,vi,"Mã LB-0381 cỡ ?, cần 32 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R0929,test,vi,"Giữ giúp chị 85 bộ 3 phối màu mã LB-0606, size M. Ưu tiên kho 2. Không tách kho.",2,4,False
+R0930,test,en,"Please hold 92 mixed 3-packs, LB-0421 / ?. Use hub 1. No split shipments.",1,2,False
+R0931,test,en,"Need LB-0544, size M, 39 mixed 3-packs. Use hub 1. Split any remainder to hub 4.",1,4,True
+R0932,test,en,Can you reserve 46 mixed 3-packs of LB-0399 in L? Use hub 2. Split any remainder to hub 1.,2,1,True
+R0933,test,en,Can you reserve 41 mixed 3-packs of LB-0728 in L? Use hub 2. Split any remainder to hub 4.,2,4,True
+R0934,test,en,Can you reserve 7 mixed 3-packs of LB-0678 in 3XL? Use hub 4. Split any remainder to hub 3.,4,3,True
+R0935,test,en,"Please hold 53 mixed 3-packs, LB-0901 / XXL. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0936,test,en,"Need LB-0743, size XL, 61 mixed 3-packs. Use hub 1. No split shipments.",1,2,False
+R0937,test,vi,"Giữ giúp chị 65 bộ 3 phối màu mã LB-0809, size ?. Ưu tiên kho 4. Không tách kho.",4,2,False
+R0938,test,vi,Chốt đơn LB-0840 / L / 83 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.,2,4,True
+R0939,test,vi,"Giữ giúp chị 46 bộ 3 phối màu mã LB-0547, size 3XL. Ưu tiên kho 2. Không tách kho.",2,1,False
+R0940,test,vi,"Giữ giúp chị 99 bộ 3 phối màu mã LB-0311, size M. Ưu tiên kho 1. Không tách kho.",1,4,False
+R0941,test,vi,Chốt đơn LB-0499 / XXL / 101 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R0942,test,en,"Please hold 67 pieces, LB-0570 / XXL. Use hub 1. No split shipments.",1,2,False
+R0943,test,vi,"Giữ giúp chị 19 bộ 3 phối màu mã LB-0629, size L. Ưu tiên kho 4. Không tách kho.",4,1,False
+R0944,test,vi,"Giữ giúp chị 68 bộ 3 phối màu mã LB-0352, size XXL. Ưu tiên kho 1. Không tách kho.",1,3,False
+R0945,test,vi,"Mã LB-0310 cỡ L, cần 12 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,3,False
+R0946,test,en,"Need LB-0318, size ?, 144 mixed 3-packs. Use hub 3. No split shipments.",3,4,False
+R0947,test,vi,Chốt đơn LB-0393 / 3XL / 30 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.,1,2,True
+R0948,test,vi,"Giữ giúp chị 13 bộ 3 phối màu mã LB-0316, size XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R0949,test,vi,"Giữ giúp chị 105 bộ 3 phối màu mã LB-0381, size L. Ưu tiên kho 2. Không tách kho.",2,1,False
+R0950,test,vi,"Giữ giúp chị 131 bộ 3 phối màu mã LB-0739, size 3XL. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R0951,test,en,Can you reserve 73 mixed 3-packs of LB-0804 in ?? Use hub 4. Split any remainder to hub 3.,4,3,True
+R0952,test,en,"Need LB-0910, size ?, 67 mixed 3-packs. Use hub 4. No split shipments.",4,3,False
+R0953,test,vi,"Mã LB-0304 cỡ XL, cần 70 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R0954,test,vi,"Giữ giúp chị 31 bộ 3 phối màu mã LB-0675, size XXL. Ưu tiên kho 2. Không tách kho.",2,3,False
+R0955,test,vi,"Mã LB-0951 cỡ XL, cần 122 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,1,False
+R0956,test,vi,Chốt đơn LB-0731 / 3XL / 29 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.,2,1,True
+R0957,test,vi,"Giữ giúp chị 15 bộ 3 phối màu mã LB-0416, size XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0958,test,en,"Please hold 27 mixed 3-packs, LB-0812 / 3XL. Use hub 3. No split shipments.",3,2,False
+R0959,test,en,Can you reserve 39 pieces of LB-0695 in XL? Use hub 2. No split shipments.,2,4,False
+R0960,test,en,"Please hold 49 mixed 3-packs, LB-0569 / ?. Use hub 4. Split any remainder to hub 3.",4,3,True
+R0961,test,vi,"Mã LB-0682 cỡ XL, cần 35 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,3,False
+R0962,test,en,"Please hold 107 mixed 3-packs, LB-0634 / XL. Use hub 4. No split shipments.",4,3,False
+R0963,test,en,Can you reserve 81 pieces of LB-0483 in M? Use hub 2. Split any remainder to hub 4.,2,4,True
+R0964,test,vi,"Giữ giúp chị 32 bộ 3 phối màu mã LB-0923, size XL. Ưu tiên kho 2. Không tách kho.",2,4,False
+R0965,test,vi,"Giữ giúp chị 67 bộ 3 phối màu mã LB-0781, size M. Ưu tiên kho 1. Không tách kho.",1,4,False
+R0966,test,vi,Chốt đơn LB-0522 / XXL / 63 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.,3,4,True
+R0967,test,vi,"Giữ giúp chị 49 bộ 3 phối màu mã LB-0962, size XXL. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R0968,test,en,Can you reserve 90 mixed 3-packs of LB-0751 in XXL? Use hub 3. No split shipments.,3,4,False
+R0969,test,vi,"Giữ giúp chị 64 cái mã LB-0669, size 3XL. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R0970,test,en,Can you reserve 68 mixed 3-packs of LB-0844 in M? Use hub 1. Split any remainder to hub 2.,1,2,True
+R0971,test,en,"Need LB-0364, size ?, 51 mixed 3-packs. Use hub 4. Split any remainder to hub 1.",4,1,True
+R0972,test,en,Can you reserve 10 mixed 3-packs of LB-0369 in XXL? Use hub 1. No split shipments.,1,4,False
+R0973,test,en,"Need LB-0425, size 3XL, 121 mixed 3-packs. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0974,test,vi,"Mã LB-0976 cỡ ?, cần 41 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R0975,test,vi,"Giữ giúp chị 66 bộ 3 phối màu mã LB-0625, size L. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R0976,test,en,"Please hold 35 mixed 3-packs, LB-0809 / M. Use hub 1. No split shipments.",1,4,False
+R0977,test,en,Can you reserve 85 pieces of LB-0905 in XL? Use hub 4. No split shipments.,4,2,False
+R0978,test,en,"Please hold 75 mixed 3-packs, LB-0714 / XXL. Use hub 1. Split any remainder to hub 3.",1,3,True
+R0979,test,en,"Please hold 37 mixed 3-packs, LB-0579 / XXL. Use hub 3. Split any remainder to hub 1.",3,1,True
+R0980,test,en,"Please hold 97 mixed 3-packs, LB-0968 / L. Use hub 1. Split any remainder to hub 4.",1,4,True
+R0981,test,vi,Chốt đơn LB-0907 / XL / 6 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.,2,3,True
+R0982,test,vi,"Mã LB-0947 cỡ M, cần 113 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,3,False
+R0983,test,en,"Need LB-0650, size XXL, 97 mixed 3-packs. Use hub 2. Split any remainder to hub 4.",2,4,True
+R0984,test,en,Can you reserve 4 mixed 3-packs of LB-0831 in M? Use hub 3. No split shipments.,3,4,False
+R0985,test,en,"Need LB-0501, size L, 57 mixed 3-packs. Use hub 1. No split shipments.",1,3,False
+R0986,test,vi,"Giữ giúp chị 68 bộ 3 phối màu mã LB-0667, size M. Ưu tiên kho 4. Không tách kho.",4,3,False
+R0987,test,vi,"Giữ giúp chị 71 bộ 3 phối màu mã LB-0609, size 3XL. Ưu tiên kho 4. Không tách kho.",4,3,False
+R0988,test,vi,"Mã LB-0836 cỡ 3XL, cần 58 cái. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R0989,test,en,"Need LB-0859, size 3XL, 33 mixed 3-packs. Use hub 3. No split shipments.",3,4,False
+R0990,test,en,"Please hold 95 mixed 3-packs, LB-0461 / 3XL. Use hub 1. Split any remainder to hub 2.",1,2,True
+R0991,test,vi,Chốt đơn LB-0364 / L / 27 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.,4,2,True
+R0992,test,en,Can you reserve 36 mixed 3-packs of LB-0620 in L? Use hub 4. No split shipments.,4,2,False
+R0993,test,vi,Chốt đơn LB-0466 / XXL / 21 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.,1,3,True
+R0994,test,vi,"Mã LB-0326 cỡ XXL, cần 19 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,3,False
+R0995,test,vi,"Giữ giúp chị 91 cái mã LB-0516, size XXL. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R0996,test,vi,"Giữ giúp chị 42 bộ 3 phối màu mã LB-0894, size XL. Ưu tiên kho 4. Không tách kho.",4,2,False
+R0997,test,en,"Need LB-0821, size M, 70 mixed 3-packs. Use hub 4. Split any remainder to hub 3.",4,3,True
+R0998,test,vi,"Giữ giúp chị 24 bộ 3 phối màu mã LB-0800, size ?. Ưu tiên kho 1. Không tách kho.",1,3,False
+R0999,test,vi,Chốt đơn LB-0759 / 3XL / 56 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,4,False
+R1000,test,en,Can you reserve 81 mixed 3-packs of LB-0357 in M? Use hub 2. Split any remainder to hub 4.,2,4,True
+R1001,test,vi,Chốt đơn LB-0796 / L / 7 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.,4,1,True
+R1002,test,en,"Need LB-0820, size L, 15 pieces. Use hub 1. No split shipments.",1,3,False
+R1003,test,vi,"Mã LB-0577 cỡ XL, cần 50 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R1004,test,vi,Chốt đơn LB-0756 / XXL / 68 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R1005,test,vi,"Giữ giúp chị 120 bộ 3 phối màu mã LB-0640, size ?. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R1006,test,en,Can you reserve 18 mixed 3-packs of LB-0881 in 3XL? Use hub 3. Split any remainder to hub 4.,3,4,True
+R1007,test,en,"Need LB-0659, size L, 49 pieces. Use hub 1. Split any remainder to hub 2.",1,2,True
+R1008,test,en,"Please hold 54 mixed 3-packs, LB-0463 / XXL. Use hub 1. Split any remainder to hub 2.",1,2,True
+R1009,test,en,"Need LB-0684, size M, 75 mixed 3-packs. Use hub 4. No split shipments.",4,1,False
+R1010,test,vi,Chốt đơn LB-0476 / L / 51 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.,2,1,True
+R1011,test,vi,Chốt đơn LB-0487 / 3XL / 82 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,3,False
+R1012,test,en,"Please hold 77 mixed 3-packs, LB-0994 / XXL. Use hub 1. No split shipments.",1,2,False
+R1013,test,vi,"Mã LB-0398 cỡ L, cần 30 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R1014,test,en,"Need LB-0520, size M, 31 mixed 3-packs. Use hub 4. No split shipments.",4,2,False
+R1015,test,en,"Please hold 23 mixed 3-packs, LB-0552 / XXL. Use hub 1. No split shipments.",1,3,False
+R1016,test,en,Can you reserve 80 mixed 3-packs of LB-0791 in M? Use hub 3. Split any remainder to hub 4.,3,4,True
+R1017,test,vi,"Giữ giúp chị 23 bộ 3 phối màu mã LB-0992, size XXL. Ưu tiên kho 4. Không tách kho.",4,3,False
+R1018,test,vi,Chốt đơn LB-0963 / M / 3 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R1019,test,en,"Need LB-0945, size M, 9 pieces. Use hub 4. Split any remainder to hub 1.",4,1,True
+R1020,test,vi,Chốt đơn LB-0730 / 3XL / 74 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R1021,test,en,"Need LB-0396, size XXL, 69 pieces. Use hub 1. Split any remainder to hub 4.",1,4,True
+R1022,test,en,Can you reserve 129 mixed 3-packs of LB-0671 in ?? Use hub 3. Split any remainder to hub 1.,3,1,True
+R1023,test,en,"Need LB-0522, size L, 7 mixed 3-packs. Use hub 2. No split shipments.",2,1,False
+R1024,test,en,"Need LB-0767, size M, 49 mixed 3-packs. Use hub 3. No split shipments.",3,4,False
+R1025,test,en,"Please hold 22 mixed 3-packs, LB-0850 / XXL. Use hub 3. No split shipments.",3,4,False
+R1026,test,en,"Need LB-0479, size M, 51 mixed 3-packs. Use hub 4. No split shipments.",4,3,False
+R1027,test,vi,Chốt đơn LB-0853 / XXL / 8 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R1028,test,vi,"Mã LB-0857 cỡ XXL, cần 127 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R1029,test,vi,"Mã LB-0805 cỡ XXL, cần 140 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R1030,test,vi,"Mã LB-0385 cỡ L, cần 57 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R1031,test,en,"Please hold 85 mixed 3-packs, LB-0641 / XXL. Use hub 1. Split any remainder to hub 3.",1,3,True
+R1032,test,vi,Chốt đơn LB-0611 / XL / 28 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.,3,2,True
+R1033,test,en,Can you reserve 32 pieces of LB-0796 in XL? Use hub 1. Split any remainder to hub 4.,1,4,True
+R1034,test,vi,"Giữ giúp chị 91 bộ 3 phối màu mã LB-0645, size ?. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R1035,test,en,"Please hold 94 mixed 3-packs, LB-0469 / 3XL. Use hub 3. Split any remainder to hub 1.",3,1,True
+R1036,test,vi,"Giữ giúp chị 34 bộ 3 phối màu mã LB-0796, size XL. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R1037,test,en,"Need LB-0461, size 3XL, 88 mixed 3-packs. Use hub 3. No split shipments.",3,2,False
+R1038,test,vi,"Mã LB-0548 cỡ L, cần 82 cái. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,2,False
+R1039,test,en,"Need LB-0888, size XXL, 48 mixed 3-packs. Use hub 3. Split any remainder to hub 2.",3,2,True
+R1040,test,vi,Chốt đơn LB-0683 / ? / 98 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R1041,test,en,Can you reserve 61 mixed 3-packs of LB-0344 in ?? Use hub 1. No split shipments.,1,4,False
+R1042,test,en,Can you reserve 54 mixed 3-packs of LB-0969 in 3XL? Use hub 3. No split shipments.,3,4,False
+R1043,test,vi,"Mã LB-0776 cỡ L, cần 17 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R1044,test,vi,"Mã LB-0609 cỡ ?, cần 128 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R1045,test,vi,Chốt đơn LB-0340 / L / 13 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,2,False
+R1046,test,vi,Chốt đơn LB-0699 / L / 119 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.,4,2,True
+R1047,test,vi,"Giữ giúp chị 55 bộ 3 phối màu mã LB-0697, size M. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R1048,test,vi,"Giữ giúp chị 24 bộ 3 phối màu mã LB-0431, size L. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R1049,test,vi,"Giữ giúp chị 55 bộ 3 phối màu mã LB-0331, size M. Ưu tiên kho 1. Không tách kho.",1,3,False
+R1050,test,en,Can you reserve 43 pieces of LB-0323 in XL? Use hub 1. No split shipments.,1,2,False
+R1051,test,en,Can you reserve 55 mixed 3-packs of LB-0526 in XL? Use hub 2. No split shipments.,2,4,False
+R1052,test,en,Can you reserve 45 mixed 3-packs of LB-0526 in 3XL? Use hub 1. No split shipments.,1,2,False
+R1053,test,vi,"Giữ giúp chị 40 bộ 3 phối màu mã LB-0852, size M. Ưu tiên kho 2. Không tách kho.",2,4,False
+R1054,test,en,"Need LB-0585, size XL, 55 pieces. Use hub 3. Split any remainder to hub 2.",3,2,True
+R1055,test,vi,"Mã LB-0826 cỡ XXL, cần 51 cái. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,2,False
+R1056,test,en,Can you reserve 1 mixed 3-packs of LB-0823 in M? Use hub 2. Split any remainder to hub 3.,2,3,True
+R1057,test,en,Can you reserve 58 mixed 3-packs of LB-0465 in ?? Use hub 4. No split shipments.,4,3,False
+R1058,test,vi,"Giữ giúp chị 53 bộ 3 phối màu mã LB-0931, size L. Ưu tiên kho 1. Không tách kho.",1,4,False
+R1059,test,vi,Chốt đơn LB-0763 / XXL / 105 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,4,False
+R1060,test,vi,"Mã LB-0772 cỡ XL, cần 76 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,2,False
+R1061,test,en,Can you reserve 39 mixed 3-packs of LB-0447 in ?? Use hub 3. Split any remainder to hub 4.,3,4,True
+R1062,test,vi,"Mã LB-0647 cỡ L, cần 93 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R1063,test,en,"Need LB-0546, size XXL, 17 mixed 3-packs. Use hub 3. Split any remainder to hub 4.",3,4,True
+R1064,test,vi,Chốt đơn LB-0854 / 3XL / 34 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.,4,2,True
+R1065,test,vi,"Mã LB-0730 cỡ L, cần 11 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R1066,test,vi,Chốt đơn LB-0935 / 3XL / 89 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,2,False
+R1067,test,en,"Please hold 58 mixed 3-packs, LB-0592 / 3XL. Use hub 1. Split any remainder to hub 4.",1,4,True
+R1068,test,vi,"Mã LB-0511 cỡ L, cần 10 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R1069,test,en,Can you reserve 85 pieces of LB-0494 in M? Use hub 3. No split shipments.,3,1,False
+R1070,test,vi,"Giữ giúp chị 38 cái mã LB-0423, size 3XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.",3,2,True
+R1071,test,en,"Need LB-0453, size XXL, 46 mixed 3-packs. Use hub 4. Split any remainder to hub 3.",4,3,True
+R1072,test,en,"Please hold 32 mixed 3-packs, LB-0430 / XXL. Use hub 4. No split shipments.",4,2,False
+R1073,test,en,"Please hold 46 mixed 3-packs, LB-0415 / XL. Use hub 2. No split shipments.",2,1,False
+R1074,test,en,Can you reserve 28 mixed 3-packs of LB-0344 in L? Use hub 2. No split shipments.,2,4,False
+R1075,test,en,"Please hold 77 mixed 3-packs, LB-0912 / M. Use hub 3. Split any remainder to hub 1.",3,1,True
+R1076,test,vi,Chốt đơn LB-0803 / ? / 26 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.,1,2,True
+R1077,test,vi,Chốt đơn LB-0505 / XL / 34 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,4,False
+R1078,test,vi,"Giữ giúp chị 100 bộ 3 phối màu mã LB-0950, size L. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R1079,test,vi,"Mã LB-0801 cỡ L, cần 66 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 4.",2,4,True
+R1080,test,en,"Please hold 34 mixed 3-packs, LB-0333 / 3XL. Use hub 3. Split any remainder to hub 2.",3,2,True
+R1081,test,en,"Need LB-0827, size XXL, 85 mixed 3-packs. Use hub 3. No split shipments.",3,2,False
+R1082,test,vi,Chốt đơn LB-0448 / ? / 55 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.,3,2,True
+R1083,test,en,"Please hold 37 mixed 3-packs, LB-0930 / 3XL. Use hub 3. Split any remainder to hub 1.",3,1,True
+R1084,test,en,"Need LB-0806, size M, 52 mixed 3-packs. Use hub 3. No split shipments.",3,1,False
+R1085,test,en,Can you reserve 68 mixed 3-packs of LB-0382 in M? Use hub 4. No split shipments.,4,3,False
+R1086,test,vi,"Giữ giúp chị 55 cái mã LB-0497, size L. Ưu tiên kho 4. Không tách kho.",4,2,False
+R1087,test,vi,"Mã LB-0330 cỡ L, cần 70 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,3,False
+R1088,test,vi,Chốt đơn LB-0457 / XXL / 67 cái nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R1089,test,vi,"Giữ giúp chị 50 bộ 3 phối màu mã LB-0864, size 3XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R1090,test,vi,Chốt đơn LB-0980 / M / 77 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.,1,2,True
+R1091,test,vi,"Mã LB-0492 cỡ XL, cần 35 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.",2,3,True
+R1092,test,en,Can you reserve 63 mixed 3-packs of LB-0332 in ?? Use hub 3. No split shipments.,3,1,False
+R1093,test,en,"Please hold 58 mixed 3-packs, LB-0592 / 3XL. Use hub 1. Split any remainder to hub 3.",1,3,True
+R1094,test,vi,"Mã LB-0754 cỡ M, cần 41 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.",1,3,True
+R1095,test,en,"Please hold 72 mixed 3-packs, LB-0670 / XXL. Use hub 2. Split any remainder to hub 3.",2,3,True
+R1096,test,en,"Need LB-0935, size ?, 44 mixed 3-packs. Use hub 1. Split any remainder to hub 3.",1,3,True
+R1097,test,vi,"Mã LB-0414 cỡ ?, cần 84 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,3,False
+R1098,test,vi,Chốt đơn LB-0666 / ? / 31 bộ 3 phối màu nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.,3,2,True
+R1099,test,vi,"Giữ giúp chị 42 bộ 3 phối màu mã LB-0737, size ?. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.",3,4,True
+R1100,test,vi,"Giữ giúp chị 16 bộ 3 phối màu mã LB-0352, size XL. Ưu tiên kho 1. Không tách kho.",1,2,False
+R1101,test,vi,"Giữ giúp chị 52 bộ 3 phối màu mã LB-0361, size XXL. Ưu tiên kho 2. Không tách kho.",2,3,False
+R1102,test,en,Can you reserve 35 mixed 3-packs of LB-0459 in ?? Use hub 1. No split shipments.,1,4,False
+R1103,test,vi,Chốt đơn LB-0840 / 3XL / 80 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.,1,2,True
+R1104,test,en,"Please hold 62 pieces, LB-0753 / XL. Use hub 4. Split any remainder to hub 1.",4,1,True
+R1105,test,vi,"Giữ giúp chị 38 bộ 3 phối màu mã LB-0321, size M. Ưu tiên kho 2. Không tách kho.",2,4,False
+R1106,test,vi,"Mã LB-0474 cỡ XXL, cần 18 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,4,False
+R1107,test,vi,Chốt đơn LB-0601 / XXL / 52 bộ 3 phối màu nhé. Ưu tiên kho 3. Không tách kho.,3,4,False
+R1108,test,vi,Chốt đơn LB-0648 / M / 27 bộ 3 phối màu nhé. Ưu tiên kho 2. Không tách kho.,2,1,False
+R1109,test,en,"Need LB-0822, size ?, 58 mixed 3-packs. Use hub 3. Split any remainder to hub 1.",3,1,True
+R1110,test,vi,Chốt đơn LB-0699 / 3XL / 49 cái nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.,1,4,True
+R1111,test,en,"Please hold 43 mixed 3-packs, LB-0827 / M. Use hub 3. No split shipments.",3,4,False
+R1112,test,en,Can you reserve 8 mixed 3-packs of LB-0793 in ?? Use hub 1. No split shipments.,1,2,False
+R1113,test,en,"Need LB-0538, size XXL, 32 mixed 3-packs. Use hub 3. Split any remainder to hub 4.",3,4,True
+R1114,test,en,"Please hold 76 mixed 3-packs, LB-0836 / ?. Use hub 3. Split any remainder to hub 2.",3,2,True
+R1115,test,en,"Please hold 83 pieces, LB-0699 / 3XL. Use hub 4. Split any remainder to hub 2.",4,2,True
+R1116,test,en,"Need LB-0822, size 3XL, 11 mixed 3-packs. Use hub 4. Split any remainder to hub 1.",4,1,True
+R1117,test,vi,"Giữ giúp chị 21 bộ 3 phối màu mã LB-0399, size ?. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R1118,test,en,"Please hold 55 mixed 3-packs, LB-0804 / XL. Use hub 2. No split shipments.",2,1,False
+R1119,test,vi,"Giữ giúp chị 54 bộ 3 phối màu mã LB-0332, size XXL. Ưu tiên kho 4. Không tách kho.",4,1,False
+R1120,test,en,"Need LB-0987, size XXL, 43 mixed 3-packs. Use hub 3. No split shipments.",3,4,False
+R1121,test,en,"Need LB-0856, size 3XL, 1 mixed 3-packs. Use hub 1. Split any remainder to hub 4.",1,4,True
+R1122,test,vi,"Mã LB-0360 cỡ XXL, cần 73 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,3,False
+R1123,test,en,"Need LB-0305, size M, 117 mixed 3-packs. Use hub 1. Split any remainder to hub 2.",1,2,True
+R1124,test,en,Can you reserve 68 mixed 3-packs of LB-0605 in XXL? Use hub 2. Split any remainder to hub 3.,2,3,True
+R1125,test,vi,"Mã LB-0666 cỡ M, cần 18 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Không tách kho.",1,3,False
+R1126,test,vi,"Mã LB-0426 cỡ XXL, cần 82 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R1127,test,en,"Need LB-0882, size L, 55 mixed 3-packs. Use hub 4. Split any remainder to hub 3.",4,3,True
+R1128,test,vi,"Mã LB-0640 cỡ ?, cần 83 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R1129,test,en,"Need LB-0570, size M, 54 mixed 3-packs. Use hub 2. No split shipments.",2,1,False
+R1130,test,en,"Need LB-0412, size XL, 77 mixed 3-packs. Use hub 3. No split shipments.",3,1,False
+R1131,test,vi,Chốt đơn LB-0795 / XL / 68 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.,4,1,True
+R1132,test,en,Can you reserve 95 pieces of LB-0793 in 3XL? Use hub 4. No split shipments.,4,3,False
+R1133,test,en,"Please hold 44 mixed 3-packs, LB-0508 / 3XL. Use hub 4. Split any remainder to hub 1.",4,1,True
+R1134,test,en,Can you reserve 129 mixed 3-packs of LB-0710 in XXL? Use hub 1. No split shipments.,1,2,False
+R1135,test,en,"Need LB-0880, size 3XL, 57 pieces. Use hub 2. Split any remainder to hub 4.",2,4,True
+R1136,test,vi,Chốt đơn LB-0756 / XL / 68 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.,1,2,True
+R1137,test,vi,"Mã LB-0513 cỡ XXL, cần 60 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,4,False
+R1138,test,vi,"Mã LB-0325 cỡ XXL, cần 23 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,2,False
+R1139,test,en,Can you reserve 80 mixed 3-packs of LB-0490 in XL? Use hub 2. Split any remainder to hub 1.,2,1,True
+R1140,test,en,"Please hold 33 mixed 3-packs, LB-0504 / XL. Use hub 4. No split shipments.",4,1,False
+R1141,test,vi,Chốt đơn LB-0639 / ? / 98 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.,4,2,True
+R1142,test,vi,"Mã LB-0599 cỡ M, cần 38 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 1.",4,1,True
+R1143,test,vi,"Mã LB-0748 cỡ XXL, cần 44 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R1144,test,vi,"Mã LB-0497 cỡ M, cần 93 cái. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 4.",1,4,True
+R1145,test,vi,"Giữ giúp chị 25 bộ 3 phối màu mã LB-0772, size M. Ưu tiên kho 4. Không tách kho.",4,3,False
+R1146,test,vi,"Mã LB-0691 cỡ L, cần 65 cái. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,1,False
+R1147,test,vi,Chốt đơn LB-0369 / M / 44 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R1148,test,en,"Need LB-0949, size ?, 47 mixed 3-packs. Use hub 2. Split any remainder to hub 4.",2,4,True
+R1149,test,en,"Please hold 27 pieces, LB-0955 / L. Use hub 2. Split any remainder to hub 4.",2,4,True
+R1150,test,vi,Chốt đơn LB-0724 / 3XL / 35 bộ 3 phối màu nhé. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 3.,2,3,True
+R1151,test,vi,"Mã LB-0944 cỡ XXL, cần 37 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 3. Không tách kho.",3,1,False
+R1152,test,vi,"Giữ giúp chị 79 bộ 3 phối màu mã LB-0417, size XXL. Ưu tiên kho 1. Không tách kho.",1,2,False
+R1153,test,en,Can you reserve 42 mixed 3-packs of LB-0737 in ?? Use hub 3. Split any remainder to hub 2.,3,2,True
+R1154,test,en,Can you reserve 59 mixed 3-packs of LB-0402 in XL? Use hub 1. Split any remainder to hub 2.,1,2,True
+R1155,test,vi,"Giữ giúp chị 47 bộ 3 phối màu mã LB-0847, size 3XL. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.",4,3,True
+R1156,test,en,Can you reserve 58 mixed 3-packs of LB-0367 in XXL? Use hub 1. Split any remainder to hub 4.,1,4,True
+R1157,test,vi,"Giữ giúp chị 82 cái mã LB-0536, size XL. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 2.",3,2,True
+R1158,test,en,"Please hold 28 mixed 3-packs, LB-0544 / XL. Use hub 2. Split any remainder to hub 1.",2,1,True
+R1159,test,en,Can you reserve 20 mixed 3-packs of LB-0370 in XL? Use hub 3. No split shipments.,3,4,False
+R1160,test,vi,"Mã LB-0903 cỡ XL, cần 16 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 2. Không tách kho.",2,1,False
+R1161,test,vi,"Mã LB-0303 cỡ ?, cần 27 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Không tách kho.",4,1,False
+R1162,test,vi,"Giữ giúp chị 85 bộ 3 phối màu mã LB-0362, size M. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 1.",3,1,True
+R1163,test,en,"Need LB-0523, size XXL, 64 mixed 3-packs. Use hub 2. Split any remainder to hub 1.",2,1,True
+R1164,test,en,"Please hold 2 mixed 3-packs, LB-0307 / ?. Use hub 3. No split shipments.",3,4,False
+R1165,test,vi,"Giữ giúp chị 63 bộ 3 phối màu mã LB-0515, size M. Ưu tiên kho 4. Không tách kho.",4,3,False
+R1166,test,vi,"Mã LB-0460 cỡ ?, cần 84 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+R1167,test,en,"Need LB-0920, size ?, 21 mixed 3-packs. Use hub 3. Split any remainder to hub 4.",3,4,True
+R1168,test,vi,"Giữ giúp chị 111 bộ 3 phối màu mã LB-0467, size L. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R1169,test,en,"Need LB-0638, size 3XL, 71 mixed 3-packs. Use hub 2. No split shipments.",2,1,False
+R1170,test,vi,Chốt đơn LB-0427 / M / 78 cái nhé. Ưu tiên kho 3. Thiếu thì tách phần còn lại qua kho 4.,3,4,True
+R1171,test,en,"Need LB-0472, size L, 67 mixed 3-packs. Use hub 4. No split shipments.",4,2,False
+R1172,test,en,Can you reserve 130 mixed 3-packs of LB-0540 in XL? Use hub 3. Split any remainder to hub 1.,3,1,True
+R1173,test,en,"Please hold 60 pieces, LB-0805 / XXL. Use hub 2. No split shipments.",2,3,False
+R1174,test,en,"Please hold 67 mixed 3-packs, LB-0908 / L. Use hub 1. Split any remainder to hub 3.",1,3,True
+R1175,test,en,"Need LB-0361, size XL, 54 mixed 3-packs. Use hub 1. No split shipments.",1,4,False
+R1176,test,en,Can you reserve 38 mixed 3-packs of LB-0492 in M? Use hub 3. No split shipments.,3,1,False
+R1177,test,vi,Chốt đơn LB-0443 / M / 113 bộ 3 phối màu nhé. Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 3.,4,3,True
+R1178,test,en,Can you reserve 15 mixed 3-packs of LB-0785 in 3XL? Use hub 2. Split any remainder to hub 1.,2,1,True
+R1179,test,vi,"Mã LB-0504 cỡ 3XL, cần 3 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.",1,2,True
+R1180,test,en,"Need LB-0849, size 3XL, 84 mixed 3-packs. Use hub 2. Split any remainder to hub 3.",2,3,True
+R1181,test,en,Can you reserve 52 mixed 3-packs of LB-0684 in ?? Use hub 4. Split any remainder to hub 3.,4,3,True
+R1182,test,en,"Need LB-0317, size L, 4 mixed 3-packs. Use hub 3. Split any remainder to hub 1.",3,1,True
+R1183,test,vi,Chốt đơn LB-0305 / XXL / 48 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 3.,1,3,True
+R1184,test,en,"Need LB-0942, size 3XL, 69 mixed 3-packs. Use hub 4. No split shipments.",4,1,False
+R1185,test,en,Can you reserve 24 mixed 3-packs of LB-0558 in ?? Use hub 3. No split shipments.,3,4,False
+R1186,test,en,Can you reserve 47 mixed 3-packs of LB-0758 in 3XL? Use hub 3. Split any remainder to hub 2.,3,2,True
+R1187,test,vi,"Mã LB-0649 cỡ XL, cần 34 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.",1,2,True
+R1188,test,vi,"Giữ giúp chị 68 bộ 3 phối màu mã LB-0734, size L. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R1189,test,en,"Need LB-0964, size XL, 44 mixed 3-packs. Use hub 2. Split any remainder to hub 4.",2,4,True
+R1190,test,en,"Please hold 42 mixed 3-packs, LB-0684 / XL. Use hub 2. No split shipments.",2,3,False
+R1191,test,vi,Chốt đơn LB-0437 / L / 74 bộ 3 phối màu nhé. Ưu tiên kho 4. Không tách kho.,4,2,False
+R1192,test,vi,"Giữ giúp chị 34 bộ 3 phối màu mã LB-0575, size XXL. Ưu tiên kho 2. Thiếu thì tách phần còn lại qua kho 1.",2,1,True
+R1193,test,en,"Please hold 67 mixed 3-packs, LB-0544 / L. Use hub 1. Split any remainder to hub 4.",1,4,True
+R1194,test,en,"Please hold 47 mixed 3-packs, LB-0668 / XL. Use hub 1. No split shipments.",1,2,False
+R1195,test,en,Can you reserve 52 mixed 3-packs of LB-0430 in XL? Use hub 2. No split shipments.,2,4,False
+R1196,test,en,"Need LB-0795, size 3XL, 86 pieces. Use hub 3. No split shipments.",3,4,False
+R1197,test,en,Can you reserve 70 mixed 3-packs of LB-0775 in XL? Use hub 3. Split any remainder to hub 1.,3,1,True
+R1198,test,en,"Please hold 66 mixed 3-packs, LB-0880 / M. Use hub 1. No split shipments.",1,3,False
+R1199,test,vi,"Mã LB-0779 cỡ 3XL, cần 64 bộ 3 phối màu. Kho mình đủ không? Ưu tiên kho 4. Thiếu thì tách phần còn lại qua kho 2.",4,2,True
+DEMO,demo,vi,Chốt đơn LB-0000 / M / 120 bộ 3 phối màu nhé. Ưu tiên kho 1. Thiếu thì tách phần còn lại qua kho 2.,1,2,True
+TWIN,demo,vi,Chốt đơn LB-0000 / M / 120 bộ 3 phối màu nhé. Ưu tiên kho 1. Không tách kho.,1,2,False

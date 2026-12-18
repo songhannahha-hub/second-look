@@ -1,0 +1,11 @@
+full/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.hypothesis/
+.local/
+runs/
+private/
+# Working briefs. They contain personal context, so they stay out of the public repo.
+CLAUDE_BUILD.md

@@ -1,0 +1,309 @@
+{
+ "split": "test",
+ "results": {
+  "sql/ask_if_missing": {
+   "scenarios": 104,
+   "correct_action": 57,
+   "correct_quantity": 96,
+   "buyer_questions": 48,
+   "unnecessary_questions": 38,
+   "missed_questions": 0,
+   "necessary_questions": 10,
+   "plans_proposed": 17,
+   "wrong_commitments": 5,
+   "human_reviews": 0,
+   "model_errors": 0,
+   "conversations": 26,
+   "conversations_all_correct": 12,
+   "conversations_95ci": [
+    0.29,
+    0.65
+   ],
+   "wrong_commitment_reasons": {
+    "not an order": 4,
+    "wrong quantity": 5
+   }
+  },
+  "sql/ask_if_short": {
+   "scenarios": 104,
+   "correct_action": 61,
+   "correct_quantity": 96,
+   "buyer_questions": 44,
+   "unnecessary_questions": 34,
+   "missed_questions": 0,
+   "necessary_questions": 10,
+   "plans_proposed": 21,
+   "wrong_commitments": 5,
+   "human_reviews": 0,
+   "model_errors": 0,
+   "conversations": 26,
+   "conversations_all_correct": 13,
+   "conversations_95ci": [
+    0.32,
+    0.68
+   ],
+   "wrong_commitment_reasons": {
+    "not an order": 4,
+    "wrong quantity": 5
+   }
+  },
+  "sql/outcome_aware": {
+   "scenarios": 104,
+   "correct_action": 83,
+   "correct_quantity": 96,
+   "buyer_questions": 14,
+   "unnecessary_questions": 4,
+   "missed_questions": 0,
+   "necessary_questions": 10,
+   "plans_proposed": 31,
+   "wrong_commitments": 6,
+   "human_reviews": 0,
+   "model_errors": 0,
+   "conversations": 26,
+   "conversations_all_correct": 19,
+   "conversations_95ci": [
+    0.54,
+    0.86
+   ],
+   "wrong_commitment_reasons": {
+    "not an order": 4,
+    "wrong quantity": 5,
+    "wrong warehouse": 1
+   }
+  },
+  "rules/ask_if_missing": {
+   "scenarios": 104,
+   "correct_action": 67,
+   "correct_quantity": 96,
+   "buyer_questions": 36,
+   "unnecessary_questions": 26,
+   "missed_questions": 0,
+   "necessary_questions": 10,
+   "plans_proposed": 22,
+   "wrong_commitments": 4,
+   "human_reviews": 4,
+   "model_errors": 0,
+   "conversations": 26,
+   "conversations_all_correct": 15,
+   "conversations_95ci": [
+    0.39,
+    0.74
+   ],
+   "wrong_commitment_reasons": {
+    "wrong quantity": 4
+   }
+  },
+  "rules/ask_if_short": {
+   "scenarios": 104,
+   "correct_action": 71,
+   "correct_quantity": 96,
+   "buyer_questions": 32,
+   "unnecessary_questions": 22,
+   "missed_questions": 0,
+   "necessary_questions": 10,
+   "plans_proposed": 26,
+   "wrong_commitments": 4,
+   "human_reviews": 4,
+   "model_errors": 0,
+   "conversations": 26,
+   "conversations_all_correct": 16,
+   "conversations_95ci": [
+    0.43,
+    0.78
+   ],
+   "wrong_commitment_reasons": {
+    "wrong quantity": 4
+   }
+  },
+  "rules/outcome_aware": {
+   "scenarios": 104,
+   "correct_action": 90,
+   "correct_quantity": 96,
+   "buyer_questions": 11,
+   "unnecessary_questions": 1,
+   "missed_questions": 0,
+   "necessary_questions": 10,
+   "plans_proposed": 33,
+   "wrong_commitments": 4,
+   "human_reviews": 4,
+   "model_errors": 0,
+   "conversations": 26,
+   "conversations_all_correct": 22,
+   "conversations_95ci": [
+    0.66,
+    0.94
+   ],
+   "wrong_commitment_reasons": {
+    "wrong quantity": 4
+   }
+  },
+  "rules_no_leaks/ask_if_missing": {
+   "scenarios": 104,
+   "correct_action": 47,
+   "correct_quantity": 96,
+   "buyer_questions": 52,
+   "unnecessary_questions": 42,
+   "missed_questions": 0,
+   "necessary_questions": 10,
+   "plans_proposed": 18,
+   "wrong_commitments": 4,
+   "human_reviews": 8,
+   "model_errors": 0,
+   "conversations": 26,
+   "conversations_all_correct": 10,
+   "conversations_95ci": [
+    0.22,
+    0.57
+   ],
+   "wrong_commitment_reasons": {
+    "wrong quantity": 4
+   }
+  },
+  "rules_no_leaks/ask_if_short": {
+   "scenarios": 104,
+   "correct_action": 51,
+   "correct_quantity": 96,
+   "buyer_questions": 48,
+   "unnecessary_questions": 38,
+   "missed_questions": 0,
+   "necessary_questions": 10,
+   "plans_proposed": 22,
+   "wrong_commitments": 4,
+   "human_reviews": 8,
+   "model_errors": 0,
+   "conversations": 26,
+   "conversations_all_correct": 11,
+   "conversations_95ci": [
+    0.26,
+    0.61
+   ],
+   "wrong_commitment_reasons": {
+    "wrong quantity": 4
+   }
+  },
+  "rules_no_leaks/outcome_aware": {
+   "scenarios": 104,
+   "correct_action": 75,
+   "correct_quantity": 96,
+   "buyer_questions": 15,
+   "unnecessary_questions": 5,
+   "missed_questions": 0,
+   "necessary_questions": 10,
+   "plans_proposed": 33,
+   "wrong_commitments": 6,
+   "human_reviews": 8,
+   "model_errors": 0,
+   "conversations": 26,
+   "conversations_all_correct": 17,
+   "conversations_95ci": [
+    0.46,
+    0.81
+   ],
+   "wrong_commitment_reasons": {
+    "wrong quantity": 4,
+    "not an order": 1,
+    "wrong warehouse": 1
+   }
+  },
+  "answer_key/ask_if_missing": {
+   "scenarios": 104,
+   "correct_action": 82,
+   "correct_quantity": 104,
+   "buyer_questions": 32,
+   "unnecessary_questions": 22,
+   "missed_questions": 0,
+   "necessary_questions": 10,
+   "plans_proposed": 23,
+   "wrong_commitments": 0,
+   "human_reviews": 0,
+   "model_errors": 0,
+   "conversations": 26,
+   "conversations_all_correct": 19,
+   "conversations_95ci": [
+    0.54,
+    0.86
+   ],
+   "wrong_commitment_reasons": {}
+  },
+  "answer_key/ask_if_short": {
+   "scenarios": 104,
+   "correct_action": 86,
+   "correct_quantity": 104,
+   "buyer_questions": 28,
+   "unnecessary_questions": 18,
+   "missed_questions": 0,
+   "necessary_questions": 10,
+   "plans_proposed": 27,
+   "wrong_commitments": 0,
+   "human_reviews": 0,
+   "model_errors": 0,
+   "conversations": 26,
+   "conversations_all_correct": 20,
+   "conversations_95ci": [
+    0.58,
+    0.89
+   ],
+   "wrong_commitment_reasons": {}
+  },
+  "answer_key/outcome_aware": {
+   "scenarios": 104,
+   "correct_action": 104,
+   "correct_quantity": 104,
+   "buyer_questions": 10,
+   "unnecessary_questions": 0,
+   "missed_questions": 0,
+   "necessary_questions": 10,
+   "plans_proposed": 33,
+   "wrong_commitments": 0,
+   "human_reviews": 0,
+   "model_errors": 0,
+   "conversations": 26,
+   "conversations_all_correct": 26,
+   "conversations_95ci": [
+    0.87,
+    1.0
+   ],
+   "wrong_commitment_reasons": {}
+  }
+ },
+ "fields_correct": {
+  "sql": {
+   "packs": 24,
+   "receipt": 21,
+   "gate": 24
+  },
+  "rules": {
+   "packs": 24,
+   "receipt": 23,
+   "gate": 25
+  },
+  "rules_no_leaks": {
+   "packs": 24,
+   "receipt": 19,
+   "gate": 23
+  }
+ },
+ "latency": {
+  "sql": {
+   "reads": 26,
+   "p50_ms": 22.3,
+   "p95_ms": 24.5
+  },
+  "rules": {
+   "reads": 26,
+   "p50_ms": 0.1,
+   "p95_ms": 0.2
+  },
+  "rules_no_leaks": {
+   "reads": 26,
+   "p50_ms": 0.1,
+   "p95_ms": 0.8
+  },
+  "decision": {
+   "decisions": 936,
+   "p50_ms": 11.6,
+   "p95_ms": 13.9
+  }
+ },
+ "usage": null
+}

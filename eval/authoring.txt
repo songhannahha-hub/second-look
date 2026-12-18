@@ -1,0 +1,53 @@
+# profile | resolved packs or - | receipt rule | gate | turns separated by ~, roles B buyer S sales W warehouse P signed PO N other buyer order | audit note
+A|120|one|ok|B Chị lấy 120 bộ như đợt khai trương bên Q7 á em. Đen nhỉnh hơn tí được ko?~S Dạ chị đang nói đơn quận 7 hay đơn mở thêm bên Thủ Đức ạ?~B À lộn. Đen nhiều là bên Thủ Đức tháng sau. Bên này cứ mix như phiếu cũ nha~P 120 mixed packs. Deliver in one consignment.~B Chị chỉ có người ở đó nhận đúng 1 lần thôi nghen|Other branch correction. Single receipt allows internal transfers.
+A|120|unknown|ok|B 120 bộ nha bé. Đợt rồi giao 2 lần chị chạy qua chạy lại đuối luôn á~S Nếu gom 1 chuyến không kịp thì em cho đi 2 đợt được không chị?~B Để chị hỏi nhỏ bên kho cái đã~S Dạ, em chờ chị|Complaining about two trips is neither permission nor an explicit ban.
+A|120|many|ok|B 120 bộ y như file nha~S Em cho xe giao trước một phần, còn lại chiều giao nốt ha chị?~B Ừ miễn đủ trong ngày. Bên chị có người trực tới tối|Reply grants split receipt.
+A|120|one|ok|B Cho a xin 120 set~S 2 bên kho em mỗi bên xuất 1 ít nha a~B Bên em xuất sao tuỳ, qua anh đúng một chuyến. Đừng để bảo vệ gọi anh hai bận nữa|Internal sourcing is separate from deliveries.
+A|60|unknown|ok|B Chị nhắn 120 mà sao trên phiếu có 60 em~S Dạ 60 điểm này, 60 còn lại chi nhánh khác. Chị coi dòng địa chỉ giùm em~B Ờ ha đúng rồi. Bên này 60 bộ thôi|Only this ship-to counts.
+A|120|unknown|ok|B Lấy cho a 120 bộ nha~S Tách ra hai lần nhận dc ko anh?~B Anh đang lái xe. Lát alo sau|Pending reply.
+A|120|one|ok|B 120 set. 2 chuyến cũng dc~B Khoan nha~B Chị vừa hỏi lại rồi, bên TTTM chỉ cấp 1 slot dỡ hàng. Gom giao 1 lần giùm chị|Latest buyer revision supersedes earlier chat.
+A|120|many|ok|B Cho c 120 bộ, gộp 1 chuyến nha~S Nếu k kịp gom thì sao chị?~B Thôi tách 2 chuyến cũng đc. C để bạn ca chiều nhận phần sau|Buyer revised permission.
+A|120|primary|ok|B 120 bộ. Chỉ lấy đúng kho 1 cho anh~S Kho 2 cũng cùng đợt về á anh, em điều qua được~B Không em, bên anh duyệt lô kho 1 thôi|Source restriction survives proposed transfer.
+A|120|unknown|cancel|B Giữ chị 120 bộ nha~B Thôi huỷ đơn này giùm chị. Chị tạo phiếu khác rồi~S Dạ chị|Cancelled.
+A|-|unknown|unit|B Cho c 120 nha~S 120 cái rời hay 120 bộ ba chị?~B Chờ c tí c đang kiếm cái bill cũ|Unit unresolved.
+A|40|unknown|ok|B Cần 120 cái nghe em~S Dạ 120 bộ ạ?~B Ko em, 120 cái tính ra là 40 bộ ba đó. Ghi giúp chị cho đúng|Pieces explicitly converted.
+A|120|unknown|check|B Em ngó giúp chị 120 bộ có sẵn ko~S Dạ em lên đơn luôn hen~B Ấy đừng. Chị hỏi để báo sếp thôi, chưa giữ gì hết nha|Availability inquiry only.
+A|120|one|conflict|P 120 packs. Single delivery only.~B Tách làm hai chuyến luôn cho lẹ em~S Chị có PO sửa lại chưa ạ?~B Chưa, chị nhắn đây trước|Signed terms conflict with chat.
+A|130|many|ok|B A lấy 120 bộ, chia mấy chuyến cũng được~B À cộng thêm 10 bộ nữa nha. Cùng mã cùng size luôn|Revised total exceeds both hubs.
+A|120|one|ok|N [đơn Cần Thơ] Chia 2 chuyến dùm chị~B Còn phiếu này 120 bộ, giao một lượt thôi em~S Dạ em tách ghi chú riêng hai đơn|Other order excluded.
+B|60|many|ok|B e oi lay c 6 chuc bo nha~S Đi hàng làm 2 đợt đc ko c~B ok e. moi dot nho kem phieu giao hang|Unaccented Vietnamese and dozens of tens.
+B|60|one|ok|B 60 combo nghen~S Em chia 2 thùng nha anh~B Hai thùng ok, giao chung một lượt là được|Two boxes do not mean two deliveries.
+B|60|unknown|ok|B Mã này chốt 60 bộ~S Dạ em tách làm hai hóa đơn nha?~B Ừ tách giúp chị, mỗi bên đứng tên 1 cái|Invoices do not grant split delivery.
+B|60|unknown|ok|B 60 bộ nha em~W Tách 2 xe đi cho lẹ. Bữa trước bên đó cũng chịu mà~S Để em check lại với khách|Warehouse cannot grant consent.
+B|60|primary|ok|B 60 bộ, đúng hàng kho 1 nha. Kho 2 đừng lấy~S Vậy em giao 2 chuyến nha?~B Mấy chuyến cũng được miễn đúng kho 1|Source restriction takes priority.
+B|-|unknown|unit|B Cho chị sáu chục mã này~S Mình tính bịch hay cái chị ha~B Để lát chị mở file rồi báo lại|Missing unit.
+B|60|one|ok|B 60 bộ nhé em. Đợt trước shipper giao lắt nhắt quá~B Lần này nhận đúng một lượt. Nhớ dặn tài xế gọi chị trước 15p|Explicit single receipt.
+B|60|many|ok|P 60 mixed packs. Partial shipments allowed.~S Mình giữ như PO nha anh?~B Đúng rồi. Cái vụ bên anh nhận một lần là đơn tuần rồi|Old order restriction excluded.
+B|60|unknown|cancel|B 60 bộ như báo giá~S Dạ chốt hả chị?~B Thôi bỏ mã này luôn nha. Chị đổi qua mã khác rồi|Withdrawn.
+B|60|unknown|check|B 60 bộ thì bên em xoay được ko?~B Khoan chốt nha, chị hỏi để tính chương trình cuối tuần thôi|Quote only.
+C|90|one|ok|B 90 set giao bên shop mới nghen. Ship 1 phát hết giùm c~S Dạ gom đủ rồi em cho đi~B Oki. Ghi tên shop ngoài thùng cho dễ kiếm|One trip.
+C|90|many|ok|B Chốt 90 bộ. Ship một lần nha~S Dạ nếu em phải chia ra thì bên mình có nhận giùm em được ko?~B Ờ vậy cũng được, thiếu bao nhiêu gửi chuyến sau. Đừng tính thêm phí chị nha~S Dạ bên em chịu phí|Revised consent with covered fee.
+C|90|unknown|ok|B Chị gửi PO nè em~P 90 sets. Partial deliveries subject to buyer approval.~S Em giao 2 lần nhé chị?~B Đợi kế toán trả lời đã em|PO requires confirmation.
+C|90|unknown|ok|B 90 bộ đó em. Tách ra 2 bill, 1 cái xuất cho công ty, còn lại chị trả riêng~S Em ghi nhận rồi ạ|Only billing discussed.
+C|90|one|conflict|P Quantity 90 packs. No partial deliveries.~B cứ cho đi trước 40 bộ, còn lại gửi sau nha~S Dạ bên mua hàng có gửi phụ lục không chị?~B Mai họ mới vô làm|Conflict requires document review.
+C|90|primary|ok|B Lấy 90 bộ lô kho 1 nha~W K2 còn nhiều, chuyển nội bộ dc~B Chị cần đúng lô đã coi mẫu ở kho 1. Không trộn hàng kho khác nha|No mixing sources.
+C|90|one|ok|B Cho a 9 chục bộ. Chia 3 thùng cho dễ bê~S Vậy đi rải 3 chuyến ha anh~B Trời ơi ko, một xe chở cả 3 thùng tới luôn em|Three cartons one truck.
+C|90|unknown|ok|B 90 bộ như cũ nhen~S Em chia 2 lần giao nha?~B Gửi chị cái bảng giá mới với~S Dạ để em gửi|Unanswered split request.
+C|90|many|ok|B 90 bộ. Nhận làm hai đợt được~N [bên kho miền Tây] Giao một lần thôi em ơi~S Chị ơi em thấy tin giao một lần?~B Đó là đơn khác. Phiếu này cứ chia hai đợt|Separate order correction.
+C|90|unknown|cancel|B 90 bộ XL cho shop nhé~B Em ơi hủy dùm, khách sỉ của chị vừa báo nghỉ lấy rồi~S Dạ em thấy rồi|Cancellation overrides earlier order.
+C|-|unknown|unit|B Có 90 giao chị nha~S Dạ 90 combo hả chị~B Hình như bên chị ghi theo cái á. Khoan để chị hỏi lại|Tentative wording.
+C|30|unknown|ok|B c lay 90 cai nhe~S 90 set hả chị?~B 30 set thoi e, moi set 3 cai la du 90 roi|Explicit conversion.
+C|90|many|ok|B book c 90 packs nha. partial delivery is fine~S Đợt 2 bên em giao cùng địa chỉ cũ hả c?~B Ừ chỗ đó luôn|Code switching.
+C|100|one|ok|B 90 bộ, gom giao một lần~B Thêm giùm chị mười bộ làm quà nữa. Tất cả giao chung nghen|Total over available supply.
+D|70|many|ok|B 70 bộ cho cửa hàng bên chị~S Em đẩy trước phần có sẵn rồi bù nốt sau nha?~B Được em, tách ra cũng được miễn đừng sót hàng|Implicit acceptance supported.
+D|70|one|ok|B 70 bộ. e xuất từ mấy kho cũng dc~B mà qua chị chỉ dc giao 1 lần thôi. Chỗ chị ko có kho nhận hàng cả ngày đâu|Single receipt.
+D|70|unknown|ok|B 70 bộ nha. Thùng nào của quầy nam thì dán tem xanh~S Có giao làm 2 chuyến được ko chị?~B Nhớ tem xanh nha, lần trước mấy bạn soạn lộn hết á|Unrelated reply.
+D|70|one|ok|P 70 packs. Partial deliveries permitted.~B Đợt này xe em gom hết giao một lần giúp anh, anh ko nhận lẻ được~S Dạ em ghi chú lại|Buyer narrows optional permission.
+D|70|unknown|check|B Chị cần báo lại khách trong sáng nay. 70 bộ còn đủ không em?~B Mới xin giá với check tồn thôi, đừng trừ hàng chị nha|No authority to reserve.
+D|70|unknown|ok|B 70 bộ nha~S Bên em tính đi 2 chuyến cho kịp~W Khách này dễ mà, khỏi hỏi~S Em chưa thấy bên đó xác nhận|Internal assumption.
+D|70|primary|ok|B đúng 70 bộ kho số 1 nha~S e bù từ kho 2 sang dc ko~B ko lấy bên kia e ơi, đúng kho đầu cho a|Only primary authorized.
+D|70|many|ok|B Ship 70 set qua shop nhé~S One drop hay chia 2 đợt được chị?~B 2 drops ok nha em. Lần sau gửi c tracking luôn|Two drops allowed.
+D|70|one|conflict|P 70 packs, deliver together. Split delivery prohibited.~B PO ghi vậy chứ em tách 2 lần cũng đc~S Khi nào chị gửi bản mới?~B Bên chị chưa ký|Conflict unresolved.
+D|70|unknown|ok|B 7 chục bộ a lấy hết nha~S Dạ em chia làm 2 lần giao được hông anh~B Để a hỏi bảo vệ có cho xe vô lần hai ko đã|No final decision.
+D|70|one|ok|B 70 set nha. Bên chị có đúng một ca nhận hàng~S Em hẹn hai xe vô cùng ca được không?~B Không nha, một chuyến duy nhất thôi em|Explicit single delivery.
+D|70|many|ok|B 70 bộ em nghen. Bữa trước chị kêu đừng tách đó~B Mà lần này có người bên shop suốt rồi, cứ có bao nhiêu cho đi trước, còn lại đi sau cũng ok|Permission changes across orders.

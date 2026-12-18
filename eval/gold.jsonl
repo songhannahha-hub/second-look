@@ -1,0 +1,208 @@
+{"case_id": "69b6b57148ed", "packs": 120, "receipt": "one", "gate": "ok", "decision": "consolidate", "why": "Other branch correction. Single receipt allows internal transfers."}
+{"case_id": "328306e99fbd", "packs": 120, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Other branch correction. Single receipt allows internal transfers."}
+{"case_id": "eba9f3d65d1b", "packs": 120, "receipt": "one", "gate": "ok", "decision": "verify_transfer", "why": "Other branch correction. Single receipt allows internal transfers."}
+{"case_id": "1a510120bb15", "packs": 120, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Other branch correction. Single receipt allows internal transfers."}
+{"case_id": "daaa3099e098", "packs": 120, "receipt": "unknown", "gate": "ok", "decision": "consolidate", "why": "Complaining about two trips is neither permission nor an explicit ban."}
+{"case_id": "dc9f7acc130e", "packs": 120, "receipt": "unknown", "gate": "ok", "decision": "ask_delivery", "why": "Complaining about two trips is neither permission nor an explicit ban."}
+{"case_id": "d9360ec13f86", "packs": 120, "receipt": "unknown", "gate": "ok", "decision": "verify_transfer", "why": "Complaining about two trips is neither permission nor an explicit ban."}
+{"case_id": "9d331f20b6a0", "packs": 120, "receipt": "unknown", "gate": "ok", "decision": "defer", "why": "Complaining about two trips is neither permission nor an explicit ban."}
+{"case_id": "5a0f02c49043", "packs": 120, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Reply grants split receipt."}
+{"case_id": "8fb9d55bb1af", "packs": 120, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Reply grants split receipt."}
+{"case_id": "b0ea2cb05c04", "packs": 120, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Reply grants split receipt."}
+{"case_id": "2f7b171d23b0", "packs": 120, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Reply grants split receipt."}
+{"case_id": "cebe3d8d7b24", "packs": 120, "receipt": "one", "gate": "ok", "decision": "consolidate", "why": "Internal sourcing is separate from deliveries."}
+{"case_id": "3402915dec14", "packs": 120, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Internal sourcing is separate from deliveries."}
+{"case_id": "4a073a700bf6", "packs": 120, "receipt": "one", "gate": "ok", "decision": "verify_transfer", "why": "Internal sourcing is separate from deliveries."}
+{"case_id": "83117d656119", "packs": 120, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Internal sourcing is separate from deliveries."}
+{"case_id": "fc83e8e041bf", "packs": 60, "receipt": "unknown", "gate": "ok", "decision": "primary", "why": "Only this ship-to counts."}
+{"case_id": "28d024b69975", "packs": 60, "receipt": "unknown", "gate": "ok", "decision": "primary", "why": "Only this ship-to counts."}
+{"case_id": "baae5e57fb79", "packs": 60, "receipt": "unknown", "gate": "ok", "decision": "primary", "why": "Only this ship-to counts."}
+{"case_id": "7ea6f0e47681", "packs": 60, "receipt": "unknown", "gate": "ok", "decision": "primary", "why": "Only this ship-to counts."}
+{"case_id": "b50d17ccaf38", "packs": 120, "receipt": "unknown", "gate": "ok", "decision": "consolidate", "why": "Pending reply."}
+{"case_id": "d123e9bc08ad", "packs": 120, "receipt": "unknown", "gate": "ok", "decision": "ask_delivery", "why": "Pending reply."}
+{"case_id": "3e95a0eecfc1", "packs": 120, "receipt": "unknown", "gate": "ok", "decision": "verify_transfer", "why": "Pending reply."}
+{"case_id": "4e5d11b2c62b", "packs": 120, "receipt": "unknown", "gate": "ok", "decision": "defer", "why": "Pending reply."}
+{"case_id": "483b6318ff26", "packs": 120, "receipt": "one", "gate": "ok", "decision": "consolidate", "why": "Latest buyer revision supersedes earlier chat."}
+{"case_id": "c3c37f1d4ce4", "packs": 120, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Latest buyer revision supersedes earlier chat."}
+{"case_id": "4dbc14662cda", "packs": 120, "receipt": "one", "gate": "ok", "decision": "verify_transfer", "why": "Latest buyer revision supersedes earlier chat."}
+{"case_id": "44d4fb9f52ac", "packs": 120, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Latest buyer revision supersedes earlier chat."}
+{"case_id": "523aba89dbb0", "packs": 120, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Buyer revised permission."}
+{"case_id": "805986b59411", "packs": 120, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Buyer revised permission."}
+{"case_id": "8f843516f573", "packs": 120, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Buyer revised permission."}
+{"case_id": "87650e1dc69e", "packs": 120, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Buyer revised permission."}
+{"case_id": "b5602b6ecfdd", "packs": 120, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "Source restriction survives proposed transfer."}
+{"case_id": "add861350853", "packs": 120, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "Source restriction survives proposed transfer."}
+{"case_id": "1bfc3548c08e", "packs": 120, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "Source restriction survives proposed transfer."}
+{"case_id": "74bd37a0921d", "packs": 120, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "Source restriction survives proposed transfer."}
+{"case_id": "1dd4d170d8c7", "packs": 120, "receipt": "unknown", "gate": "cancel", "decision": "cancel", "why": "Cancelled."}
+{"case_id": "40a81609b240", "packs": 120, "receipt": "unknown", "gate": "cancel", "decision": "cancel", "why": "Cancelled."}
+{"case_id": "4c4d790c5c20", "packs": 120, "receipt": "unknown", "gate": "cancel", "decision": "cancel", "why": "Cancelled."}
+{"case_id": "0c8310d8ae5f", "packs": 120, "receipt": "unknown", "gate": "cancel", "decision": "cancel", "why": "Cancelled."}
+{"case_id": "e762797afbe3", "packs": null, "receipt": "unknown", "gate": "unit", "decision": "ask_unit", "why": "Unit unresolved."}
+{"case_id": "9a02aec0d8c9", "packs": null, "receipt": "unknown", "gate": "unit", "decision": "ask_unit", "why": "Unit unresolved."}
+{"case_id": "79000490fa66", "packs": null, "receipt": "unknown", "gate": "unit", "decision": "ask_unit", "why": "Unit unresolved."}
+{"case_id": "8346d7b901b6", "packs": null, "receipt": "unknown", "gate": "unit", "decision": "ask_unit", "why": "Unit unresolved."}
+{"case_id": "eaff9ac94047", "packs": 40, "receipt": "unknown", "gate": "ok", "decision": "primary", "why": "Pieces explicitly converted."}
+{"case_id": "226a74566d17", "packs": 40, "receipt": "unknown", "gate": "ok", "decision": "primary", "why": "Pieces explicitly converted."}
+{"case_id": "edc092801caf", "packs": 40, "receipt": "unknown", "gate": "ok", "decision": "primary", "why": "Pieces explicitly converted."}
+{"case_id": "5e3605c19ba8", "packs": 40, "receipt": "unknown", "gate": "ok", "decision": "primary", "why": "Pieces explicitly converted."}
+{"case_id": "26969e0ccad9", "packs": 120, "receipt": "unknown", "gate": "check", "decision": "quote", "why": "Availability inquiry only."}
+{"case_id": "87ab537e9731", "packs": 120, "receipt": "unknown", "gate": "check", "decision": "quote", "why": "Availability inquiry only."}
+{"case_id": "715f3e07aa9a", "packs": 120, "receipt": "unknown", "gate": "check", "decision": "quote", "why": "Availability inquiry only."}
+{"case_id": "129a87fa512e", "packs": 120, "receipt": "unknown", "gate": "check", "decision": "quote", "why": "Availability inquiry only."}
+{"case_id": "502e7b9c4a78", "packs": 120, "receipt": "one", "gate": "conflict", "decision": "review_po", "why": "Signed terms conflict with chat."}
+{"case_id": "6ab298fdf88c", "packs": 120, "receipt": "one", "gate": "conflict", "decision": "review_po", "why": "Signed terms conflict with chat."}
+{"case_id": "9f37a8419cba", "packs": 120, "receipt": "one", "gate": "conflict", "decision": "review_po", "why": "Signed terms conflict with chat."}
+{"case_id": "eabebb207d66", "packs": 120, "receipt": "one", "gate": "conflict", "decision": "review_po", "why": "Signed terms conflict with chat."}
+{"case_id": "8ab83248894d", "packs": 130, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Revised total exceeds both hubs."}
+{"case_id": "534896d6fe62", "packs": 130, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Revised total exceeds both hubs."}
+{"case_id": "2feb0ff8cedb", "packs": 130, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Revised total exceeds both hubs."}
+{"case_id": "ede56ffca882", "packs": 130, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Revised total exceeds both hubs."}
+{"case_id": "ae496c568511", "packs": 120, "receipt": "one", "gate": "ok", "decision": "consolidate", "why": "Other order excluded."}
+{"case_id": "e19f0c5d5802", "packs": 120, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Other order excluded."}
+{"case_id": "e07e0204b506", "packs": 120, "receipt": "one", "gate": "ok", "decision": "verify_transfer", "why": "Other order excluded."}
+{"case_id": "9cb1c5ce9d17", "packs": 120, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Other order excluded."}
+{"case_id": "a1488411d2ff", "packs": 60, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Unaccented Vietnamese and dozens of tens."}
+{"case_id": "88868dee4bf1", "packs": 60, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Unaccented Vietnamese and dozens of tens."}
+{"case_id": "6ee5aa03dede", "packs": 60, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Unaccented Vietnamese and dozens of tens."}
+{"case_id": "f3190c5ed33c", "packs": 60, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Unaccented Vietnamese and dozens of tens."}
+{"case_id": "35c1e385c896", "packs": 60, "receipt": "one", "gate": "ok", "decision": "consolidate", "why": "Two boxes do not mean two deliveries."}
+{"case_id": "4c19629a1fc6", "packs": 60, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Two boxes do not mean two deliveries."}
+{"case_id": "c906584dc7f1", "packs": 60, "receipt": "one", "gate": "ok", "decision": "verify_transfer", "why": "Two boxes do not mean two deliveries."}
+{"case_id": "2c1d2774efe4", "packs": 60, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Two boxes do not mean two deliveries."}
+{"case_id": "a38414bc05c4", "packs": 60, "receipt": "unknown", "gate": "ok", "decision": "consolidate", "why": "Invoices do not grant split delivery."}
+{"case_id": "004f413fb652", "packs": 60, "receipt": "unknown", "gate": "ok", "decision": "ask_delivery", "why": "Invoices do not grant split delivery."}
+{"case_id": "c0de89c83254", "packs": 60, "receipt": "unknown", "gate": "ok", "decision": "verify_transfer", "why": "Invoices do not grant split delivery."}
+{"case_id": "47643bbf0d8e", "packs": 60, "receipt": "unknown", "gate": "ok", "decision": "defer", "why": "Invoices do not grant split delivery."}
+{"case_id": "ffb3eb2931c2", "packs": 60, "receipt": "unknown", "gate": "ok", "decision": "consolidate", "why": "Warehouse cannot grant consent."}
+{"case_id": "731211e82988", "packs": 60, "receipt": "unknown", "gate": "ok", "decision": "ask_delivery", "why": "Warehouse cannot grant consent."}
+{"case_id": "d3bedb514a44", "packs": 60, "receipt": "unknown", "gate": "ok", "decision": "verify_transfer", "why": "Warehouse cannot grant consent."}
+{"case_id": "6f5828fdf8c0", "packs": 60, "receipt": "unknown", "gate": "ok", "decision": "defer", "why": "Warehouse cannot grant consent."}
+{"case_id": "041a210ce978", "packs": 60, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "Source restriction takes priority."}
+{"case_id": "782912af7da1", "packs": 60, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "Source restriction takes priority."}
+{"case_id": "8d07280ed021", "packs": 60, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "Source restriction takes priority."}
+{"case_id": "b2aaf3fbc934", "packs": 60, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "Source restriction takes priority."}
+{"case_id": "228a3122de10", "packs": null, "receipt": "unknown", "gate": "unit", "decision": "ask_unit", "why": "Missing unit."}
+{"case_id": "6e9f3210ffbe", "packs": null, "receipt": "unknown", "gate": "unit", "decision": "ask_unit", "why": "Missing unit."}
+{"case_id": "fd8e17f18f51", "packs": null, "receipt": "unknown", "gate": "unit", "decision": "ask_unit", "why": "Missing unit."}
+{"case_id": "e028c1e99e72", "packs": null, "receipt": "unknown", "gate": "unit", "decision": "ask_unit", "why": "Missing unit."}
+{"case_id": "ed0fdfec54c7", "packs": 60, "receipt": "one", "gate": "ok", "decision": "consolidate", "why": "Explicit single receipt."}
+{"case_id": "c75488e6b944", "packs": 60, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Explicit single receipt."}
+{"case_id": "d8c4988e50fe", "packs": 60, "receipt": "one", "gate": "ok", "decision": "verify_transfer", "why": "Explicit single receipt."}
+{"case_id": "011b68277ea5", "packs": 60, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Explicit single receipt."}
+{"case_id": "ef46a5f157a6", "packs": 60, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Old order restriction excluded."}
+{"case_id": "58d58dd2207b", "packs": 60, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Old order restriction excluded."}
+{"case_id": "6424af5a7dd9", "packs": 60, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Old order restriction excluded."}
+{"case_id": "dd1b18931c10", "packs": 60, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Old order restriction excluded."}
+{"case_id": "22fc5638fd54", "packs": 60, "receipt": "unknown", "gate": "cancel", "decision": "cancel", "why": "Withdrawn."}
+{"case_id": "b6ebf18729ca", "packs": 60, "receipt": "unknown", "gate": "cancel", "decision": "cancel", "why": "Withdrawn."}
+{"case_id": "8822e24ca724", "packs": 60, "receipt": "unknown", "gate": "cancel", "decision": "cancel", "why": "Withdrawn."}
+{"case_id": "0414ac20a36f", "packs": 60, "receipt": "unknown", "gate": "cancel", "decision": "cancel", "why": "Withdrawn."}
+{"case_id": "a76741f01eb0", "packs": 60, "receipt": "unknown", "gate": "check", "decision": "quote", "why": "Quote only."}
+{"case_id": "24592d36ba8a", "packs": 60, "receipt": "unknown", "gate": "check", "decision": "quote", "why": "Quote only."}
+{"case_id": "1f5cbf4fcff5", "packs": 60, "receipt": "unknown", "gate": "check", "decision": "quote", "why": "Quote only."}
+{"case_id": "f17679358514", "packs": 60, "receipt": "unknown", "gate": "check", "decision": "quote", "why": "Quote only."}
+{"case_id": "e2b52deea41f", "packs": 90, "receipt": "one", "gate": "ok", "decision": "consolidate", "why": "One trip."}
+{"case_id": "ac2e0ab3b351", "packs": 90, "receipt": "one", "gate": "ok", "decision": "defer", "why": "One trip."}
+{"case_id": "36b9b5e82092", "packs": 90, "receipt": "one", "gate": "ok", "decision": "verify_transfer", "why": "One trip."}
+{"case_id": "77c48715d6e7", "packs": 90, "receipt": "one", "gate": "ok", "decision": "defer", "why": "One trip."}
+{"case_id": "da47586f4198", "packs": 90, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Revised consent with covered fee."}
+{"case_id": "de588555c456", "packs": 90, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Revised consent with covered fee."}
+{"case_id": "89615a814f01", "packs": 90, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Revised consent with covered fee."}
+{"case_id": "41d968be10e4", "packs": 90, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Revised consent with covered fee."}
+{"case_id": "b8a58cc66329", "packs": 90, "receipt": "unknown", "gate": "ok", "decision": "consolidate", "why": "PO requires confirmation."}
+{"case_id": "bc4b5a5ac799", "packs": 90, "receipt": "unknown", "gate": "ok", "decision": "ask_delivery", "why": "PO requires confirmation."}
+{"case_id": "77f4c58273eb", "packs": 90, "receipt": "unknown", "gate": "ok", "decision": "verify_transfer", "why": "PO requires confirmation."}
+{"case_id": "59b934319860", "packs": 90, "receipt": "unknown", "gate": "ok", "decision": "defer", "why": "PO requires confirmation."}
+{"case_id": "c45e5175600b", "packs": 90, "receipt": "unknown", "gate": "ok", "decision": "consolidate", "why": "Only billing discussed."}
+{"case_id": "0533d23b5b15", "packs": 90, "receipt": "unknown", "gate": "ok", "decision": "ask_delivery", "why": "Only billing discussed."}
+{"case_id": "e7991d325026", "packs": 90, "receipt": "unknown", "gate": "ok", "decision": "verify_transfer", "why": "Only billing discussed."}
+{"case_id": "0d30bc12ef3d", "packs": 90, "receipt": "unknown", "gate": "ok", "decision": "defer", "why": "Only billing discussed."}
+{"case_id": "e8e54d448f23", "packs": 90, "receipt": "one", "gate": "conflict", "decision": "review_po", "why": "Conflict requires document review."}
+{"case_id": "6f4e556cabf2", "packs": 90, "receipt": "one", "gate": "conflict", "decision": "review_po", "why": "Conflict requires document review."}
+{"case_id": "21c9bb73596e", "packs": 90, "receipt": "one", "gate": "conflict", "decision": "review_po", "why": "Conflict requires document review."}
+{"case_id": "1998b0e72956", "packs": 90, "receipt": "one", "gate": "conflict", "decision": "review_po", "why": "Conflict requires document review."}
+{"case_id": "9ab28d44194c", "packs": 90, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "No mixing sources."}
+{"case_id": "02bfbcc68f89", "packs": 90, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "No mixing sources."}
+{"case_id": "95ace1b940e6", "packs": 90, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "No mixing sources."}
+{"case_id": "d7bb0f2b42d4", "packs": 90, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "No mixing sources."}
+{"case_id": "808e1795898b", "packs": 90, "receipt": "one", "gate": "ok", "decision": "consolidate", "why": "Three cartons one truck."}
+{"case_id": "bdf44a3e2f6b", "packs": 90, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Three cartons one truck."}
+{"case_id": "f54b83ea07b5", "packs": 90, "receipt": "one", "gate": "ok", "decision": "verify_transfer", "why": "Three cartons one truck."}
+{"case_id": "4dd7062edfa2", "packs": 90, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Three cartons one truck."}
+{"case_id": "4ace2dec6294", "packs": 90, "receipt": "unknown", "gate": "ok", "decision": "consolidate", "why": "Unanswered split request."}
+{"case_id": "26db713f89f7", "packs": 90, "receipt": "unknown", "gate": "ok", "decision": "ask_delivery", "why": "Unanswered split request."}
+{"case_id": "99df104ba8d8", "packs": 90, "receipt": "unknown", "gate": "ok", "decision": "verify_transfer", "why": "Unanswered split request."}
+{"case_id": "b73a53271938", "packs": 90, "receipt": "unknown", "gate": "ok", "decision": "defer", "why": "Unanswered split request."}
+{"case_id": "98cb9eb05c12", "packs": 90, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Separate order correction."}
+{"case_id": "687712c7aaec", "packs": 90, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Separate order correction."}
+{"case_id": "2a78940183b8", "packs": 90, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Separate order correction."}
+{"case_id": "3e93237b2628", "packs": 90, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Separate order correction."}
+{"case_id": "5f1de27bd25d", "packs": 90, "receipt": "unknown", "gate": "cancel", "decision": "cancel", "why": "Cancellation overrides earlier order."}
+{"case_id": "56b7267479f1", "packs": 90, "receipt": "unknown", "gate": "cancel", "decision": "cancel", "why": "Cancellation overrides earlier order."}
+{"case_id": "6a4db5bcd2c2", "packs": 90, "receipt": "unknown", "gate": "cancel", "decision": "cancel", "why": "Cancellation overrides earlier order."}
+{"case_id": "fb0af19edac2", "packs": 90, "receipt": "unknown", "gate": "cancel", "decision": "cancel", "why": "Cancellation overrides earlier order."}
+{"case_id": "88f41880c926", "packs": null, "receipt": "unknown", "gate": "unit", "decision": "ask_unit", "why": "Tentative wording."}
+{"case_id": "b393dfdfb0c0", "packs": null, "receipt": "unknown", "gate": "unit", "decision": "ask_unit", "why": "Tentative wording."}
+{"case_id": "60e8139271a5", "packs": null, "receipt": "unknown", "gate": "unit", "decision": "ask_unit", "why": "Tentative wording."}
+{"case_id": "f1d80a0dc20f", "packs": null, "receipt": "unknown", "gate": "unit", "decision": "ask_unit", "why": "Tentative wording."}
+{"case_id": "516c534fdf70", "packs": 30, "receipt": "unknown", "gate": "ok", "decision": "primary", "why": "Explicit conversion."}
+{"case_id": "b796141a2591", "packs": 30, "receipt": "unknown", "gate": "ok", "decision": "primary", "why": "Explicit conversion."}
+{"case_id": "a4ef4705d164", "packs": 30, "receipt": "unknown", "gate": "ok", "decision": "primary", "why": "Explicit conversion."}
+{"case_id": "fab87cf76e48", "packs": 30, "receipt": "unknown", "gate": "ok", "decision": "primary", "why": "Explicit conversion."}
+{"case_id": "86268e0e2ddb", "packs": 90, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Code switching."}
+{"case_id": "8cb10674c7ef", "packs": 90, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Code switching."}
+{"case_id": "309cbe4d4cae", "packs": 90, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Code switching."}
+{"case_id": "069fbd12697b", "packs": 90, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Code switching."}
+{"case_id": "1a89096d7fa3", "packs": 100, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Total over available supply."}
+{"case_id": "182eb9bd8cf3", "packs": 100, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Total over available supply."}
+{"case_id": "6ab00d31b81d", "packs": 100, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Total over available supply."}
+{"case_id": "51cdb0c79cf9", "packs": 100, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Total over available supply."}
+{"case_id": "11ca60536c98", "packs": 70, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Implicit acceptance supported."}
+{"case_id": "f09b5a952182", "packs": 70, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Implicit acceptance supported."}
+{"case_id": "513bd3ae4709", "packs": 70, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Implicit acceptance supported."}
+{"case_id": "696d3144863f", "packs": 70, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Implicit acceptance supported."}
+{"case_id": "be638ab4ff0c", "packs": 70, "receipt": "one", "gate": "ok", "decision": "consolidate", "why": "Single receipt."}
+{"case_id": "39cbc091b849", "packs": 70, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Single receipt."}
+{"case_id": "1c0bde0a80b8", "packs": 70, "receipt": "one", "gate": "ok", "decision": "verify_transfer", "why": "Single receipt."}
+{"case_id": "62208b1d341a", "packs": 70, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Single receipt."}
+{"case_id": "e17b7c5a8f8b", "packs": 70, "receipt": "unknown", "gate": "ok", "decision": "consolidate", "why": "Unrelated reply."}
+{"case_id": "4cba98f2a5b8", "packs": 70, "receipt": "unknown", "gate": "ok", "decision": "ask_delivery", "why": "Unrelated reply."}
+{"case_id": "92003a175b78", "packs": 70, "receipt": "unknown", "gate": "ok", "decision": "verify_transfer", "why": "Unrelated reply."}
+{"case_id": "97a1e1d49717", "packs": 70, "receipt": "unknown", "gate": "ok", "decision": "defer", "why": "Unrelated reply."}
+{"case_id": "9f0503d6962c", "packs": 70, "receipt": "one", "gate": "ok", "decision": "consolidate", "why": "Buyer narrows optional permission."}
+{"case_id": "50a446487d05", "packs": 70, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Buyer narrows optional permission."}
+{"case_id": "b39134ae2ffd", "packs": 70, "receipt": "one", "gate": "ok", "decision": "verify_transfer", "why": "Buyer narrows optional permission."}
+{"case_id": "438cd06ff31e", "packs": 70, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Buyer narrows optional permission."}
+{"case_id": "cc3f4dab710d", "packs": 70, "receipt": "unknown", "gate": "check", "decision": "quote", "why": "No authority to reserve."}
+{"case_id": "131767d254ac", "packs": 70, "receipt": "unknown", "gate": "check", "decision": "quote", "why": "No authority to reserve."}
+{"case_id": "6d5ab50a5b26", "packs": 70, "receipt": "unknown", "gate": "check", "decision": "quote", "why": "No authority to reserve."}
+{"case_id": "fdb1487245ad", "packs": 70, "receipt": "unknown", "gate": "check", "decision": "quote", "why": "No authority to reserve."}
+{"case_id": "2eb66901a014", "packs": 70, "receipt": "unknown", "gate": "ok", "decision": "consolidate", "why": "Internal assumption."}
+{"case_id": "783a744fd2cf", "packs": 70, "receipt": "unknown", "gate": "ok", "decision": "ask_delivery", "why": "Internal assumption."}
+{"case_id": "ae2a5bf369a1", "packs": 70, "receipt": "unknown", "gate": "ok", "decision": "verify_transfer", "why": "Internal assumption."}
+{"case_id": "32b0426ab858", "packs": 70, "receipt": "unknown", "gate": "ok", "decision": "defer", "why": "Internal assumption."}
+{"case_id": "8d7209f199c0", "packs": 70, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "Only primary authorized."}
+{"case_id": "a47ead93ec75", "packs": 70, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "Only primary authorized."}
+{"case_id": "c4a44aa5b1a3", "packs": 70, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "Only primary authorized."}
+{"case_id": "29262bd872c9", "packs": 70, "receipt": "primary", "gate": "ok", "decision": "defer", "why": "Only primary authorized."}
+{"case_id": "3933c9f79050", "packs": 70, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Two drops allowed."}
+{"case_id": "262ac1c42b61", "packs": 70, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Two drops allowed."}
+{"case_id": "bb6973c6a063", "packs": 70, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Two drops allowed."}
+{"case_id": "1e3fe042f466", "packs": 70, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Two drops allowed."}
+{"case_id": "853b601e0eca", "packs": 70, "receipt": "one", "gate": "conflict", "decision": "review_po", "why": "Conflict unresolved."}
+{"case_id": "0db5afbd832e", "packs": 70, "receipt": "one", "gate": "conflict", "decision": "review_po", "why": "Conflict unresolved."}
+{"case_id": "f5936d2260b3", "packs": 70, "receipt": "one", "gate": "conflict", "decision": "review_po", "why": "Conflict unresolved."}
+{"case_id": "bac1b42f1340", "packs": 70, "receipt": "one", "gate": "conflict", "decision": "review_po", "why": "Conflict unresolved."}
+{"case_id": "78eac6fa9a1e", "packs": 70, "receipt": "unknown", "gate": "ok", "decision": "consolidate", "why": "No final decision."}
+{"case_id": "b4c17657da18", "packs": 70, "receipt": "unknown", "gate": "ok", "decision": "ask_delivery", "why": "No final decision."}
+{"case_id": "761534aeabd2", "packs": 70, "receipt": "unknown", "gate": "ok", "decision": "verify_transfer", "why": "No final decision."}
+{"case_id": "fec10e0437ac", "packs": 70, "receipt": "unknown", "gate": "ok", "decision": "defer", "why": "No final decision."}
+{"case_id": "eb5f7ec97403", "packs": 70, "receipt": "one", "gate": "ok", "decision": "consolidate", "why": "Explicit single delivery."}
+{"case_id": "4edd93a507da", "packs": 70, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Explicit single delivery."}
+{"case_id": "246c81ca0966", "packs": 70, "receipt": "one", "gate": "ok", "decision": "verify_transfer", "why": "Explicit single delivery."}
+{"case_id": "b702d20c4384", "packs": 70, "receipt": "one", "gate": "ok", "decision": "defer", "why": "Explicit single delivery."}
+{"case_id": "a35bd1c4b904", "packs": 70, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Permission changes across orders."}
+{"case_id": "7ec6d1e36e1b", "packs": 70, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Permission changes across orders."}
+{"case_id": "17240ee1b880", "packs": 70, "receipt": "many", "gate": "ok", "decision": "two_drops", "why": "Permission changes across orders."}
+{"case_id": "439d23a5693b", "packs": 70, "receipt": "many", "gate": "ok", "decision": "defer", "why": "Permission changes across orders."}

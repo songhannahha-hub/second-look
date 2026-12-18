@@ -1,0 +1,295 @@
+// No framework and no build step: one page, one fetch per change, and the server
+// recomputes everything. Text is always set as text, never parsed as HTML.
+
+const $ = (id) => document.getElementById(id);
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "class") el.className = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  el.append(...kids.flat(Infinity).filter((x) => x != null && x !== false));
+  return el;
+}
+const svgNum = new Intl.NumberFormat("en-US");
+const packs = (n) => `${svgNum.format(n)} ${n === 1 ? "pack" : "packs"}`;
+
+async function api(path, method = "GET", body) {
+  const r = await fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body && JSON.stringify(body) });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(data.message || "That input was not accepted. Check it and try again."), { code: data.code });
+  return data;
+}
+
+const ACTIONS = {
+  primary: ["go", "Send it all from hub 1"],
+  consolidate: ["go", "Combine both hubs into one delivery"],
+  two_drops: ["go", "Deliver in two trips"],
+  verify_transfer: ["inside", "Check the transfer with dispatch"],
+  ask_delivery: ["ask", "Ask the buyer about two deliveries"],
+  ask_unit: ["ask", "Ask the buyer how many packs"],
+  defer: ["stop", "Don't promise this order"],
+  cancel: ["stop", "Close this draft"],
+  quote: ["inside", "Answer the question, hold nothing"],
+  review_po: ["stop", "Send it to whoever owns the signed order"],
+  human_review: ["stop", "Read this one yourself"],
+};
+const ROLE = { buyer: "Buyer", sales: "Our sales staff", signed_po: "Signed purchase order", warehouse: "Warehouse", other_order: "Message about another order" };
+const READER = { rules: "Rules", sql: "Supplied SQL", claude: "Claude", answer_key: "Perfect reader", rules_no_leaks: "Rules, leaked phrases removed" };
+const POLICY = { ask_if_missing: "Ask whenever permission is missing", ask_if_short: "Ask if hub 1 is short", outcome_aware: "Ask only if the answer matters" };
+const RECEIPT = { one: "One delivery", many: "More than one is fine", primary: "Hub 1 stock only", unknown: "Not agreed" };
+const GATE = { ok: "A live order", cancel: "Withdrawn", check: "Only asking", unit: "Unit not settled", conflict: "Breaks the signed order" };
+const PLAN = { primary: (p) => `${p.hub1_packs} from hub 1, one delivery`, consolidate: (p) => `One delivery of ${p.hub1_packs + p.hub2_packs}`, two_drops: (p) => `Two deliveries, ${p.hub1_packs} then ${p.hub2_packs}` };
+
+const state = { id: null, reader: "rules", view: null, before: null, session: null, lit: null, open: new Set() };
+
+function notice(text, ok = false) { $("notice").textContent = text; $("notice").className = ok ? "ok" : ""; }
+async function attempt(fn, success) {
+  try { notice(""); await fn(); if (success) notice(success, true); }
+  catch (e) { notice(e.message); if (["STALE", "CHANGED"].includes(e.code)) await refresh(); }
+}
+
+async function refresh({ fresh = false } = {}) {
+  const v = await api(`/api/cases/${encodeURIComponent(state.id)}?reader=${state.reader}`);
+  if (fresh) state.before = null;
+  else if (state.view && JSON.stringify(state.view.binding) !== JSON.stringify(v.binding)) state.before = state.view;
+  state.view = v;
+  state.lit = null;
+  render();
+}
+async function open(body) { const { case_id } = await api("/api/cases", "POST", body); state.id = case_id; state.before = null; await refresh({ fresh: true }); }
+
+// ------------------------------------------------------------------ left side
+
+function markText(text, spans) {
+  // Merge overlapping quotes, then split the text around them.
+  const at = spans.map((q) => [text.indexOf(q), q.length]).filter(([i]) => i >= 0).map(([i, n]) => [i, i + n]).sort((a, b) => a[0] - b[0]);
+  const out = []; let pos = 0;
+  for (const [a, b] of at) { if (b <= pos) continue; const s = Math.max(a, pos); out.push(text.slice(pos, s), h("mark", {}, text.slice(s, b))); pos = b; }
+  return [...out, text.slice(pos)];
+}
+function renderChat() {
+  const { thread } = state.view.decision;
+  $("card").textContent = `Order card: style ${thread.card.style}, size ${thread.card.size}. Mixed three-pack, one black, one navy, one grey.`;
+  const lit = state.lit ?? [];
+  $("messages").replaceChildren(...thread.messages.map((m) => {
+    const spans = lit.filter((s) => s.message_id === m.id).map((s) => s.quote);
+    return h("li", { class: `msg ${m.role}${spans.length ? " lit" : ""}`, id: `msg-${m.id}` }, h("span", { class: "who" }, ROLE[m.role]), h("span", { lang: m.role === "signed_po" ? "en" : "vi" }, markText(m.text, spans)));
+  }));
+  const d = state.view.decision, split = d.options.find((o) => o.plan.kind === "two_drops")?.plan;
+  const ask = d.draft?.to === "buyer" && d.action === "ask_delivery" ? d.draft.text : null;
+  const quick = [
+    ["Buyer agrees to two trips", [ask && ["sales", ask], ["buyer", ask ? "Ừ được em" : "Giao 2 chuyến cũng được nha em"]]],
+    ["Buyer refuses", [ask && ["sales", ask], ["buyer", ask ? "Không em, một chuyến thôi" : "Giao một chuyến thôi nha em"]]],
+    ["Buyer cuts the order to 70", [["buyer", "Thôi lấy 70 bộ thôi em"]]],
+    ["Sales claims approval", [["sales", "Khách duyệt 2 chuyến rồi nha"]]],
+  ];
+  $("quick").replaceChildren(...quick.map(([label, turns]) => h("button", { type: "button", onclick: () => attempt(async () => {
+    for (const t of turns.filter(Boolean)) await api(`/api/cases/${state.id}/messages`, "POST", { role: t[0], text: t[1] });
+    await refresh();
+  }) }, label)));
+}
+
+// ----------------------------------------------------------------- right side
+
+function controls(d) {
+  const s = d.situation;
+  const put = (patch) => attempt(async () => { await api(`/api/cases/${state.id}/situation`, "PUT", { ...s, ...patch }); await refresh(); });
+  const readers = [["rules", "Rules (offline)"], ["sql", "Supplied SQL (offline)"], ["claude", state.session.claude.on ? `Claude, live (${state.session.claude.requests_left} paid requests left)` : "Claude (not switched on)"]];
+  return h("div", { class: "ops" },
+    h("fieldset", {}, h("legend", {}, "Can hub 2 transfer stock in time?"),
+      h("div", { class: "seg" }, [["confirmed", "Confirmed"], ["pending", "Not yet known"], ["closed", "No"]].map(([v, l]) =>
+        h("label", {}, h("input", { type: "radio", name: "transfer", value: v, checked: s.transfer === v, onchange: () => put({ transfer: v }) }), l)))),
+    h("div", {}, h("label", { class: "lab", for: "hold" }, "Extra units of each color held at hub 2"),
+      h("input", { id: "hold", type: "number", min: 0, max: 100000, step: 1, value: s.extra_hold_hub2, onchange: (e) => e.target.reportValidity() && put({ extra_hold_hub2: Number(e.target.value) }) })),
+    h("div", {}, h("label", { class: "lab", for: "reader" }, "Who reads the chat"),
+      h("select", { id: "reader", onchange: (e) => {
+        const want = e.target.value, had = state.reader;
+        if (want === "claude" && !confirm("Reading this conversation with Claude sends it to the API and uses one paid request. Continue?")) { e.target.value = had; return; }
+        state.reader = want;
+        attempt(async () => { try { await refresh({ fresh: true }); } catch (err) { state.reader = had; $("reader").value = had; throw err; } finally { state.session = await api("/api/session"); } });
+      } }, readers.map(([v, l]) => h("option", { value: v, selected: state.reader === v, disabled: v === "claude" && !state.session.claude.on }, l)))),
+    h("button", { type: "button", class: "quiet", onclick: () => attempt(async () => { await api("/api/reset", "POST"); state.reader = "rules"; await open({ example: state.id.startsWith("new-") ? "T02" : state.id }); }, "Reset. Holds released and the conversation restored.") }, "Reset"));
+}
+
+function whatChanged() {
+  const a = state.before?.decision, b = state.view.decision;
+  if (!a) return null;
+  const why = [];
+  const T = { confirmed: "confirmed", pending: "not yet known", closed: "not possible" };
+  if (a.situation.transfer !== b.situation.transfer) why.push(`the transfer went from ${T[a.situation.transfer]} to ${T[b.situation.transfer]}`);
+  if (a.situation.extra_hold_hub2 !== b.situation.extra_hold_hub2) why.push(`the extra hold at hub 2 went from ${a.situation.extra_hold_hub2} to ${b.situation.extra_hold_hub2}`);
+  const added = b.thread.messages.length - a.thread.messages.length;
+  if (added > 0) why.push(`${added === 1 ? "a message was" : `${added} messages were`} added`);
+  if (!why.length && a.capacity.hub1 + a.capacity.hub2 !== b.capacity.hub1 + b.capacity.hub2) why.push("another order took stock");
+  if (!why.length) return null;
+  const because = why.join(" and ");
+  return h("p", { class: "was" }, a.action === b.action ? `Same next step as before, even though ${because}.` : [h("s", {}, ACTIONS[a.action][1]), `. Changed because ${because}.`]);
+}
+
+function action(d) {
+  const [tone, title] = ACTIONS[d.action];
+  return h("div", { class: `act ${tone}` },
+    h("h1", {}, title), h("p", { class: "why" }, d.why), whatChanged(),
+    d.draft && h("div", { class: "draft" }, h("span", { class: "to" }, d.draft.to === "buyer" ? "Draft for the buyer. You send it." : "Draft for dispatch. The buyer does not see it."),
+      h("span", { class: "vi", lang: "vi" }, d.draft.text), h("div", { class: "row" }, h("span", { class: "en" }, d.draft.gloss_en),
+        h("button", { type: "button", onclick: async (e) => { try { await navigator.clipboard.writeText(d.draft.text); e.target.textContent = "Copied"; } catch { e.target.textContent = "Select the text to copy it"; } } }, "Copy"))),
+    h("p", { class: "next" }, `Who acts next: ${d.next_party}.`));
+}
+
+function fork(v) {
+  const d = v.decision;
+  if (!v.answers.length) return null;
+  const leg = (a) => {
+    const ways = Object.entries(a.allows), pending = ways.length > 1;
+    const lines = ways.flatMap(([t, plans]) => {
+      const say = (cls, text) => h("li", { class: cls }, pending ? (t === "confirmed" ? "Transfer arrives: " : "It doesn't: ") + text.toLowerCase() : text);
+      return plans.length ? plans.map((p) => say(`yes-plan${d.plan?.kind === p.kind ? " common" : ""}`, PLAN[p.kind](p))) : [say("no-plan", "Can't be filled in full")];
+    });
+    return h("div", { class: "leg" }, h("div", {}, h("b", {}, a.reply === "yes" ? "If the buyer says yes" : "If the buyer says no"), h("ul", {}, lines)));
+  };
+  const matters = d.question_matters;
+  return h("section", {}, h("h2", {}, "Does the question matter?"),
+    h("div", { class: "fork" }, h("p", { class: "q" }, "“Are two deliveries all right?”"), v.answers.map(leg),
+      h("p", { class: `so ${matters ? "differs" : "same"}` }, d.question_note)));
+}
+
+function cite(spans, old = false) {
+  const on = state.lit && JSON.stringify(state.lit) === JSON.stringify(spans);
+  return h("button", { type: "button", class: `cite${old ? " old" : ""}`, "aria-pressed": on ? "true" : "false", lang: "vi", onclick: () => {
+    state.lit = on ? null : spans; renderChat(); renderWork();
+    if (!on) $(`msg-${spans.at(-1).message_id}`)?.scrollIntoView({ block: "nearest" });
+  } }, spans.map((s) => `“${s.quote}”`).join(" then "));
+}
+function facts(d) {
+  const e = d.extraction;
+  const row = (name, value, spans, none) => h("div", { class: "fact" }, h("dt", {}, name), h("dd", {}, h("strong", {}, value), " ", spans.length ? cite(spans) : h("span", { class: "soft" }, none)));
+  const FIELD = { quantity: "Quantity", delivery: "Delivery", order: "Order" };
+  return h("section", {}, h("h2", {}, "What the order says now"), h("dl", { class: "facts" },
+    row("Quantity", e.packs == null ? "Not settled" : packs(e.packs), e.quantity_evidence, e.cites_evidence ? "" : "This reader does not say which words it used."),
+    row("Delivery", RECEIPT[e.receipt], e.receipt_evidence, e.cites_evidence ? "Nothing the buyer or a signed order says settles this." : ""),
+    row("Status", GATE[e.gate], e.gate_evidence, ""),
+    e.superseded.map((s) => h("div", { class: "fact" }, h("dt", {}, `${FIELD[s.field]}, earlier`), h("dd", {}, cite([s.old], true), " ", s.reason))),
+    e.unresolved.map((u) => h("div", { class: "fact" }, h("dt", {}, "Still open"), h("dd", { class: "open" }, u.replace(/^(m\d+|x\d+): /, (m) => `Message ${m.slice(1, -2)}: `)))),
+    d.evidence_issues.filter((i) => i.code !== "NO_EVIDENCE").map((i) => h("div", { class: "fact" }, h("dt", {}, "Problem"), h("dd", { class: "no-plan" }, i.message)))));
+}
+
+function stock(d) {
+  const scale = Math.max(...d.capacity.components.map((c) => c.on_hand));
+  const hub = (n) => {
+    const cs = d.capacity.components.filter((c) => c.hub === n), c = cs.reduce((a, b) => (b.free < a.free ? b : a));
+    const by = c.reserved_by ?? {};
+    const parts = [["qc", c.qc_hold, "quality check"], ["singles", by["singles"] ?? 0, "singles on order"], ["mixed", by["mixed three-packs"] ?? 0, "mixed packs on order"], ["solid", by["solid three-packs"] ?? 0, "one-color packs on order"], ["local", c.local_hold, "extra holds"], ["free", Math.max(0, c.free), "free"]].filter(([, v]) => v > 0);
+    const made = n === 1 ? d.capacity.hub1 : d.capacity.hub2;
+    return h("div", { class: "hub" }, h("div", { class: "title" }, `Hub ${n} can make ${made}`, h("small", {}, `${c.color} runs out first`)),
+      h("div", { class: "track", "aria-hidden": "true" }, parts.map(([k, v]) => h("span", { class: `t-${k}`, style: `width:${(100 * v) / scale}%` }, v / scale > 0.045 ? String(v) : ""))),
+      h("p", { class: "key" }, `${c.on_hand} ${c.color} on hand`, parts.filter(([k]) => k !== "free").map(([, v, l]) => `, less ${v} ${l}`).join(""), `. ${c.free} free.`));
+  };
+  const need = d.extraction.packs, can = d.capacity.hub1 + d.capacity.hub2;
+  return h("section", {}, h("h2", {}, "What the hubs can make"), h("div", { class: "stock" }, hub(1), hub(2),
+    need != null && h("p", { class: "need" }, `The order needs ${need}. Both hubs together can make ${can}${need > can ? `, ${need - can} short` : ""}.`)));
+}
+
+function approval(v) {
+  const d = v.decision, held = v.hold;
+  const compete = h("button", { type: "button", onclick: () => attempt(async () => {
+    await api(`/api/cases/${state.id}/competing-hold`, "POST", { hub1_packs: 10, hub2_packs: 0, idempotency_key: crypto.randomUUID() });
+    if (!state.pending) await refresh();
+  }, "Another order has taken 10 packs from hub 1.") }, "Let another order take 10 packs");
+  if (held) return h("section", {}, h("h2", {}, "Held in the sandbox"), h("div", { class: `held${held.outdated ? " old" : ""}` },
+    h("p", {}, `Holding ${held.hub1_packs} packs at hub 1 and ${held.hub2_packs} at hub 2.`, held.outdated ? " The conversation has changed since this was approved. Release it and review again." : ""),
+    h("div", {}, h("button", { type: "button", onclick: () => attempt(async () => { await api(`/api/holds/${held.hold_id}/release`, "POST"); await refresh({ fresh: true }); }, "Hold released.") }, "Release the hold"))));
+  if (state.pending) return h("section", {}, h("h2", {}, "Approved, not yet held"), h("div", { class: "approve" },
+    h("p", {}, "The stock is held only if nothing has changed since you approved. Try changing something first."),
+    h("div", { class: "row" }, h("button", { type: "button", class: "primary", onclick: () => attempt(async () => {
+      const p = state.pending; state.pending = null;
+      try { await api("/api/apply", "POST", p); } finally { await refresh({ fresh: true }); }
+    }, "Stock held in the sandbox.") }, "Hold the stock"), compete)));
+  if (!d.can_approve) return d.plan ? h("p", { class: "soft" }, "This plan can't be approved, because the reader does not show which words support it.") : null;
+  return h("section", {}, h("h2", {}, "Approve this plan"), h("form", { class: "approve", onsubmit: (e) => { e.preventDefault(); attempt(async () => {
+    const r = await api(`/api/cases/${state.id}/approve`, "POST", { reader: state.reader, policy: "outcome_aware", token: v.token, approver: $("approver").value });
+    state.pending = { approval_id: r.approval_id, idempotency_key: crypto.randomUUID() }; await refresh();
+  }); } }, h("p", {}, `${PLAN[d.plan.kind](d.plan)}. Approving covers this exact conversation, transfer status and stock.`),
+    h("div", { class: "row" }, h("label", { for: "approver" }, "Your name"), h("input", { id: "approver", required: true, maxlength: 80, autocomplete: "off" }), h("button", { class: "primary" }, "Approve"), compete)));
+}
+
+function details(name, summary, body) {
+  const el = h("details", { open: state.open.has(name) }, h("summary", {}, summary), h("div", {}, body()));
+  el.addEventListener("toggle", () => (el.open ? state.open.add(name) : state.open.delete(name)));
+  return el;
+}
+function comparison(v) {
+  return details("compare", "Compare other methods on this conversation", () => [
+    h("div", { class: "scroll", tabindex: 0 }, h("table", {}, h("thead", {}, h("tr", {}, ["Reads the chat", "Decides when to ask", "Next step"].map((t) => h("th", { scope: "col" }, t)))),
+      h("tbody", {}, v.compare.map((c) => h("tr", { class: c.reader === state.reader && c.policy === "outcome_aware" ? "on" : null }, h("th", { scope: "row" }, READER[c.reader]), h("td", {}, POLICY[c.policy]), h("td", {}, ACTIONS[c.action][1])))))),
+    h("p", { class: "soft" }, state.session.claude.on ? "Choose Claude above to add it here. It uses one paid request per conversation." : "Claude is not shown because it has not been run. Nothing here is a stand-in for it.")]);
+}
+function engineer(v) {
+  const d = v.decision, a = state.before?.binding, b = v.binding;
+  return details("engineer", "Engineer view", () => [
+    h("p", {}, `Reader: ${READER[d.extractor]}. Policy ${d.policy_version}. Stock snapshot "${d.scale}", from ${state.session.tables_used.join(", ")}. The reserved-stock breakdown also joins order lines. Order history is never read.`),
+    h("div", {}, h("h3", {}, "What an approval is tied to"), h("div", { class: "scroll", tabindex: 0 }, h("table", {}, h("thead", {}, h("tr", {}, ["Part", "Before", "Now"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, Object.entries(b).map(([k, x]) => h("tr", {}, h("th", { scope: "row" }, k), h("td", { class: a && a[k] !== x ? "del" : "soft" }, a ? a[k] ?? "none" : "–"), h("td", { class: a && a[k] !== x ? "add" : null }, x ?? "none", a && a[k] !== x ? " (changed)" : ""))))))),
+    h("div", {}, h("h3", {}, "Every component"), h("div", { class: "scroll", tabindex: 0 }, h("table", {}, h("thead", {}, h("tr", {}, ["Hub", "Color", "On hand", "Quality check", "Reserved", "Held here", "Free"].map((t, i) => h("th", { scope: "col", class: i > 1 ? "num" : null }, t)))), h("tbody", {}, d.capacity.components.map((c) => h("tr", {}, h("td", {}, String(c.hub)), h("td", {}, c.color), [c.on_hand, c.qc_hold, c.reserved, c.local_hold, c.free].map((n) => h("td", { class: "num" }, String(n))))))))),
+    d.options.length ? h("div", {}, h("h3", {}, "Plans considered"), h("ul", {}, d.options.map((o) => h("li", {}, `${PLAN[o.plan.kind](o.plan)}: allowed in ${o.allowed_in} of ${o.worlds} possible worlds. `, o.blocked_because.length ? `Blocked where ${o.blocked_because.join(", or ")}.` : "")))) : null,
+    h("div", {}, h("h3", {}, "Assumptions"), h("ul", {}, d.assumptions.map((t) => h("li", {}, t)))),
+    h("div", {}, h("h3", {}, "Sandbox log"), h("pre", { tabindex: 0 }, v.events.map((e) => `${e.at}  ${e.case_id}  ${e.what}  ${JSON.stringify(e.detail)}`).join("\n"))),
+    h("div", {}, h("h3", {}, "Full decision"), h("pre", { tabindex: 0 }, JSON.stringify(d, null, 1)))]);
+}
+
+function renderWork() {
+  const v = state.view, d = v.decision, focus = document.activeElement, keep = focus?.id || (focus?.name === "transfer" && "transfer");
+  $("decision").replaceChildren(...[controls(d), action(d), fork(v), facts(d), stock(d), approval(v), comparison(v), engineer(v)].filter(Boolean));
+  if (keep === "transfer") document.querySelector("input[name=transfer]:checked")?.focus(); else if (keep) $(keep)?.focus();
+}
+function render() {
+  const opt = [...$("example").options].some((o) => o.value === state.id);
+  if (!opt) $("example").append(h("option", { value: state.id }, `${state.id}: your conversation`));
+  $("example").value = state.id;
+  renderChat(); renderWork();
+}
+
+// -------------------------------------------------------------------- results
+
+async function renderResults() {
+  const data = await api("/api/results"), root = $("results");
+  if (!data.test) { root.replaceChildren(h("h1", {}, "No results yet"), h("p", {}, "Run ", h("code", {}, "make eval"), " to produce them.")); return; }
+  const t = data.test, r = t.results, oa = (k) => r[`${k}/outcome_aware`], n = t.scenarios;
+  const table = (d) => h("div", { class: "scroll", tabindex: 0 }, h("table", {},
+    h("thead", {}, h("tr", {}, ["Reads the chat", "Decides when to ask", "Right next step", "All four right", "Needless buyer questions", "Necessary ones missed", "Wrong commitments"].map((x, i) => h("th", { scope: "col", class: i > 1 ? "num" : null }, x)))),
+    h("tbody", {}, Object.entries(d.results).map(([k, v]) => { const [rd, p] = k.split("/"); return h("tr", { class: p === "outcome_aware" ? "on" : null }, h("th", { scope: "row" }, READER[rd] ?? rd), h("td", {}, POLICY[p]),
+      [`${v.correct_action}/${v.scenarios}`, `${v.conversations_all_correct}/${v.conversations}`, v.unnecessary_questions, `${v.missed_questions} of ${v.necessary_questions}`, `${v.wrong_commitments} of ${v.plans_proposed} plans`].map((x) => h("td", { class: "num" }, String(x)))); }))));
+  root.replaceChildren(...[
+    h("h1", {}, `Rules tuned to ${data.dev ? `${data.dev.results["rules/outcome_aware"].correct_action} of ${data.dev.scenarios}` : "their examples"} got ${oa("rules").correct_action} of ${n} on conversations they were not tuned on`),
+    h("p", {}, `${t.conversations} test conversations, each under four stock situations. That is ${n} scenarios but only ${t.conversations} independent samples of language. Everything is synthetic, and no native speaker has checked the labels.`),
+    h("p", {}, `With every conversation read perfectly, asking whenever permission is missing sends ${r["answer_key/ask_if_missing"].unnecessary_questions} needless questions to buyers. Asking only when the answer matters sends ${oa("answer_key").unnecessary_questions}, and still asks all ${oa("answer_key").necessary_questions} that count. That saving comes from ordinary code, not from a model.`),
+    h("div", {}, h("h2", {}, "Test conversations"), table(t)),
+    Object.keys(r).some((k) => k.startsWith("claude/")) ? null : h("p", {}, h("strong", {}, "Claude has not been run. "), "There are no Claude numbers here because no paid request has been authorized. See the README for the command."),
+    h("div", {}, h("h2", {}, "What to distrust"), h("ul", { style: "padding-left:1.2rem;max-width:68ch" },
+      h("li", {}, "The supplied SQL contains 11 phrases that match only test conversations, so its score is flattering."),
+      h("li", {}, "Whoever wrote the new rules had read that SQL. With those phrases removed, the rules score lower. The truth is somewhere between the two rows."),
+      h("li", {}, "The kit chose the four stock situations. How often a question is needless here says nothing about a real shop."))),
+    data.dev ? h("details", {}, h("summary", {}, "Development conversations, used for tuning"), h("div", {}, table(data.dev))) : "",
+    h("p", { class: "soft" }, `Scored ${t.created}. Files: reports/results/test. Reproduce with make eval.`)].filter(Boolean));
+}
+function show(which) {
+  const res = which === "results"; $("desk").hidden = res; $("results").hidden = !res;
+  $("tab-desk").setAttribute("aria-pressed", String(!res)); $("tab-results").setAttribute("aria-pressed", String(res));
+  if (res) attempt(renderResults);
+}
+
+// ---------------------------------------------------------------------- start
+
+$("tab-desk").onclick = () => show("desk"); $("tab-results").onclick = () => show("results");
+$("example").onchange = (e) => { state.pending = null; attempt(() => e.target.value.startsWith("new-") ? ((state.id = e.target.value), refresh({ fresh: true })) : open({ example: e.target.value })); };
+$("compose").onsubmit = (e) => { e.preventDefault(); attempt(async () => { await api(`/api/cases/${state.id}/messages`, "POST", { role: $("role").value, text: $("text").value }); $("text").value = ""; await refresh(); }); };
+$("new-open").onclick = () => { $("new-form").hidden = false; $("new-text").focus(); };
+$("new-cancel").onclick = () => { $("new-form").hidden = true; $("new-open").focus(); };
+$("new-form").onsubmit = (e) => { e.preventDefault(); attempt(async () => { await open({ card: { style: $("new-style").value, size: $("new-size").value }, text: $("new-text").value }); $("new-form").hidden = true; $("new-text").value = ""; }); };
+
+attempt(async () => {
+  state.session = await api("/api/session");
+  $("example").replaceChildren(...state.session.examples.map((x) => h("option", { value: x.id }, `${x.id}: ${x.first.slice(0, 46)}${x.first.length > 46 ? "…" : ""}`)));
+  await open({ example: "T02" });
+});

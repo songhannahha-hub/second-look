@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look: order desk</title>
+<link rel="stylesheet" href="/web/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="skip" href="#decision">Skip to the decision</a>
+<header class="bar">
+  <strong class="name">Second Look</strong>
+  <span class="sandbox">Synthetic orders. Local sandbox. Nothing is sent to anyone.</span>
+  <nav aria-label="Views">
+    <button type="button" id="tab-desk" aria-pressed="true">Order desk</button>
+    <button type="button" id="tab-results" aria-pressed="false">Test results</button>
+  </nav>
+</header>
+<div id="notice" role="status" aria-live="polite"></div>
+<main id="desk" class="desk">
+  <section class="chat" aria-label="Conversation">
+    <div class="pick">
+      <label for="example">Conversation</label>
+      <select id="example"></select>
+      <button type="button" id="new-open" class="quiet">Start a new one</button>
+    </div>
+    <form id="new-form" class="new" hidden>
+      <div class="row">
+        <label>Style <input id="new-style" value="LB-0023" pattern="LB-\d{4}" required></label>
+        <label>Size <select id="new-size"><option>M</option><option selected>L</option><option>XL</option><option>XXL</option><option>3XL</option></select></label>
+      </div>
+      <label>Buyer's first message <textarea id="new-text" rows="2" required></textarea></label>
+      <div class="row"><button class="primary">Start</button><button type="button" id="new-cancel" class="quiet">Cancel</button></div>
+    </form>
+    <div id="card" class="card"></div>
+    <ol id="messages" class="messages"></ol>
+    <form id="compose" class="compose">
+      <div class="quick" id="quick" aria-label="Example replies"></div>
+      <div class="row">
+        <label class="sr" for="role">Who is writing</label>
+        <select id="role">
+          <option value="buyer">Buyer</option><option value="sales">Our sales staff</option><option value="signed_po">Signed PO</option>
+          <option value="warehouse">Warehouse</option><option value="other_order">Another order</option>
+        </select>
+        <label class="sr" for="text">Message</label>
+        <input id="text" autocomplete="off" maxlength="2000" placeholder="Add a message and see what changes" required>
+        <button>Add</button>
+      </div>
+    </form>
+  </section>
+  <section class="work" id="decision" aria-label="Decision" tabindex="-1"></section>
+</main>
+<main id="results" class="results" hidden></main>
+<script type="module" src="/web/app.js"></script>
+</body>
+</html>

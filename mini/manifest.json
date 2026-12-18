@@ -1,0 +1,34 @@
+{
+  "components.parquet": {
+    "rows": 45045,
+    "sha256": "b129646a7ff9bbd9bbd88660abd2d3dfd8fb73d10c3a1dc07944cc1da3122884"
+  },
+  "lines.parquet": {
+    "rows": 20004,
+    "sha256": "f72488aa5fb8bb64ff496f447694b224875790cb9c04cdcb0f519afa2be4f957"
+  },
+  "orders.parquet": {
+    "rows": 10004,
+    "sha256": "fab759778ea958b75dc7502c717cca991ce7acff7dd3720795c6aa9eeefc55bc"
+  },
+  "reservations.parquet": {
+    "rows": 650,
+    "sha256": "708e24c25eabf83f7a319437fe7d5c58b1fa975264571a1d034456368cdfe8c6"
+  },
+  "stock.parquet": {
+    "rows": 60060,
+    "sha256": "3b42b21efec116923ba845d596a02b5e4f78e447d411b197c6a142dd269d6eb7"
+  },
+  "variants.parquet": {
+    "rows": 15015,
+    "sha256": "75538a340bdaf31072be5a7386e993719b6738b1c8ce85cd856888a3fa794488"
+  },
+  "grader_only.csv": {
+    "rows": 1202,
+    "sha256": "6461997814ef264abc0893c93c68a2771c65b3071aebe7ec8969fcdaedac9442"
+  },
+  "requests.csv": {
+    "rows": 1202,
+    "sha256": "3af4bb44996716885db84a1ca17cd1171294cdb12cf51b74d358dde56b7440c3"
+  }
+}
