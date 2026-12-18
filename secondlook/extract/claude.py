@@ -18,6 +18,10 @@ from __future__ import annotations
 import json
 import os
 import time
+import math
+import threading
+
+from ..spend import BudgetExceeded, reserve, settle
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal
@@ -123,10 +127,6 @@ class ModelProblem(Exception):
         self.kind, self.trace = kind, trace
 
 
-class BudgetExceeded(Exception):
-    pass
-
-
 @dataclass
 class ClaudeExtractor:
     """``max_requests`` is a hard ceiling for this object's lifetime."""
@@ -136,10 +136,14 @@ class ClaudeExtractor:
     trace_dir: Path | None = None
     http_client: Any = None  # tests pass a mock transport here
     api_key: str | None = None
+    ledger: Path | None = None
+    _lock: Any = field(default_factory=threading.Lock, init=False)
     requests: int = 0
     traces: list[dict[str, Any]] = field(default_factory=list)
 
     def __post_init__(self) -> None:
+        if self.http_client is None:
+            self.ledger = Path(__file__).resolve().parents[2] / ".local/spend.sqlite"
         # max_retries=0: the SDK would otherwise retry without our counting it.
         self._client = anthropic.Anthropic(
             api_key=self.api_key, max_retries=0, timeout=TIMEOUT_S,
@@ -153,8 +157,22 @@ class ClaudeExtractor:
         }  # fmt: skip
 
     def __call__(self, thread: OrderThread) -> Extraction:
+        with self._lock:
+            return self._request(thread)
+
+    def _request(self, thread: OrderThread) -> Extraction:
         if self.requests >= self.max_requests:
             raise BudgetExceeded(f"The limit of {self.max_requests} request(s) is used up.")
+        key = digest([self.model, PROMPT_DIGEST, MAX_TOKENS, digest(thread)])
+        if self.ledger:
+            if self.model not in PRICES or os.getenv("SECOND_LOOK_CONFIRMED_PRICES") != self.model:
+                raise BudgetExceeded("Verify current model and prices before enabling this reader.")
+            # UTF-8 bytes plus a margin for provider-side wrappers and schema.
+            size = len((payload(thread) + SYSTEM + json.dumps(SCHEMA)).encode()) + 8192
+            if size > 100_000:
+                raise BudgetExceeded("Input outside the configured price tier.")
+            inp, out = PRICES[self.model]
+            reserve(self.ledger, key, math.ceil(size * inp + MAX_TOKENS * out))
         self.requests += 1
         trace: dict[str, Any] = {**self.manifest(), "conversation": digest(thread), "outcome": "started"}
         self.traces.append(trace)
@@ -168,10 +186,12 @@ class ClaudeExtractor:
                 output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
             )
             trace |= {
-                "request_id": r.id, "stop_reason": r.stop_reason,
+                "served_model": r.model, "request_id": r.id, "stop_reason": r.stop_reason,
                 "input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens,
                 "usd": cost(self.model, r.usage.input_tokens, r.usage.output_tokens),
             }  # fmt: skip
+            if self.ledger and trace["usd"] is not None:
+                settle(self.ledger, key, math.ceil(trace["usd"] * 1e6))
             if r.stop_reason == "refusal":
                 raise ModelProblem("refusal", "The model declined to read this conversation.", trace)
             if r.stop_reason == "max_tokens":

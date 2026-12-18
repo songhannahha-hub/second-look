@@ -97,25 +97,26 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _live(a: argparse.Namespace) -> int:
-    from .extract.claude import MAX_TOKENS, PRICES, ClaudeExtractor, ModelProblem
+    from .extract.claude import BudgetExceeded, ClaudeExtractor, ModelProblem
 
     if not os.environ.get("ANTHROPIC_API_KEY"):
         print("ANTHROPIC_API_KEY is not set. Nothing was sent.", file=sys.stderr)
         return 2
     c = ClaudeExtractor(max_requests=1, trace_dir=ROOT / ".local" / "traces")
-    price = PRICES.get(c.model)
-    cap = f"at most about ${MAX_TOKENS * price[1] / 1e6 + 0.02:.2f}" if price else "at a price this tool does not know"
     if not a.yes_spend:
-        print(f"This sends one synthetic conversation to {c.model}, {cap}. Add --yes-spend to go ahead. Nothing was sent.")
+        print(f"One paid request to {c.model}. Verify pricing first. Nothing was sent.")
         return 2
     thread = _thread(a)
     try:
         reading = c(thread)
+    except BudgetExceeded as e:
+        print(str(e))
+        return 2
     except ModelProblem as e:
         print(f"No usable reading: {e}. Outcome recorded as '{e.kind}'.")
         return 1
     finally:
-        t = c.traces[0]
+        t = c.traces[0] if c.traces else {}
         print({k: t.get(k) for k in ("model", "outcome", "stop_reason", "input_tokens", "output_tokens", "usd", "latency_ms", "request_id")})
     _show(review(thread, Situation(transfer="closed"), Inventory("mini"), reading, "claude"))
     print("\nOne request shows that the connection and schema work. It says nothing about accuracy.")

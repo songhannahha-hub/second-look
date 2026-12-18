@@ -100,3 +100,34 @@ def test_only_real_recordings_can_be_replayed(tmp_path):
     p.write_text(json.dumps({"outcome": "ok", "reading": GOOD}))
     with pytest.raises(ValueError):
         claude.load_trace(p)
+
+
+def test_spending_survives_restart_and_duplicate_is_blocked(tmp_path, monkeypatch, threads):
+    from secondlook.spend import reserve
+    seen = []
+    path = tmp_path / "spend.db"
+    def client():
+        c = make(seen=seen)
+        c.ledger = path
+        return c
+    monkeypatch.delenv("SECOND_LOOK_CONFIRMED_PRICES", raising=False)
+    with pytest.raises(claude.BudgetExceeded, match="Verify"):
+        client()(threads["T02"])
+    monkeypatch.setenv("SECOND_LOOK_CONFIRMED_PRICES", "claude-opus-5-5")
+    client()(threads["T02"])
+    with pytest.raises(claude.BudgetExceeded, match="Duplicate"):
+        client()(threads["T02"])
+    reserve(path, "another-run", 7_990_000)
+    with pytest.raises(claude.BudgetExceeded, match="budget"):
+        client()(threads["T08"])
+    assert len(seen) == 1
+
+
+def test_timeout_retains_reservation(tmp_path, threads, monkeypatch):
+    c = make(raise_=httpx2.ReadTimeout("late"))
+    c.ledger = tmp_path / "ledger"
+    monkeypatch.setenv("SECOND_LOOK_CONFIRMED_PRICES", c.model)
+    with pytest.raises(claude.ModelProblem):
+        c(threads["T02"])
+    with pytest.raises(claude.BudgetExceeded, match="Duplicate"):
+        c(threads["T02"])

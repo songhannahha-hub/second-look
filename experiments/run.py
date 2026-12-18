@@ -105,7 +105,7 @@ def main() -> None:
                 try:
                     got[tid] = read(th)
                 except Exception as e:
-                    if type(e).__name__ != "ModelProblem":
+                    if type(e).__name__ not in {"ModelProblem", "BudgetExceeded"}:
                         raise
                     got[tid] = e.kind  # counted as an error, never dropped or retried
                 ms = (time.perf_counter() - t0) * 1000

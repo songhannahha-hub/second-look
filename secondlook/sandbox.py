@@ -74,6 +74,7 @@ class Sandbox:
         self.db.row_factory = sqlite3.Row
         self.inventory, self.extractors, self.clock = inventory, extractors, clock
         self._lock = threading.RLock()
+        self._read_lock = threading.Lock()
         self.db.executescript(SCHEMA)
         for t in APPEND_ONLY:
             for verb in ("UPDATE", "DELETE"):
@@ -119,12 +120,13 @@ class Sandbox:
     ) -> Decision:
         """Read-only with respect to stock, holds and the case."""
         _, thread, _ = self.case(case_id)
-        self._reading(thread, extractor)  # any model call happens here, outside a transaction
+        with self._read_lock:
+            self._reading(thread, extractor)  # any model call happens here, outside a transaction
         return self._decide(case_id, extractor, policy, explain)
 
     def _decide(self, case_id: str, extractor: str, policy: ClarificationPolicy, explain: bool = False) -> Decision:
         _, thread, situation = self.case(case_id)
-        row = self._row("SELECT body FROM reading WHERE conversation=? AND extractor=?", digest(thread), extractor)
+        row = self._row("SELECT body FROM reading WHERE conversation=? AND extractor=?", digest(thread), self._cache_name(extractor))
         if row is None:
             raise Refused("CHANGED", "The conversation changed, so it has to be read again.")
         return review(
@@ -132,17 +134,24 @@ class Sandbox:
             self._held(thread.card, exclude=case_id), explain,
         )  # fmt: skip
 
+    def _cache_name(self, extractor: str) -> str:
+        reader = self.extractors.get(extractor)
+        if reader is None:
+            raise Refused("EXTRACTOR_OFF", f"'{extractor}' is not switched on in this session.")
+        return digest(reader.manifest()) if hasattr(reader, "manifest") else extractor
+
     def _reading(self, thread: OrderThread, extractor: str) -> Extraction:
         """One reading per distinct conversation. Changing the transfer status or
         a hold never calls a model again."""
         key = digest(thread)
-        if row := self._row("SELECT body FROM reading WHERE conversation=? AND extractor=?", key, extractor):
+        cache = self._cache_name(extractor)
+        if row := self._row("SELECT body FROM reading WHERE conversation=? AND extractor=?", key, cache):
             return Extraction.model_validate_json(row["body"])
         if extractor not in self.extractors:
             raise Refused("EXTRACTOR_OFF", f"'{extractor}' is not switched on in this session.")
         ex = self.extractors[extractor](thread)
         with self._tx():
-            self.db.execute("INSERT OR IGNORE INTO reading VALUES (?,?,?)", (key, extractor, ex.model_dump_json()))
+            self.db.execute("INSERT OR IGNORE INTO reading VALUES (?,?,?)", (key, cache, ex.model_dump_json()))
         return ex
 
     # ------------------------------------------------------- approve and apply

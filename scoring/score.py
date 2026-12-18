@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import hashlib
 from collections import defaultdict
 from pathlib import Path
 
@@ -151,7 +152,7 @@ def main() -> None:
     if man["claude"]:
         t = [json.loads(p.read_text()) for p in (run / "traces").glob("*.json")]
         usage = {"requests": len(t), "input_tokens": sum(x.get("input_tokens", 0) for x in t), "output_tokens": sum(x.get("output_tokens", 0) for x in t),
-                 "usd": None if any(x.get("usd") is None for x in t if x["outcome"] == "ok") else round(sum(x.get("usd") or 0 for x in t), 4),
+                 "usd": None if any(x.get("usd") is None for x in t) or len(t) != len(truth) else round(sum(x.get("usd") or 0 for x in t), 4),
                  "outcomes": {o: sum(x["outcome"] == o for x in t) for o in {x["outcome"] for x in t}}}  # fmt: skip
 
     def public(v: dict) -> dict:
@@ -160,7 +161,10 @@ def main() -> None:
     (run / "scores.json").write_text(json.dumps({"split": split, "results": {k: public(v) for k, v in table.items()}, "fields_correct": fields, "latency": latency, "usage": usage}, indent=1))
 
     if args.publish:
-        dest = ROOT / "reports" / "results" / (split if man["claude"] is None else f"{split}-claude")
+        suffix = ""
+        if man["claude"]:
+            suffix = "-claude-" + hashlib.sha256(json.dumps(man["claude"], sort_keys=True).encode()).hexdigest()[:16]
+        dest = ROOT / "reports" / "results" / (split + suffix)
         dest.mkdir(parents=True, exist_ok=True)
         for f in ("manifest.json", "scores.json"):
             (dest / f).write_bytes((run / f).read_bytes())
