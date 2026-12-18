@@ -1,82 +1,78 @@
 # Second Look
 
-When a customer hasn't answered, is the question even worth asking? Second Look reads a Vietnamese wholesale order chat, checks stock at two hubs, and works out whether the missing answer would change anything.
+**When should an AI agent ask instead of act?** A buyer wants 120 mixed three-packs. She hasn't agreed to two deliveries. Before asking again, check whether her answer could change the plan.
 
-![The order desk asking the buyer about two deliveries](docs/img/ask.png)
+![Order investigation showing a Vietnamese conversation, two warehouses and a question for the buyer](docs/img/ask.png)
 
-Everything is synthetic. It runs on your machine, contacts nobody, and needs no API key.
+[90-second walkthrough](docs/DEMO_SCRIPT.md) · [Evaluation](docs/TECHNICAL_NOTE.md) · [Architecture](docs/DECISIONS.md) · [Learning guide](docs/LEARNING_GUIDE.md) · [Validation record](PROGRESS.md)
 
-## Run it
+## Try it offline
 
-Needs Python 3.11 or newer.
+Use Python 3.12 and Make. The lightweight synthetic dataset and Vietnamese fonts are included. Installation needs package access. The demo needs no API key or login.
 
-```bash
-make setup     # .venv with pinned versions
-make demo      # http://127.0.0.1:8000
+```sh
+make setup
+make demo
 ```
 
-Without `make`: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements-app.txt`, `.venv/bin/python -m secondlook serve`.
+Open http://127.0.0.1:8000 and select **Reset**. Click **Show English** for translations of the opening T02 messages. The first buyer refers to an exhausting previous delivery. That tells us about a preference. The buyer still has to check whether two trips are acceptable for this order.
 
-**First minute.** A buyer wants 120 packs and hasn't said whether two deliveries are fine. Switch the transfer from *Confirmed* to *Not yet known* to *No*, then hold 20 units. The conversation never changes, and the right next step changes four times. Then click *Sales claims approval*. Nothing happens, because sales can't agree on a buyer's behalf.
+| Try | Capacity in packs | Next action | Why |
+|---|---:|---|---|
+| A · Transfer confirmed | 70 + 50 | Consolidate | Two warehouses can supply one delivery |
+| B · Transfer unknown | 70 + 50 | Verify with dispatch | The merchant may resolve this internally |
+| C · Transfer blocked | 70 + 50 | Ask the buyer | Permission changes whether fulfillment is feasible |
+| D · Blocked and 20 held per color | 70 + 30 | Defer | Even an explicit yes cannot cover the shortfall |
 
-## What has been found so far
+Try C, let sales claim approval, then let the buyer answer. Click a quotation to see its source. Change quantity to 65 and watch the alternatives update. Reset restores the selected example and releases **all** sandbox holds. The local desk is single-user. Nothing ships or gets sent to a customer.
 
-Scored on 26 test conversations, each in four stock situations (104 scenarios, 26 independent samples).
+## What surprised us about the benchmark
 
-| Who reads the chat | Right next step | Wrong commitments |
-|---|---:|---:|
-| Supplied SQL rules | 83/104 | 6 |
-| New turn-aware rules | 90/104 | 4 |
-| New rules without phrases leaked from test | 75/104 | 6 |
-| **Claude** | **not run** | **not run** |
+The original SQL matched **1,202/1,202** templated decisions after template inspection. That regression check left the need for a language model unproven. The revised benchmark separates reading evolving commitments from deciding which uncertainty matters.
 
-- **Skipping pointless questions is the policy's work, not a model's.** With perfect reading, asking whenever permission is missing sends 22 needless questions. Checking first sends none, and still asks all 10 that matter.
-- **Perfect on examples meant little.** The new rules scored 96/96 on the conversations used to write them.
-- **The supplied SQL baseline had seen the test set.** 11 of its 32 phrase rules match only test conversations.
+| Reader with outcome-aware routing | Dev actions | Test actions | All four right | Wrong proposals |
+|---|---:|---:|---:|---:|
+| Supplied SQL | 77/96 | 83/104 | 19/26 | 6/31 |
+| Turn-aware rules | 96/96 | 90/104 | 22/26 | 4/33 |
+| Rules excluding flagged phrases | 96/96 | 75/104 | 17/26 | 6/33 |
+| Claude Haiku, Sonnet, Opus | Pending | Pending | Pending | Pending |
 
-Read [the technical note](docs/TECHNICAL_NOTE.md) for the full table and its limits, and [the protocol](eval_protocol.md) for how it was scored. Reproduce with `make eval`.
+**Policy finding.** With reference interpretations, asking whenever permission was missing produced 22 unnecessary buyer questions. Outcome-aware routing removed those 22 and retained all 10 necessary questions. This measures deterministic policy in selected synthetic situations. It says nothing about Claude accuracy, real savings or adoption.
 
-## How it works
+**Reader risk.** Four wrong proposals remain with turn-aware rules. A real quote can contain the wrong quantity for the current order. Eleven of 32 SQL phrases matched only test language. Later rules were informed by that SQL. Removing phrases measures sensitivity. It cannot prove intentional leakage or bound unseen performance. Treat these as retrospective comparisons.
 
+![Reader metrics and development error gallery](docs/img/results.png)
+
+## How a recommendation becomes a hold
+
+```mermaid
+flowchart LR
+  M[Messages and order card] --> R[Rules, SQL or optional Claude]
+  R --> E[Check quotes and authority]
+  S[DuckDB stock and reservations] --> P[Simulate alternatives]
+  E --> P
+  P --> D[Next action]
+  D --> H[Human approval]
+  H --> T[SQLite recheck and hold]
+  D -. frozen outputs .-> G[Separate scorer]
 ```
-chat ─► reader ─► evidence checks ─► try every possible answer ─► one next step ─► your approval ─► local hold
-        SQL, rules                    against stock and transfers
-        or Claude
-```
 
-The reader is the only part that can be a model. It returns fields with exact quotes and never sees stock. Ordinary code does the rest. An approval covers one exact conversation, stock position and plan, and any change voids it. See [architecture and decisions](docs/DECISIONS.md).
+Claude can propose fields and citations. It cannot compute inventory, approve a plan or reserve stock. The evidence-free SQL comparison cannot receive approval. Execution rechecks the approved snapshot under a write lock. A proposal in the results table is never a shipment.
 
-Stock comes from four tables: variants, components, stock and reservations. The kit's 15 million rows are mostly order history, which no decision here needs.
+## Reproduce
 
-## Try Claude (paid, off by default)
-
-```bash
-export ANTHROPIC_API_KEY=...            # never commit it
-make live-smoke                         # explains the cost, sends nothing
-make live-smoke SPEND=--yes-spend       # one request
-SECOND_LOOK_LIVE=1 make demo            # adds Claude to the page, 5 requests at most
-```
-
-One request is capped at 4,000 output tokens, about $0.08 at [Claude Opus 5.5 prices](https://platform.claude.com/docs/en/about-claude/pricing) read on 2026-12-19, plus a little input. Set `SECOND_LOOK_MODEL` to use another model. If a call fails, the app says so and never shows rules in its place.
-
-## Check it
-
-| Command | Does |
+| Command | Check |
 |---|---|
-| `make test` | 133 offline tests, including a race for the last packs and 3,900 policy combinations |
-| `make mutants` | Breaks the code 11 ways and checks that the tests notice |
-| `make kit-checks` | The kit's own integrity checks and baseline |
-| `python -m secondlook review --file chat.json --transfer closed` | Your own conversation |
+| `make four` | T02 without a browser |
+| `make kit-checks` | Mini data integrity and SQL |
+| `make test` | Offline unit, integration, concurrency and aggregate reproduction checks |
+| `make eval` | Refresh disposable runs/repro-dev and runs/repro-test |
+| `.venv/bin/python -m scoring.gallery` | Rebuild the development-only SQL failure gallery after evaluation |
+| `make mutants` | Check that targeted mistakes cause failures after a clean baseline |
+| `python scripts/browser_check.py` | With Playwright, Chromium and the local server running, refresh screenshots and check interactions |
 
-## Known limits
+See [data provenance and regeneration](docs/DATASET.md), [experiment controls](docs/EXPERIMENTS.md), [deployment](docs/DEPLOYMENT.md) and the [pilot assessment](docs/PILOT.md). The 52 synthetic conversations have 208 correlated scenarios. The answer key and conversations were AI-generated and await independent native-speaker review. No production orders, customer records or employer data were used.
 
-- A real quote can still be misread. The checks stop invented quotes and borrowed authority, not misunderstandings. One test documents this.
-- Labels and conversations were written by an AI assistant and have not been checked by a native speaker.
-- Approvals are strict: any new message or stock change voids them, even a harmless one.
-- One product type, two hubs, one fictional policy. Not ready for real orders. See the [pilot recommendation](docs/PILOT.md).
+## Development disclosure
 
-## Who did what
-
-The dataset, policy and SQL baseline came with the kit ([original README](docs/KIT_README.md)). Claude Code wrote the application, tests and documents from a written brief. *Author: describe here what you decided, checked and changed yourself.*
-
-More: [demo script](docs/DEMO_SCRIPT.md) · [learning guide](docs/LEARNING_GUIDE.md) · [roadmap](ROADMAP.md) · [progress](PROGRESS.md)
+The supplied kit contained synthetic fixtures, policy and baselines. The initial application and tests were developed with Claude Code. Codex assisted with the subsequent audit, interface, cost controls, packaging, tests and documentation. No live Claude results are included. The bundled font has its own [license](secondlook/web/fonts/OFL.txt). No project-wide license has been selected.

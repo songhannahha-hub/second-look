@@ -51,4 +51,20 @@ Then decide: with a buffer of 5, what should happen to T02, which needs exactly 
 - 26 conversations can't separate two good readers. Four better, two worse is close to a coin toss.
 - The four situations were picked so that questions are often needless.
 - The scorer and the app use different stock queries but the same policy document. If the policy is wrong, both are wrong.
-- Test is public. A model could have seen it, and it has now been scored twice: once at the freeze and again by the reproduction test, with identical code behavior and no tuning in between.
+- The distributed test set cannot guarantee unseen language. Aggregate reproduction verifies consistency. A future claim of generalization needs fresh independent conversations.
+
+## Walk the implementation
+
+**From SQL to packs.** Open secondlook/capacity.py and find the parameterized query. Follow the offer through components, stock and reservations. For each color subtract quality holds, open reservations and local holds, divide by units per pack and round down. Take the minimum within each hub before summing. If one color is exhausted, a surplus of another cannot make a pack. Run make four and predict what happens if 21 units of each color are held. Check using .venv/bin/python -m secondlook review T02 --transfer closed --hold 21.
+
+**Reading and authority.** Follow OrderThread and Extraction in domain.py into evidence.check. A sales suggestion can locate the question answered by the buyer. It cannot grant permission itself. Try replying yes after an unrelated question. Trace the difference between validating a quote and establishing what it meant. Follow superseded spans to the prior message.
+
+**Paid boundary.** Read ClaudeExtractor.manifest and _request. The official SDK receives JSON for a product and messages. Its structured response must parse, then pass the same checks as rules. Trace a timeout in tests/test_claude.py. Why retain a reservation when no response arrived? The provider may have performed billable work. Why hash the model and schema as well as the conversation? A changed reader could interpret identical text differently.
+
+**Execution.** In service.Decision.binding identify the conversation, reading, stock, situation, policy and plan. Then follow Sandbox.approve and apply. SQLite BEGIN IMMEDIATE serializes writers. An idempotency key makes a retried execution safe. A fresh execution still needs a valid approval. In two concurrent transactions, explain which stock snapshot the second writer observes. The local approver's typed name is a simulation, not authentication.
+
+**Product exercise.** Add a hypothetical cut-off after which no transfer is possible. On a separate experimental branch, extend Situation, update policy.decide, include the new condition in the API and explorer, and bump the policy version. Write boundary tests immediately before and at the cut-off. A change after approval must invalidate it. Keep the frozen reports unchanged and evaluate the modified policy on new development fixtures.
+
+**Debug the study.** Start with a new development-only case. Hold extraction fixed and vary transfer status. Then hold transfer fixed and change buyer permission. Explain which experiment isolates the router. Describe why 104 outcomes cannot support 104 independent samples and why four wrong proposals deserve attention even with high action accuracy.
+
+**Design review.** Why keep the existing browser client? Its small state model supports scenario changes and citations directly. Moving arithmetic into a second frontend implementation would create two sources of truth. Why keep a separate scorer? It needs privileged reference access. A development-only export lets reviewers inspect mistakes without adding answer files to the running service.

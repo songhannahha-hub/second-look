@@ -1,6 +1,6 @@
-# SQL solved my first benchmark. Which customer questions still need judgment?
+# SQL Solved My First Benchmark. When Does an AI Agent Actually Need to Ask?
 
-The first version of this project asked a model to read single inventory requests. A SQL script then matched all 1,202 of them. The messages came from templates, and once you have seen a template you can write a pattern for it. The benchmark was measuring template recall.
+The first hypothesis was that an inventory agent would need a language model to understand the request and choose a fulfillment plan. After inspection of the synthetic templates, a DuckDB query matched all 1,202 legacy decisions. That was a useful regression check. It gave little evidence that language reasoning was necessary. Five million historical orders made the dataset bigger without making the request grammar harder.
 
 The second version uses short Vietnamese order chats where people change their minds, answer a different question from the one that matters, and complain about last month. It also adds a second problem: even a correct reading can lead to a pointless question.
 
@@ -25,7 +25,7 @@ The program answers the open question both ways and checks which plans survive.
 |---|---|---:|---:|---:|
 | Supplied SQL | only if it matters | 83/104 | 4 | 6 of 31 plans |
 | New turn-aware rules | only if it matters | 90/104 | 1 | 4 of 33 plans |
-| Same rules, leaked phrases removed | only if it matters | 75/104 | 5 | 6 of 33 plans |
+| Same rules, flagged phrases removed | only if it matters | 75/104 | 5 | 6 of 33 plans |
 | Answer key | whenever permission is missing | 82/104 | 22 | 0 of 23 plans |
 | Answer key | only if hub 1 is short | 86/104 | 18 | 0 of 27 plans |
 | Answer key | only if it matters | 104/104 | 0 | 0 of 33 plans |
@@ -38,7 +38,7 @@ The program answers the open question both ways and checks which plans survive.
 
 ## Contamination, and what it does to the table
 
-The supplied SQL has 32 phrase rules. Eleven of them match nothing in the demo or development conversations and do match test conversations. Its test score is therefore flattering. Whoever writes a new baseline after reading that file inherits the problem, which is why there are two rows for the new rules. The honest figure lies between them.
+The supplied SQL has 32 phrase rules. Eleven of them match nothing in the demo or development conversations and do match test conversations. This raises a contamination concern without establishing intentional leakage. Whoever writes a new baseline after reading that file inherits the problem, which is why there are two rows for the new rules. The difference measures sensitivity. Neither row bounds performance on new language.
 
 ## What is not known
 
@@ -47,3 +47,13 @@ The supplied SQL has 32 phrase rules. Eleven of them match nothing in the demo o
 A useful result either way would be specific: which conversations the model reads that rules cannot, whether its mistakes are wrong commitments or harmless extra reviews, and what each reading costs.
 
 Other limits: an AI assistant wrote the conversations and the labels, and no native speaker has checked them. The kit chose the four stock situations, so the share of needless questions says nothing about a real shop. Nothing here estimates time or money saved.
+
+## A reply can be genuine and still leave a decision open
+
+“Để chị hỏi nhỏ bên kho cái đã” means the buyer will check with the warehouse first. Sales had asked whether two drops would be acceptable. The buyer has acknowledged that question without granting permission. A parser that treats any response as acceptance can authorize too much. A parser that asks again immediately can waste the buyer’s time. The test of the missing fact is whether either answer would change what the merchant can do.
+
+## What would justify the cost?
+
+A merchant can compare the cost of a clarification, a manual review and an incorrect promise. These events have different consequences. One additional wrong promise could outweigh many skipped messages. A pilot should record reversals, time to resolution and operator overrides alongside token spend. If a cheaper reader meets the same risk threshold in a paired study, start there. If rules meet it, the case for model spending weakens.
+
+*Editorial note for the author before publication.* Add a firsthand observation about where an internal verification step helps or delays a customer. Confirm the interpretation of the Vietnamese phrasing and state which design choices you personally tested. Add live comparisons only after reviewing the actual manifests and failed calls.
