@@ -5,7 +5,7 @@ COPY --chown=65532:65532 requirements-app.txt .
 RUN --mount=type=secret,id=ca,target=/tmp/ca.pem if [ -f /tmp/ca.pem ]; then export PIP_CERT=/tmp/ca.pem; fi; pip install --no-cache-dir -r requirements-app.txt
 COPY --chown=65532:65532 secondlook secondlook
 COPY --chown=65532:65532 cases/demo.jsonl cases/dev.jsonl cases/
-COPY --chown=65532:65532 mini/variants.parquet mini/components.parquet mini/stock.parquet mini/reservations.parquet mini/
+COPY --chown=65532:65532 mini/variants.parquet mini/components.parquet mini/stock.parquet mini/reservations.parquet mini/lines.parquet mini/
 COPY --chown=65532:65532 conversation_baseline.sql .
 COPY --chown=65532:65532 reports/results reports/results
 USER 65532:65532
