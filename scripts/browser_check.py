@@ -73,6 +73,12 @@ with sync_playwright() as p:
     pg.get_by_role("button", name="Hold the stock").click(); ok("an undisturbed approval holds stock", note("Stock held"))  # noqa: E702
     pg.screenshot(path=IMG / "held.png", full_page=True)
     pg.get_by_role("button", name="Release the hold").click(); ok("release works", note("released"))  # noqa: E702
+    pg.fill("#approver", "Mai")
+    pg.get_by_role("button", name="Approve", exact=True).click()
+    pg.get_by_role("button", name="Hold the stock").wait_for()
+    pg.get_by_role("button", name="Reset").click()
+    note("Reset")
+    ok("reset clears unused approval", pg.locator("#approver").count() == 1 and not pg.get_by_text("Hold the stock", exact=True).count())
     pg.select_option("#reader", "sql"); ok("SQL result cannot be approved", pg.get_by_text("can't be approved").wait_for() is None)  # noqa: E702
     ok("Claude is off, not faked", pg.locator("#reader option[value=claude]").is_disabled())
     pg.select_option("#reader", "rules")

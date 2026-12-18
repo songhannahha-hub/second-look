@@ -25,7 +25,7 @@ from typing import Any
 from .capacity import Inventory
 from .domain import Extraction, Message, OrderThread, ProductCard, Record, Situation, digest
 from .policy import ClarificationPolicy
-from .service import Decision, Extractor, review
+from .service import Decision, Extractor, ReviewSnapshot, review
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS case_state (case_id TEXT PRIMARY KEY, version INTEGER NOT NULL, thread TEXT NOT NULL,
@@ -125,14 +125,24 @@ class Sandbox:
         return self._decide(case_id, extractor, policy, explain)
 
     def _decide(self, case_id: str, extractor: str, policy: ClarificationPolicy, explain: bool = False) -> Decision:
-        _, thread, situation = self.case(case_id)
-        row = self._row("SELECT body FROM reading WHERE conversation=? AND extractor=?", digest(thread), self._cache_name(extractor))
+        version, thread, situation = self.case(case_id)
+        reader = self._cache_name(extractor)
+        row = self._row("SELECT body FROM reading WHERE conversation=? AND extractor=?", digest(thread), reader)
         if row is None:
             raise Refused("CHANGED", "The conversation changed, so it has to be read again.")
-        return review(
+        # Both tables are append-only. Even a hold followed by its release moves
+        # this revision forward, but another product's reservations do not.
+        changes = self._row(
+            "SELECT count(*) + count(r.hold_id) AS revision FROM hold h "
+            "LEFT JOIN hold_release r USING (hold_id) WHERE h.style=? AND h.size=?",
+            thread.card.style, thread.card.size,
+        )
+        snapshot = ReviewSnapshot(case_id=case_id, case_revision=version, stock_revision=changes["revision"], reader=reader)
+        decision = review(
             thread, situation, self.inventory, Extraction.model_validate_json(row["body"]), extractor, policy,
             self._held(thread.card, exclude=case_id), explain,
         )  # fmt: skip
+        return decision.model_copy(update={"snapshot": snapshot})
 
     def _cache_name(self, extractor: str) -> str:
         reader = self.extractors.get(extractor)
@@ -147,8 +157,6 @@ class Sandbox:
         cache = self._cache_name(extractor)
         if row := self._row("SELECT body FROM reading WHERE conversation=? AND extractor=?", key, cache):
             return Extraction.model_validate_json(row["body"])
-        if extractor not in self.extractors:
-            raise Refused("EXTRACTOR_OFF", f"'{extractor}' is not switched on in this session.")
         ex = self.extractors[extractor](thread)
         with self._tx():
             self.db.execute("INSERT OR IGNORE INTO reading VALUES (?,?,?)", (key, cache, ex.model_dump_json()))
@@ -200,19 +208,31 @@ class Sandbox:
                 if digest(thread) != approved["conversation"]:
                     raise Refused("STALE", "The conversation changed after approval. Review it again.")
                 now = self._decide(case_id, a["extractor"], a["policy"])
-                moved = [part for part, v in approved.items() if now.binding[part] != v]
+                # Decisions recorded before revision tracking also need a fresh review.
+                current = now.binding
+                moved = [part for part in current if part not in approved or current[part] != approved[part]]
                 if moved or not now.can_approve or now.plan is None:
                     raise Refused("STALE", f"Changed after approval: {', '.join(moved) or 'decision'}. Review it again.")
                 row = self._write_hold(case_id, approval_id, idempotency_key, thread.card, now.plan.hub1_packs, now.plan.hub2_packs)
                 self._log(case_id, "held", {"hold": row["hold_id"], "approval": approval_id})
                 return _hold(row)
         except Refused as r:
-            self._log(case_id, "refused", {"code": r.code, "message": r.message})
+            with self._lock:
+                self._log(case_id, "refused", {"code": r.code, "message": r.message})
             raise
 
     def competing_hold(self, card: ProductCard, hub1_packs: int, hub2_packs: int, key: str) -> Hold:
         """Another order taking stock first. Used by the demo and the race test."""
         with self._tx():
+            if not key.strip():
+                raise Refused("KEY_REQUIRED", "An idempotency key is required.")
+            if old := self._row("SELECT * FROM hold WHERE idempotency_key=?", key):
+                request = (card.style, card.size, hub1_packs, hub2_packs)
+                if old["approval_id"] is not None or request != (
+                    old["style"], old["size"], old["hub1_packs"], old["hub2_packs"]
+                ):
+                    raise Refused("KEY_REUSED", "This key was already used for another reservation.")
+                return _hold(old, replayed=True)
             if min(hub1_packs, hub2_packs) < 0 or hub1_packs + hub2_packs == 0:
                 raise Refused("BAD_HOLD", "Hold at least one pack.")
             cap = self.inventory.capacity(card, 0, self._held(card))
@@ -238,8 +258,8 @@ class Sandbox:
             ids = [r["hold_id"] for r in self._active()]
             for h in ids:
                 self.db.execute("INSERT INTO hold_release VALUES (?,?)", (h, self.clock()))
-            if ids:
-                self._log("*", "reset", {"released": len(ids)})
+            self.db.execute("UPDATE case_state SET version = version + 1")
+            self._log("*", "reset", {"released": len(ids)})
             return len(ids)
 
     # ----------------------------------------------------------------- reading
@@ -248,9 +268,11 @@ class Sandbox:
         row = next((r for r in self._active() if r["case_id"] == case_id), None)
         if row is None:
             return None
-        _, thread, _ = self.case(case_id)
+        version, thread, _ = self.case(case_id)
         a = self._row("SELECT binding FROM approval WHERE approval_id=?", row["approval_id"])
-        return {**_hold(row).model_dump(), "outdated": json.loads(a["binding"])["conversation"] != digest(thread)}
+        approved = json.loads(a["binding"])
+        outdated = approved.get("case_revision") != version or approved["conversation"] != digest(thread)
+        return {**_hold(row).model_dump(), "outdated": outdated}
 
     def other_holds(self, card: ProductCard, case_id: str) -> dict[int, int]:
         return self._held(card, exclude=case_id)

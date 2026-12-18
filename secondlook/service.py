@@ -31,6 +31,15 @@ NEXT_PARTY = {
 }
 
 
+class ReviewSnapshot(Record):
+    """Monotonic revisions supplied only by the transactional sandbox."""
+
+    case_id: str
+    case_revision: int
+    stock_revision: int
+    reader: str
+
+
 class Decision(Record):
     thread: OrderThread
     situation: Situation
@@ -52,6 +61,7 @@ class Decision(Record):
     draft: Draft | None
     can_approve: bool
     assumptions: tuple[str, ...]
+    snapshot: ReviewSnapshot | None = None
 
     @property
     def binding(self) -> dict[str, object]:
@@ -63,6 +73,7 @@ class Decision(Record):
             "stock": self.capacity.stock_version,
             "policy": self.policy_version + ":" + self.policy,
             "plan": digest(self.plan) if self.plan else None,
+            **(self.snapshot.model_dump() if self.snapshot else {}),
         }
 
 

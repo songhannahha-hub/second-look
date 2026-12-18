@@ -177,3 +177,66 @@ def test_a_still_possible_plan_is_stale_if_stock_moved(box):
     with pytest.raises(Refused, match="stock") as e:
         box.apply(a, "k")
     assert e.value.code == "STALE"
+
+
+@pytest.mark.parametrize("change", ["round_trip", "reopen", "hold_release", "reset"])
+def test_reverting_a_change_never_revives_an_approval(box, change):
+    token = approval_token(box.decide("A", "rules"))
+    approval = yes(box)
+    _, thread, situation = box.case("A")
+    if change == "round_trip":
+        box.set_situation("A", Situation(transfer="closed"))
+        box.set_situation("A", situation)
+    elif change == "reopen":
+        box.open_case("A", thread, situation)
+    elif change == "hold_release":
+        hold = box.competing_hold(thread.card, 1, 0, "other")
+        box.release(hold.hold_id)
+    else:
+        box.release_all()
+
+    assert box.decide("A", "rules").can_approve
+    with pytest.raises(Refused) as old_screen:
+        box.approve("A", "rules", "outcome_aware", token, "Mai")
+    assert old_screen.value.code == "CHANGED"
+    with pytest.raises(Refused) as old_approval:
+        box.apply(approval, "old")
+    assert old_approval.value.code == "STALE"
+    assert box.active_hold("A") is None
+    assert box.apply(yes(box), "fresh").hub2_packs == 50
+
+
+def test_identical_orders_do_not_share_approval_tokens(box, threads):
+    box.open_case("B", threads["T02"], OK)
+    token = approval_token(box.decide("A", "rules"))
+    box.decide("B", "rules")
+    with pytest.raises(Refused) as other:
+        box.approve("B", "rules", "outcome_aware", token, "Mai")
+    assert other.value.code == "CHANGED"
+
+
+def test_competing_reservation_retries_are_idempotent(box):
+    card = box.case("A")[1].card
+    first = box.competing_hold(card, 70, 0, "request")
+    again = box.competing_hold(card, 70, 0, "request")
+    assert again.replayed and first.hold_id == again.hold_id
+    with pytest.raises(Refused) as changed:
+        box.competing_hold(card, 5, 0, "request")
+    assert changed.value.code == "KEY_REUSED"
+    assert holds(box) == (1, 70, 0)
+
+
+def test_no_op_and_unrelated_stock_preserve_approval(box, threads):
+    approval = yes(box)
+    box.set_situation("A", OK)
+    other = threads["T17"].card
+    assert other != box.case("A")[1].card
+    box.competing_hold(other, 1, 0, "unrelated")
+    assert box.apply(approval, "k").hub1_packs == 70
+
+
+def test_competing_hold_reduces_capacity_for_new_reviews(box):
+    box.competing_hold(box.case("A")[1].card, 10, 0, "other")
+    decision = box.decide("A", "rules")
+    assert decision.capacity.total == 110
+    assert decision.action == "defer" and not decision.can_approve

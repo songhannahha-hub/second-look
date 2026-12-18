@@ -53,6 +53,10 @@ async function attempt(fn, success) {
 
 async function refresh({ fresh = false } = {}) {
   const v = await api(`/api/cases/${encodeURIComponent(state.id)}?reader=${state.reader}`);
+  if (state.pending && (fresh || state.pending.token !== v.token)) {
+    state.pending = null;
+    if (!fresh) notice("The order changed. Review it again before approving.");
+  }
   if (fresh) state.before = null;
   else if (state.view && JSON.stringify(state.view.binding) !== JSON.stringify(v.binding)) state.before = state.view;
   state.view = v;
@@ -252,18 +256,19 @@ function approval(v) {
     if (!state.pending) await refresh();
   }, "Another order has taken 10 packs from hub 1.") }, "Let another order take 10 packs");
   if (held) return h("section", {}, h("h2", {}, "Held in the sandbox"), h("div", { class: `held${held.outdated ? " old" : ""}` },
-    h("p", {}, `Holding ${held.hub1_packs} packs at hub 1 and ${held.hub2_packs} at hub 2.`, held.outdated ? " The conversation has changed since this was approved. Release it and review again." : ""),
+    h("p", {}, `Holding ${held.hub1_packs} packs at hub 1 and ${held.hub2_packs} at hub 2.`, held.outdated ? " The order or its operating conditions changed after approval. Release it and review again." : ""),
     h("div", {}, h("button", { type: "button", onclick: () => attempt(async () => { await api(`/api/holds/${held.hold_id}/release`, "POST"); await refresh({ fresh: true }); }, "Hold released.") }, "Release the hold"))));
   if (state.pending) return h("section", {}, h("h2", {}, "Approved, not yet held"), h("div", { class: "approve" },
     h("p", {}, "The stock is held only if nothing has changed since you approved. Try changing something first."),
     h("div", { class: "row" }, h("button", { type: "button", class: "primary", onclick: () => attempt(async () => {
-      const p = state.pending; state.pending = null;
+      const p = state.pending.request; state.pending = null;
       try { await api("/api/apply", "POST", p); } finally { await refresh({ fresh: true }); }
     }, "Stock held in the sandbox.") }, "Hold the stock"), compete)));
   if (!d.can_approve) return d.plan ? h("p", { class: "soft" }, "This plan can't be approved, because the reader does not show which words support it.") : null;
   return h("section", {}, h("h2", {}, "Approve this plan"), h("form", { class: "approve", onsubmit: (e) => { e.preventDefault(); attempt(async () => {
     const r = await api(`/api/cases/${state.id}/approve`, "POST", { reader: state.reader, policy: "outcome_aware", token: v.token, approver: $("approver").value });
-    state.pending = { approval_id: r.approval_id, idempotency_key: crypto.randomUUID() }; await refresh();
+    state.pending = { token: v.token, request: { approval_id: r.approval_id, idempotency_key: crypto.randomUUID() } };
+    await refresh();
   }); } }, h("p", {}, `${PLAN[d.plan.kind](d.plan)}. Approving covers this exact conversation, transfer status and stock.`),
     h("div", { class: "row" }, h("label", { for: "approver" }, "Your name"), h("input", { id: "approver", required: true, maxlength: 80, autocomplete: "off" }), h("button", { class: "primary" }, "Approve"), compete)));
 }

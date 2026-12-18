@@ -28,7 +28,7 @@ Only the reader can be a model. It sees messages and the product card, nothing e
 
 **A middle asking policy.** The brief compares outcome-aware routing with asking whenever permission is missing. Few people would build that, so "ask only if hub 1 is short" is included too.
 
-**Approval covers stock, not just the plan.** If another order takes stock and the same plan still fits, the approval is void anyway. That is stricter than necessary and will cause extra re-approvals in a busy shop. A pilot could relax it to "plan still feasible".
+**A review belongs to one case and one revision.** The approval binds the case ID, version, reader, interpretation, operating conditions, inventory, policy and plan. Each change to an order advances its version. A reset invalidates all pending approvals. Each reservation and release for the same style and size also advances the stock revision, even if the available quantity returns to its old value. The revision comes from two append-only tables. Unrelated products leave it unchanged. This conservative rule costs extra reviews in a busy shop. The sandbox prevents a retry from double-reserving by returning the first result for the same request key and refusing key reuse for a different request.
 
 **Checks read the signed order a second time.** Signed orders here are formulaic English, so a rule can double-check any reader on the term that matters most. If a signed order's terms can't be read, two deliveries need a person.
 
