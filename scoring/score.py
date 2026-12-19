@@ -161,12 +161,12 @@ def check_inputs(man: dict) -> None:
                 raise ValueError("Evaluation inputs differ from the run manifest.")
 
 
-def main() -> None:
+def main(argv=None) -> None:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("run")
     a.add_argument("--errors", action="store_true")
     a.add_argument("--publish", action="store_true", help="copy manifest and totals to reports/results for the app")
-    args = a.parse_args()
+    args = a.parse_args(argv)
     if args.run == "agreement":
         return agreement()
     run = Path(args.run)
@@ -197,11 +197,11 @@ def main() -> None:
     if man["claude"]:
         t = [json.loads(p.read_text()) for p in (run / "traces").glob("*.json")]
         usage = {"requests": len(t), "input_tokens": sum(x.get("input_tokens", 0) for x in t), "output_tokens": sum(x.get("output_tokens", 0) for x in t),
-                 "usd": None if any(x.get("usd") is None for x in t) or len(t) != len(truth) else round(sum(x.get("usd") or 0 for x in t), 4),
+                 "usd": None if any(x.get("usd") is None for x in t) or len(t) != len(truth) else round(sum(x.get("usd") or 0 for x in t), 8),
                  "outcomes": {o: sum(x["outcome"] == o for x in t) for o in {x["outcome"] for x in t}}}  # fmt: skip
 
     def public(v: dict) -> dict:
-        return {k: x for k, x in v.items() if k != "per_conversation" or split != "test"}
+        return {k: x for k, x in v.items() if k != "per_conversation" or (split != "test" and not man["claude"])}
 
     (run / "scores.json").write_text(json.dumps({"split": split, "results": {k: public(v) for k, v in table.items()}, "fields_correct": fields, "latency": latency, "usage": usage}, indent=1))
 

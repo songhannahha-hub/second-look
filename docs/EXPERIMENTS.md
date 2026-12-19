@@ -8,17 +8,20 @@ The [protocol](../eval_protocol.md) documents the frozen experiment and later cl
 4. Report errors in the denominator, including refusals, timeouts and budget blocks. A blocked batch cannot establish quality. The dashboard divides recorded spend by conversations with four correct actions. This proxy does not measure completed customer resolutions. Treat missing usage as unknown.
 5. Before a stronger claim, commission unseen, independently authored threads. Have two bilingual reviewers label permission, supersession, action and evidence independently. Adjudicate disagreements before freezing. Include corrections, invoice-only language, distinct orders and contractual conflict. Keep that study separate.
 
-## Paid runs remain pending
+## Claude 5.5 campaign
 
-Obtain separate authorization first. Verify IDs, structured-output support and rates in the [catalog](https://platform.claude.com/docs/en/about-claude/models/overview) and [pricing](https://platform.claude.com/docs/en/about-claude/pricing). The supplied 5.5 IDs and prices are provisional. Update the approved price table if needed. Set a provider-side cap and securely inject the key. Set SECOND_LOOK_MODEL and SECOND_LOOK_CONFIRMED_PRICES to the same checked ID. Never set these on the hosted service.
+The [one-time workflow](../.github/workflows/claude.yml) runs on the current main revision. The fixed order is Haiku, Sonnet and Opus. Each reader gets 24 development and 26 test conversations, in that order. No smoke generations, tuning between models, automatic retries or replacement models. Every reader gets the same frozen prompt, JSON schema, medium effort, standard global inference, 2,200 output tokens including reasoning and 60-second SDK timeout.
 
-The official SDK uses one structured request, 4,000 output tokens, a 60-second timeout and zero SDK retries. The local ledger reserves estimated input bytes plus 8,192 tokens of overhead and the output maximum before dispatch. Usage settles the reservation. Missing usage retains it. Duplicate conversation/model/prompt requests are refused across restarts. The $8 cap applies to this persistent checkout only. Byte estimates, unverified rates and separate machines cannot guarantee a provider invoice. Reconcile uncertain calls with provider billing before retrying. Do not delete the ledger to retry. Do not run a paid smoke test on a planned benchmark conversation.
+Prices come from the [Anthropic model catalog, pinned revision](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/models.md). Values are USD per million tokens for ordinary text. No tools, caching or fast mode are requested. The workflow verifies active model IDs, output limits, structured outputs and medium effort using the Models API before generation.
 
-After authorization, use one model per process. Example for the development partition only, with a unique empty output path.
+| API model | Input | Output | Maximum allocated for 50 readings |
+|---|---:|---:|---:|
+| claude-haiku-5-5 | $0.10 | $0.50 | $0.1225 |
+| claude-sonnet-5-5 | $2 | $10 | $2.45 |
+| claude-opus-5-5 | $4 | $20 | $4.90 |
 
-```sh
-.venv/bin/python -m experiments.run --split dev --scale mini --reader claude --live --max-requests 24 --out "runs/dev-$SECOND_LOOK_MODEL"
-.venv/bin/python -m scoring.score "runs/dev-$SECOND_LOOK_MODEL" --errors
-```
+All 150 allocations together total **$7.4725** of the $8 authorization. Each reserves 13,500 input tokens. Both the UTF-8 byte count including schema and the provider token count must fit within 5,308, leaving 8,192 for overhead. The SQLite ledger reserves the full amount before each generation. Successful calls record returned token usage, rounded up to microdollars for the ledger. No released funds are reused. Unknown usage retains its allocation. The provider invoice is separate from usage estimated at catalog rates.
 
-Only proceed to a 26-request test after freezing and checking remaining budget. Omit --errors. The scorer's --publish writes local aggregate reports for the dashboard. It does not deploy anything. Preserve manifests alongside scores and compare served IDs in traces. Prefer the least expensive reader meeting an agreed wrong-proposal threshold, including rules if they win.
+Only the live step receives the repository secret. A permanent tag named `claude-eval-v1-claimed` is created atomically before that step. This prevents a duplicate dispatch or another runner from starting with an empty ledger. Never delete the tag or retry a run. On an interruption, reconcile the provider's usage first. Any new campaign requires separate authorization and a new budget review. The ordinary offline test suite uses a mock transport, including for the full six-batch rehearsal.
+
+The scorer runs separately without credentials. Each completed partition publishes only its manifest and aggregate scores. The summary tracks served responses, attempts, reservations and unresolved usage. A budget stop preserves completed partitions. An interrupted partition with usable responses gets a separate lower-bound report with no credit for the remaining conversations. It stays out of the main comparison. The ephemeral runner discards raw responses, predictions and request IDs. Saved aggregates can be checked against manifests and arithmetic, but independent rescoring would need the original private predictions or a separately approved new experiment.

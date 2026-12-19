@@ -56,7 +56,7 @@ def rules_without_leaks():
     return mod.extract
 
 
-def main() -> None:
+def main(argv=None, *, reader=None) -> None:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--split", choices=("demo", "dev", "test"), required=True)
     a.add_argument("--reader", choices=("offline", "claude"), default="offline")
@@ -64,7 +64,7 @@ def main() -> None:
     a.add_argument("--live", action="store_true", help="allow paid API requests")
     a.add_argument("--max-requests", type=int, default=0)
     a.add_argument("--out", type=Path)
-    args = a.parse_args()
+    args = a.parse_args(argv)
 
     out = args.out or ROOT / "runs" / f"{args.split}-{args.reader}"
     if out.exists():
@@ -79,7 +79,7 @@ def main() -> None:
             raise SystemExit(f"This sends {len(threads)} paid requests. Re-run with --live --max-requests {len(threads)}.")
         from secondlook.extract.claude import ClaudeExtractor
 
-        c = ClaudeExtractor(max_requests=args.max_requests, trace_dir=out / "traces")
+        c = reader if reader is not None else ClaudeExtractor(max_requests=args.max_requests, trace_dir=out / "traces")
         claude_manifest = c.manifest()
         readers = {"claude": c}
     else:

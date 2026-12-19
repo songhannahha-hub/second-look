@@ -10,12 +10,17 @@ class BudgetExceeded(Exception):
     kind = "budget_blocked"
 
 
-def reserve(path: Path, key: str, estimate: int) -> None:
+def reserve(path: Path, key: str, estimate: int, *, retain_full: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(path, timeout=10)) as db, db:
         db.execute("BEGIN IMMEDIATE")
         db.execute("CREATE TABLE IF NOT EXISTS spend (id TEXT PRIMARY KEY, estimate INTEGER, actual INTEGER)")
-        used = db.execute("SELECT COALESCE(SUM(COALESCE(actual, estimate)),0) FROM spend").fetchone()[0]
+        # The one-shot experiment never recycles a reservation, even after
+        # successful calls. A timeout still owns its entire allowance.
+        used = db.execute(
+            "SELECT COALESCE(SUM(CASE WHEN ? THEN MAX(estimate,COALESCE(actual,0)) "
+            "ELSE COALESCE(actual,estimate) END),0) FROM spend", (retain_full,)
+        ).fetchone()[0]
         if estimate <= 0 or used + estimate > LIMIT:
             raise BudgetExceeded("Request exceeds the local $8 budget.")
         try:

@@ -35,14 +35,20 @@ DEFAULT_MODEL = "claude-opus-5-5"
 MAX_TOKENS = 4000
 TIMEOUT_S = 60.0
 
-# Provisional rates from the supplied prototype, in USD per million tokens.
-# Verify IDs and rates at https://platform.claude.com/docs/en/about-claude/pricing
-# before enabling any live reader. The offline tests use these as fixtures.
+# Standard global USD per million tokens. See docs/EXPERIMENTS.md for source.
 PRICES = {
     "claude-opus-5-5": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-haiku-5-5": (0.10, 0.50),
 }
+CAMPAIGN_INPUT = 13_500
+CAMPAIGN_OUTPUT = 2_200
+
+
+def allowance(model: str) -> int:
+    """Fixed microdollar allocation for one campaign request."""
+    inp, out = PRICES[model]
+    return math.ceil(CAMPAIGN_INPUT * inp + CAMPAIGN_OUTPUT * out)
 
 SYSTEM = """\
 You read wholesale order conversations between a Vietnamese clothing seller and a buyer. Report what the buyer's order currently says and quote the words that say it. You do not decide what to do about it.
@@ -136,6 +142,7 @@ class ClaudeExtractor:
     http_client: Any = None  # tests pass a mock transport here
     api_key: str | None = None
     ledger: Path | None = None
+    campaign: bool = False
     _lock: Any = field(default_factory=threading.Lock, init=False)
     requests: int = 0
     traces: list[dict[str, Any]] = field(default_factory=list)
@@ -146,13 +153,28 @@ class ClaudeExtractor:
         # max_retries=0: the SDK would otherwise retry without our counting it.
         self._client = anthropic.Anthropic(
             api_key=self.api_key, max_retries=0, timeout=TIMEOUT_S,
+            base_url="https://api.anthropic.com",
             **({"http_client": self.http_client} if self.http_client else {}),
         )  # fmt: skip
+
+    @property
+    def output_limit(self) -> int:
+        return CAMPAIGN_OUTPUT if self.campaign else MAX_TOKENS
+
+    def check_access(self) -> None:
+        model = self._client.models.retrieve(self.model)
+        caps = model.capabilities
+        if not (model.id == self.model and model.lifecycle == "active"
+                and caps and caps.structured_outputs.supported and caps.effort.medium.supported
+                and model.max_tokens >= self.output_limit and model.max_input_tokens >= CAMPAIGN_INPUT):
+            raise BudgetExceeded("Unverified model or capabilities.")
 
     def manifest(self) -> dict[str, Any]:
         return {
             "model": self.model, "sdk": anthropic.__version__, "prompt_version": PROMPT_VERSION,
-            "prompt_and_schema": PROMPT_DIGEST, "max_tokens": MAX_TOKENS, "timeout_s": TIMEOUT_S, "retries": 0,
+            "prompt_and_schema": PROMPT_DIGEST, "max_tokens": self.output_limit, "timeout_s": TIMEOUT_S, "retries": 0,
+            **({"effort": "medium", "service_tier": "standard_only", "inference_geo": "global",
+                "usd_per_million": PRICES[self.model], "reserved_micro_usd": allowance(self.model)} if self.campaign else {}),
         }  # fmt: skip
 
     def __call__(self, thread: OrderThread) -> Extraction:
@@ -162,7 +184,11 @@ class ClaudeExtractor:
     def _request(self, thread: OrderThread) -> Extraction:
         if self.requests >= self.max_requests:
             raise BudgetExceeded(f"The limit of {self.max_requests} request(s) is used up.")
-        key = digest([self.model, PROMPT_DIGEST, MAX_TOKENS, digest(thread)])
+        key = digest([self.model, PROMPT_DIGEST, self.output_limit, digest(thread)])
+        params = dict(model=self.model, system=SYSTEM, messages=[{"role": "user", "content": payload(thread)}],
+                      output_config={"format": {"type": "json_schema", "schema": SCHEMA}})
+        if self.campaign and not self.ledger:
+            raise BudgetExceeded("Campaign requires a ledger.")
         if self.ledger:
             if self.model not in PRICES or os.getenv("SECOND_LOOK_CONFIRMED_PRICES") != self.model:
                 raise BudgetExceeded("Verify current model and prices before enabling this reader.")
@@ -171,26 +197,37 @@ class ClaudeExtractor:
             if size > 100_000:
                 raise BudgetExceeded("Input outside the configured price tier.")
             inp, out = PRICES[self.model]
-            reserve(self.ledger, key, math.ceil(size * inp + MAX_TOKENS * out))
+            if self.campaign:
+                if size > CAMPAIGN_INPUT:
+                    raise BudgetExceeded("Input exceeds the fixed campaign allowance.")
+                params["output_config"]["effort"] = "medium"
+                counted = self._client.messages.count_tokens(**params).input_tokens
+                if not 0 < counted <= CAMPAIGN_INPUT - 8192:
+                    raise BudgetExceeded("Provider token count exceeds the allowed input.")
+                params.update(service_tier="standard_only", inference_geo="global")
+                reserve(self.ledger, key, allowance(self.model), retain_full=True)
+            else:
+                reserve(self.ledger, key, math.ceil(size * inp + MAX_TOKENS * out))
         self.requests += 1
         trace: dict[str, Any] = {**self.manifest(), "conversation": digest(thread), "outcome": "started"}
         self.traces.append(trace)
         started = time.perf_counter()
         try:
-            r = self._client.messages.create(
-                model=self.model,
-                max_tokens=MAX_TOKENS,
-                system=SYSTEM,
-                messages=[{"role": "user", "content": payload(thread)}],
-                output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
-            )
+            r = self._client.messages.create(max_tokens=self.output_limit, **params)
+            if self.campaign and (
+                r.model != self.model or not r.id or not 0 < r.usage.input_tokens <= CAMPAIGN_INPUT
+                or not 0 <= r.usage.output_tokens <= self.output_limit
+                or r.usage.cache_creation_input_tokens or r.usage.cache_read_input_tokens
+                or r.usage.speed not in (None, "standard") or r.usage.service_tier not in (None, "standard")
+            ):
+                raise ModelProblem("unverified_usage", "Unexpected model or billing metadata.", trace)
             trace |= {
                 "served_model": r.model, "request_id": r.id, "stop_reason": r.stop_reason,
                 "input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens,
                 "usd": cost(self.model, r.usage.input_tokens, r.usage.output_tokens),
             }  # fmt: skip
             if self.ledger and trace["usd"] is not None:
-                settle(self.ledger, key, math.ceil(trace["usd"] * 1e6))
+                settle(self.ledger, key, math.ceil(r.usage.input_tokens * inp + r.usage.output_tokens * out))
             if r.stop_reason == "refusal":
                 raise ModelProblem("refusal", "The model declined to read this conversation.", trace)
             if r.stop_reason == "max_tokens":
@@ -252,7 +289,7 @@ def cost(model: str, input_tokens: int, output_tokens: int) -> float | None:
     if model not in PRICES:
         return None
     i, o = PRICES[model]
-    return round((input_tokens * i + output_tokens * o) / 1_000_000, 6)
+    return round((input_tokens * i + output_tokens * o) / 1_000_000, 8)
 
 
 def load_trace(path: Path) -> Extraction:
