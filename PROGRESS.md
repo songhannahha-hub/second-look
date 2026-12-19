@@ -1,4 +1,10 @@
-# Offline release record
+# Validation record
+
+## Live Claude evaluation
+
+[One GitHub Actions run](https://github.com/songhannahha-hub/second-look/actions/runs/50463075978) completed 150 requests in order, with no failed responses. [The six manifests and aggregate reports](reports/claude-v1/README.md) reconcile to $1.1291692 in token usage at published rates. The dashboard passed 48 Chromium checks with these reports, including request counts and prices for all three models.
+
+## Offline release record
 
 | Check | Observed |
 |---|---|
@@ -13,4 +19,4 @@
 
 [Original desk](docs/img/before.png) · [Updated desk](docs/img/ask.png) · [Mobile](docs/img/mobile.png) · [Evaluation](docs/img/results.png)
 
-No live Claude benchmark, public deployment, native-speaker validation, production pilot or cross-browser certification. The archive supplied the original reports. The interface uses those frozen reports for timing. Timing varies by machine.
+Public deployment, native-speaker validation, production pilots and cross-browser certification remain open. Offline timings come from the original archive. Claude timings include request pacing.

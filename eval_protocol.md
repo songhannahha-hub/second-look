@@ -18,7 +18,7 @@ Claim 2 does not need a language model. Crediting it to Claude would be wrong, s
 | Supplied SQL (frozen) | yes | yes | yes |
 | Turn-aware rules (new) | yes | yes | yes |
 | Turn-aware rules without flagged phrases | yes | yes | yes |
-| Claude structured reading | pending authorization | pending | pending |
+| [Claude 5.5 structured reading](reports/claude-v1/README.md) for Haiku, Sonnet and Opus | yes | yes | yes |
 | Answer key as reader (upper bound) | yes | yes | yes |
 
 "Asks only if hub 1 is short" is there so outcome-aware routing is not compared only with a policy nobody would defend.

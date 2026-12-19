@@ -4,7 +4,7 @@
 
 ![Order investigation showing a Vietnamese conversation, two warehouses and a question for the buyer](docs/img/ask.png)
 
-[90-second walkthrough](docs/DEMO_SCRIPT.md) · [Evaluation](docs/TECHNICAL_NOTE.md) · [Architecture](docs/DECISIONS.md) · [Learning guide](docs/LEARNING_GUIDE.md) · [Validation record](PROGRESS.md)
+[90-second walkthrough](docs/DEMO_SCRIPT.md) · [Live Claude results](reports/claude-v1/README.md) · [Evaluation](docs/TECHNICAL_NOTE.md) · [Architecture](docs/DECISIONS.md) · [Learning guide](docs/LEARNING_GUIDE.md) · [Validation record](PROGRESS.md)
 
 ## Try it offline
 
@@ -37,7 +37,11 @@ The original SQL matched **1,202/1,202** templated decisions after template insp
 | Supplied SQL | 77/96 | 83/104 | 19/26 | 6/31 |
 | Turn-aware rules | 96/96 | 90/104 | 22/26 | 4/33 |
 | Rules excluding flagged phrases | 96/96 | 75/104 | 17/26 | 6/33 |
-| Claude Haiku, Sonnet, Opus | Pending | Pending | Pending | Pending |
+| Claude Haiku 5.5 | 88/96 | 96/104 | 24/26 | 0/32 |
+| Claude Sonnet 5.5 | 96/96 | 104/104 | 26/26 | 0/33 |
+| Claude Opus 5.5 | 96/96 | 104/104 | 26/26 | 0/33 |
+
+**Live Claude evaluation.** [One Actions run](https://github.com/songhannahha-hub/second-look/actions/runs/50463075978) completed 150 readings. Returned usage cost **$1.1291692** at published rates. Sonnet and Opus matched every test action. Sonnet cost $0.353384 across development and test, compared with $0.743708 for Opus. Haiku cost $0.0320772 and missed one necessary question. The 104 scenarios use just 26 synthetic conversations. [See the model reports, uncertainty and cost calculation](reports/claude-v1/README.md).
 
 **Policy finding.** With reference interpretations, asking whenever permission was missing produced 22 unnecessary buyer questions. Outcome-aware routing removed those 22 and retained all 10 necessary questions. This measures deterministic policy in selected synthetic situations. It says nothing about Claude accuracy, real savings or adoption.
 
@@ -70,7 +74,8 @@ Claude can propose fields and citations. It cannot compute inventory, approve a 
 | `make four` | T02 without a browser |
 | `make kit-checks` | Mini data integrity and SQL |
 | `make test` | Offline unit, integration, concurrency and aggregate reproduction checks |
-| `make eval` | Refresh disposable runs/repro-dev and runs/repro-test |
+| `make eval` | Recompute the offline baselines only |
+| `.venv/bin/python -m pytest -q tests/test_saved_campaign.py` | Verify the saved Claude aggregates and cost arithmetic without API access |
 | `.venv/bin/python -m scoring.gallery` | Rebuild the development-only SQL failure gallery after evaluation |
 | `make mutants` | Check that targeted mistakes cause failures after a clean baseline |
 | `python scripts/browser_check.py` | Run against a disposable local sandbox with Playwright and Chromium. Resets holds and refreshes screenshots |
@@ -85,4 +90,4 @@ On the desk, approve a plan and change the transfer status. Switching back requi
 
 ## Development disclosure
 
-The supplied kit contained synthetic fixtures, policy and baselines. The initial application and tests were developed with Claude Code. Codex assisted with the subsequent audit, interface, cost controls, packaging, tests and documentation. No live Claude results are included. The bundled font has its own [license](secondlook/web/fonts/OFL.txt). No project-wide license has been selected.
+The supplied kit contained synthetic fixtures, policy and baselines. The initial application and tests were developed with Claude Code. Codex assisted with the subsequent audit, interface, cost controls, packaging, tests and documentation. The saved Claude results came from the official Anthropic API. The interactive demo runs offline by default. The bundled font has its own [license](secondlook/web/fonts/OFL.txt). No project-wide license has been selected.

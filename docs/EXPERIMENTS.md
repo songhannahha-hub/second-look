@@ -10,6 +10,8 @@ The [protocol](../eval_protocol.md) documents the frozen experiment and later cl
 
 ## Claude 5.5 campaign
 
+[Saved results and verification instructions](../reports/claude-v1/README.md) cover the completed run. No further paid runs are authorized.
+
 The [one-time workflow](../.github/workflows/claude.yml) runs on the current main revision. The fixed order is Haiku, Sonnet and Opus. Each reader gets 24 development and 26 test conversations, in that order. No smoke generations, tuning between models, automatic retries or replacement models. Every reader gets the same frozen prompt, JSON schema, medium effort, standard global inference, 2,200 output tokens including reasoning and 60-second SDK timeout.
 
 Prices come from the [Anthropic model catalog, pinned revision](https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/claude-api/shared/models.md). Values are USD per million tokens for ordinary text. No tools, caching or fast mode are requested. The workflow verifies active model IDs, output limits, structured outputs and medium effort using the Models API before generation.

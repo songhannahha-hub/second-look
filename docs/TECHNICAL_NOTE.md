@@ -26,6 +26,9 @@ The program answers the open question both ways and checks which plans survive.
 | Supplied SQL | only if it matters | 83/104 | 4 | 6 of 31 plans |
 | New turn-aware rules | only if it matters | 90/104 | 1 | 4 of 33 plans |
 | Same rules, flagged phrases removed | only if it matters | 75/104 | 5 | 6 of 33 plans |
+| Claude Haiku 5.5 | only if it matters | 96/104 | 0 | 0 of 32 plans |
+| Claude Sonnet 5.5 | only if it matters | 104/104 | 0 | 0 of 33 plans |
+| Claude Opus 5.5 | only if it matters | 104/104 | 0 | 0 of 33 plans |
 | Answer key | whenever permission is missing | 82/104 | 22 | 0 of 23 plans |
 | Answer key | only if hub 1 is short | 86/104 | 18 | 0 of 27 plans |
 | Answer key | only if it matters | 104/104 | 0 | 0 of 33 plans |
@@ -40,13 +43,11 @@ The program answers the open question both ways and checks which plans survive.
 
 The supplied SQL has 32 phrase rules. Eleven of them match nothing in the demo or development conversations and do match test conversations. This raises a contamination concern without establishing intentional leakage. Whoever writes a new baseline after reading that file inherits the problem, which is why there are two rows for the new rules. The difference measures sensitivity. Neither row bounds performance on new language.
 
-## What is not known
+## Does the more expensive reader help?
 
-**Claude has not been run.** The reader is built, its request format is tested against a fake server, and no accuracy claim is made. The rules leave 4 to 9 of 26 conversations not fully right, so there is room for a better reader. There is also room for a worse one.
+[The live evaluation](../reports/claude-v1/README.md) used 50 readings per model. Sonnet and Opus each got all four actions right on 26 of 26 test conversations. Sonnet cost $0.353384 across both partitions and Opus cost $0.743708. This sample gives no reason to pay the Opus premium. Haiku cost $0.0320772 and got 24 conversations fully right. It missed one necessary buyer question despite proposing no invalid plans.
 
-A useful result either way would be specific: which conversations the model reads that rules cannot, whether its mistakes are wrong commitments or harmless extra reviews, and what each reading costs.
-
-Other limits: an AI assistant wrote the conversations and the labels, and no native speaker has checked them. The kit chose the four stock situations, so the share of needless questions says nothing about a real shop. Nothing here estimates time or money saved.
+The most useful next test is whether Sonnet retains that advantage on independently authored Vietnamese conversations. The Wilson interval for 26 of 26 is approximately 87–100% even assuming independent conversations. An AI assistant wrote the conversations and the labels, and no native speaker has checked them. The kit chose the four stock situations, so the share of needless questions says nothing about a real shop. Nothing here estimates time or money saved.
 
 ## A reply can be genuine and still leave a decision open
 
@@ -55,5 +56,3 @@ Other limits: an AI assistant wrote the conversations and the labels, and no nat
 ## What would justify the cost?
 
 A merchant can compare the cost of a clarification, a manual review and an incorrect promise. These events have different consequences. One additional wrong promise could outweigh many skipped messages. A pilot should record reversals, time to resolution and operator overrides alongside token spend. If a cheaper reader meets the same risk threshold in a paired study, start there. If rules meet it, the case for model spending weakens.
-
-*Editorial note for the author before publication.* Add a firsthand observation about where an internal verification step helps or delays a customer. Confirm the interpretation of the Vietnamese phrasing and state which design choices you personally tested. Add live comparisons only after reviewing the actual manifests and failed calls.

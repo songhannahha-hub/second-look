@@ -18,6 +18,4 @@ Start with `make demo`, open http://127.0.0.1:8000, press Reset. Everything here
 "The buyer first wanted one trip, then changed her mind. The supplied SQL reads all the messages as one block and keeps the old answer."
 
 **1:20 to 1:30. What has been measured.** Open *Test results*.
-"Rules got 90 of 104 test actions right. With perfect interpretation, the router avoids 22 needless questions and keeps all ten necessary ones. Claude hasn't been tested yet, so I'm not claiming anything for it."
-
-If Claude has been run by the time you present, replace the last sentence with the actual result, whichever way it went.
+"On 26 synthetic conversations, Sonnet and Opus matched every action. Sonnet cost less than half as much. A separate routing check removed 22 needless questions."

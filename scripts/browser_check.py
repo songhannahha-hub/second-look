@@ -97,6 +97,12 @@ with sync_playwright() as p:
     pg.get_by_role("button", name="Test results").click(); pg.locator("#results table").first.wait_for()  # noqa: E702
     pg.screenshot(path=IMG / "results.png", full_page=True)
     ok("results show denominators", "/104" in pg.inner_text("#results"))
+    saved = pg.request.get(URL + "/api/results").json()["test"].get("models", {})
+    for model, usage in saved.items():
+        card = pg.locator(f'.metricGrid article:has(h2[title="{model}"])')
+        ok("saved usage matches report for " + model,
+           f'{usage["requests"]} reads' in card.inner_text() and
+           (usage["usd"] is None or f'${usage["usd"]:.5f} total' in card.inner_text()))
 
     ok("uncertainty uses conversation counts", "66% – 94%" in pg.inner_text(".metricGrid"))
     ok("a routing miss can still pass plan checks", "plan passed" in pg.inner_text(".impact"))

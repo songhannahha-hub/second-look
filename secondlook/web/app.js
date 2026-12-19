@@ -282,7 +282,7 @@ function comparison(v) {
   return details("compare", "Compare other methods on this conversation", () => [
     h("div", { class: "scroll", tabindex: 0 }, h("table", {}, h("thead", {}, h("tr", {}, ["Reads the chat", "Decides when to ask", "Next step"].map((t) => h("th", { scope: "col" }, t)))),
       h("tbody", {}, v.compare.map((c) => h("tr", { class: c.reader === state.reader && c.policy === "outcome_aware" ? "on" : null }, h("th", { scope: "row" }, READER[c.reader]), h("td", {}, POLICY[c.policy]), h("td", {}, ACTIONS[c.action][1])))))),
-    h("p", { class: "soft" }, state.session.claude.on ? "Choose Claude above to add it here. It uses one paid request per conversation." : "Claude is not shown because it has not been run. Nothing here is a stand-in for it.")]);
+    h("p", { class: "soft" }, state.session.claude.on ? "Choose Claude above to add it here. It uses one paid request per conversation." : "Live Claude reading is off for this desk. The Test results tab shows saved benchmark runs.")]);
 }
 function engineer(v) {
   const d = v.decision, a = state.before?.binding, b = v.binding;
@@ -312,6 +312,13 @@ function render() {
 
 // -------------------------------------------------------------------- results
 
+function readerLabel(key) {
+  const match = key.match(/^claude-(haiku|sonnet|opus)-(\d+)-(\d+) · [a-f0-9]+$/);
+  if (!match) return READER[key] ?? key;
+  const [, family, major, minor] = match;
+  return `Claude ${family[0].toUpperCase() + family.slice(1)} ${major}.${minor}`;
+}
+
 function metrics(t) {
   const grid = h("div", { class: "metricGrid" });
   const comparison = h("section", { class: "policy-impact", "aria-live": "polite" });
@@ -334,9 +341,11 @@ function metrics(t) {
       const cost = usage?.usd != null && v.conversations_all_correct
         ? "$" + (usage.usd / v.conversations_all_correct).toFixed(5) : "unknown";
       const interval = v.conversations_95ci.map(x => Math.round(100 * x) + "%").join(" – ");
-      return h("article", {}, h("h2", {}, READER[key] ?? key),
-        usage && h("small", {}, usage.input_tokens + " in / " + usage.output_tokens + " out · " +
-          v.model_errors + " scenario errors · " + cost + " per all-four success"),
+      return h("article", {}, h("h2", { title: key }, readerLabel(key)),
+        usage && h("small", {}, usage.requests + " reads · " + svgNum.format(usage.input_tokens) + " in / " +
+          svgNum.format(usage.output_tokens) + " out · " + v.model_errors + " scenarios with failed reads"),
+        usage && h("small", {}, (usage.usd == null ? "Spend unknown" : "$" + usage.usd.toFixed(5) + " total") +
+          " · " + cost + " per all-four success"),
         bar("Next action", v.correct_action, v.scenarios),
         bar("All four actions right", v.conversations_all_correct, v.conversations),
         h("small", { class: "soft" }, "All four · 95% Wilson interval " + interval),
@@ -344,7 +353,7 @@ function metrics(t) {
         bar("Delivery permission", fields.receipt, v.conversations),
         h("strong", {}, v.wrong_commitments + " wrong proposals / " + v.plans_proposed),
         v.unnecessary_questions + " needless questions · " + v.missed_questions + " missed",
-        latency && h("small", {}, "Reading p50 / p95 · " + latency.p50_ms + " / " + latency.p95_ms + " ms"));
+        latency && h("small", {}, (usage ? "Paced read" : "Reading") + " p50 / p95 · " + latency.p50_ms + " / " + latency.p95_ms + " ms"));
     }));
   }
   policy.onchange = paint;
@@ -387,13 +396,13 @@ async function renderResults() {
   const t = data.test, r = t.results, oa = (k) => r[`${k}/outcome_aware`], n = t.scenarios;
   const table = (d) => h("div", { class: "scroll", tabindex: 0 }, h("table", {},
     h("thead", {}, h("tr", {}, ["Reads the chat", "Decides when to ask", "Right next step", "All four right", "Needless buyer questions", "Necessary ones missed", "Wrong commitments"].map((x, i) => h("th", { scope: "col", class: i > 1 ? "num" : null }, x)))),
-    h("tbody", {}, Object.entries(d.results).map(([k, v]) => { const [rd, p] = k.split("/"); return h("tr", { class: p === "outcome_aware" ? "on" : null }, h("th", { scope: "row" }, READER[rd] ?? rd), h("td", {}, POLICY[p]),
+    h("tbody", {}, Object.entries(d.results).map(([k, v]) => { const [rd, p] = k.split("/"); return h("tr", { class: p === "outcome_aware" ? "on" : null }, h("th", { scope: "row", title: rd }, readerLabel(rd)), h("td", {}, POLICY[p]),
       [`${v.correct_action}/${v.scenarios}`, `${v.conversations_all_correct}/${v.conversations}`, v.unnecessary_questions, `${v.missed_questions} of ${v.necessary_questions}`, `${v.wrong_commitments} of ${v.plans_proposed} plans`].map((x) => h("td", { class: "num" }, String(x)))); }))));
   root.replaceChildren(...[
     h("h1", {}, "When should the system ask?"),
     h("p", {}, `${t.conversations} synthetic test conversations × four stock conditions = ${n} scenarios. Each conversation counts once in the all-four measure. The intervals illustrate sample size under an independence assumption. They cannot account for shared templates or label quality.`),
     metrics(t),
-    !t.models && h("p",{}, "Claude Haiku, Sonnet and Opus · pending independent runs. Tokens and cost per correct resolution are unmeasured."),
+    t.models && h("p", { class: "soft" }, "Saved Claude calls only. Costs use test tokens at catalog rates. Each reading serves four situations and all three policies. Paced read times include token counting and waiting between calls. Switching policy here costs nothing."),
     h("p", {}, `With every conversation read perfectly, asking whenever permission is missing sends ${r["answer_key/ask_if_missing"].unnecessary_questions} needless questions to buyers. Asking only when the answer matters sends ${oa("answer_key").unnecessary_questions}, and still asks all ${oa("answer_key").necessary_questions} that count. The deterministic router accounts for that difference.`),
     gallery(await api("/web/errors.json")),
     h("div", {}, h("h2", {}, "Test conversations"), table(t)),
@@ -403,7 +412,9 @@ async function renderResults() {
       h("li", {}, "Whoever wrote the new rules had read that SQL. With those phrases removed, the rules score lower. This sensitivity check cannot establish a clean score or intent."),
       h("li", {}, "The kit chose the four stock situations. How often a question is needless here says nothing about a real shop."))),
     data.dev ? h("details", {}, h("summary", {}, "Development conversations, used for tuning"), h("div", {}, table(data.dev))) : "",
-    h("p", { class: "soft" }, `Scored ${t.created}. Files: reports/results/test. Reproduce with make eval.`)].filter(Boolean));
+    h("p", { class: "soft" }, `Offline baselines scored ${t.created}. Reproduce them with make eval.`),
+    t.models && h("p", { class: "soft" }, "Saved model IDs and prompt hashes in reports/results · " +
+      Object.keys(t.models).join(", "))].filter(Boolean));
 }
 function show(which) {
   const res = which === "results"; $("desk").hidden = res; $("results").hidden = !res;

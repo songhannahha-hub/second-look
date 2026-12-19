@@ -1,6 +1,6 @@
 # Pilot recommendation
 
-**Verdict: pending. Do not let this commit stock or message customers.** The asking policy is worth a shadow trial with ordinary rules. The case for a model has not been tested.
+**Keep customer messages and stock commitments under human control.** First compare Sonnet with Haiku and rules on newly written, independently labeled conversations. On the [synthetic benchmark](../reports/claude-v1/README.md), Sonnet matched Opus at less than half the cost. A shadow trial would need separate consent, a data-handling review and a budget.
 
 **What a first trial would be.** For two weeks, one order desk works as usual. The tool reads the same conversations afterwards and records what it would have done. Nobody acts on it. At the end, compare three things: questions staff asked that could not have changed the outcome, questions the tool would have skipped that turned out to matter, and orders where the tool would have promised the wrong thing.
 
@@ -9,7 +9,7 @@
 | In scope | One product line, orders that need stock from two sites, one language |
 | Out of scope | Sending messages, reserving stock, changing signed orders, custom color mixes, price |
 | Needs from the business | A live transfer status someone owns, stock holds that are up to date, written rules on who can agree to split deliveries |
-| Cost known today | Rules reader: no per-message cost. Claude: not measured |
+| Cost known today | Rules have no API fee. In 50 synthetic readings Sonnet cost $0.353384 at catalog rates. Production volume and cost remain unknown. |
 | Who can stop it | The order desk lead, at any time, by switching it off. It holds nothing that needs reversing |
 
 **Stop the trial if** it would have promised stock that did not exist, treated a colleague's remark as the buyer's consent, or skipped a question staff say was necessary, even once without a clear and fixable cause.
