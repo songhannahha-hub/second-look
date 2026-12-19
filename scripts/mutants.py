@@ -24,20 +24,51 @@ MUTANTS = [
     ("service.py", "can_approve=route.action in ACTIONABLE and not issues", "can_approve=route.action in ACTIONABLE", "approve without evidence"),
 ]  # fmt: skip
 
-alive = 0
-for file, old, new, what in MUTANTS:
+def run_tests(directory: Path) -> subprocess.CompletedProcess:
+    return subprocess.run(
+        [sys.executable, "-B", "-m", "pytest", "-x", "--deselect",
+         "tests/test_experiment.py::test_committed_results_still_reproduce", "-p", "no:cacheprovider"],
+        cwd=directory, capture_output=True, text=True,
+    )
+
+
+def main() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         box = Path(tmp) / "kit"
-        shutil.copytree(ROOT, box, ignore=shutil.ignore_patterns(".venv", "full", "runs", ".local", "__pycache__", "img"))
-        (box / "full").symlink_to(ROOT / "full")
-        f = box / "secondlook" / file
-        src = f.read_text(encoding="utf-8")
-        assert src.count(old) == 1, f"mutant is out of date: {what}"
-        f.write_text(src.replace(old, new), encoding="utf-8")
-        r = subprocess.run([sys.executable, "-m", "pytest", "-x", "--deselect", "tests/test_experiment.py::test_committed_results_still_reproduce", "-p", "no:cacheprovider"], cwd=box, capture_output=True, text=True)
-        caught = r.returncode == 1
-        alive += not caught
-        first = next((x for x in r.stdout.splitlines() if x.startswith("FAILED")), "").removeprefix("FAILED ").split(" - ")[0]
-        print(f"{'caught  ' if caught else 'SURVIVED'}  {what:38} {first}")
-print(f"\n{len(MUTANTS) - alive} of {len(MUTANTS)} deliberate mistakes caught")
-raise SystemExit(bool(alive))
+        ignore = shutil.ignore_patterns(".git", ".venv", "full", "runs", ".local", ".env*", "private",
+                                       "__pycache__", ".hypothesis", ".pytest_cache", "img")
+        shutil.copytree(ROOT, box, ignore=ignore)
+        if (ROOT / "full").exists():
+            (box / "full").symlink_to(ROOT / "full")
+
+        # Run the same selection on the same snapshot before introducing a defect.
+        # An existing failure must never be counted as a caught mutation.
+        clean = run_tests(box)
+        if clean.returncode:
+            print(clean.stdout, clean.stderr, file=sys.stderr)
+            raise SystemExit("Unmodified tests failed. No mutation score was produced.")
+        print("Unmodified baseline passed.", flush=True)
+        caught = 0
+        for file, old, new, what in MUTANTS:
+            f = box / "secondlook" / file
+            src = f.read_text(encoding="utf-8")
+            if src.count(old) != 1:
+                raise SystemExit(f"Mutation is out of date: {what}")
+            f.write_text(src.replace(old, new), encoding="utf-8")
+            try:
+                result = run_tests(box)
+            finally:
+                f.write_text(src, encoding="utf-8")
+            first = next((x for x in result.stdout.splitlines() if x.startswith("FAILED tests/")), "")
+            if result.returncode and (result.returncode != 1 or not first):
+                print(result.stdout, result.stderr, file=sys.stderr)
+                raise SystemExit(f"Test infrastructure failed during mutation: {what}")
+            if result.returncode == 1:
+                caught += 1
+            print(f"{'caught  ' if first else 'SURVIVED'}  {what:38} {first[7:].split(' - ')[0]}", flush=True)
+    print(f"\n{caught} of {len(MUTANTS)} deliberate mistakes caught")
+    return int(caught != len(MUTANTS))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
