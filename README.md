@@ -8,9 +8,11 @@
 
 ## Try it offline
 
-Use Python 3.12 and Make. The lightweight synthetic dataset and Vietnamese fonts are included. Installation needs package access. The demo needs no API key or login.
+Use Python 3.12 or 3.13 with venv and Make. The lightweight synthetic dataset and Vietnamese fonts are included. Installation needs package access. The demo needs no API key or login.
 
 ```sh
+git clone https://github.com/songhannahha-hub/second-look.git
+cd second-look
 make setup
 make demo
 ```
@@ -39,6 +41,8 @@ The original SQL matched **1,202/1,202** templated decisions after template insp
 
 **Policy finding.** With reference interpretations, asking whenever permission was missing produced 22 unnecessary buyer questions. Outcome-aware routing removed those 22 and retained all 10 necessary questions. This measures deterministic policy in selected synthetic situations. It says nothing about Claude accuracy, real savings or adoption.
 
+**How much evidence is that?** The rules got all four actions right for 22 of 26 conversations, compared with 19 for SQL. The rules improved the number of correct actions on four conversations, did worse on two and tied on twenty. Four variants of one request share the same wording. Treat the table as a comparison on this synthetic set.
+
 **Reader risk.** Four wrong proposals remain with turn-aware rules. A real quote can contain the wrong quantity for the current order. Eleven of 32 SQL phrases matched only test language. Later rules were informed by that SQL. Removing phrases measures sensitivity. It cannot prove intentional leakage or bound unseen performance. Treat these as retrospective comparisons.
 
 ![Reader metrics and development error gallery](docs/img/results.png)
@@ -57,7 +61,7 @@ flowchart LR
   D -. frozen outputs .-> G[Separate scorer]
 ```
 
-Claude can propose fields and citations. It cannot compute inventory, approve a plan or reserve stock. The evidence-free SQL comparison cannot receive approval. Execution rechecks the approved snapshot under a write lock. A proposal in the results table is never a shipment.
+Claude can propose fields and citations. It cannot compute inventory, approve a plan or reserve stock. The SQL comparison supplies no citations, so it cannot receive approval. Execution rechecks the approved snapshot under a write lock. A proposal in the results table is never a shipment.
 
 ## Reproduce
 
@@ -69,9 +73,15 @@ Claude can propose fields and citations. It cannot compute inventory, approve a 
 | `make eval` | Refresh disposable runs/repro-dev and runs/repro-test |
 | `.venv/bin/python -m scoring.gallery` | Rebuild the development-only SQL failure gallery after evaluation |
 | `make mutants` | Check that targeted mistakes cause failures after a clean baseline |
-| `python scripts/browser_check.py` | With Playwright, Chromium and the local server running, refresh screenshots and check interactions |
+| `python scripts/browser_check.py` | Run against a disposable local sandbox with Playwright and Chromium. Resets holds and refreshes screenshots |
 
 See [data provenance and regeneration](docs/DATASET.md), [experiment controls](docs/EXPERIMENTS.md), [deployment](docs/DEPLOYMENT.md) and the [pilot assessment](docs/PILOT.md). The 52 synthetic conversations have 208 correlated scenarios. The answer key and conversations were AI-generated and await independent native-speaker review. No production orders, customer records or employer data were used.
+
+## What to check in the demo
+
+On **Test results**, switch the routing policy. The top strip uses the reference interpretation to isolate the effect of asking. The reader cards below include extraction mistakes. In **Failure review**, compare an allowed but lower-ranked plan with a proposal that violates a warehouse restriction. All examples in the gallery come from development.
+
+On the desk, approve a plan and change the transfer status. Switching back requires a fresh approval. The [engineering view](docs/img/engineer.png) shows which revision changed and the [hold receipt](docs/img/held.png) shows what was actually reserved.
 
 ## Development disclosure
 

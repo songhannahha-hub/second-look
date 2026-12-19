@@ -2,14 +2,14 @@
 
 | Check | Observed |
 |---|---|
-| Fresh local clone, Python 3.12 | Installed pinned dependencies. Mini kit checks passed. 138 tests passed, 1 full-data test skipped. |
-| Additional full-scale checks | Generated 15,442,536 rows. Integrity and reservations reconciled. The skipped capacity parity test passed separately. Legacy SQL matched all 1,202 actions. |
+| Local tests, Python 3.12 and 3.13 | 150 tests passed on each version, 1 full-data test skipped on each. The original seven-commit release passed 138 with the same skip. |
+| Additional full-scale checks | Generated 15,442,536 rows. Integrity and reservations reconciled. The skipped capacity parity test passed separately on Python 3.13. Legacy SQL matched all 1,202 actions. |
 | Original archive identity | Unresolved. Original full-scale byte check failed for regenerated stock and manifest. See [data notes](docs/DATASET.md). |
 | Frozen results | Reproduced development and test aggregates on mini. Full SQL matched the same totals. |
-| Browser | Original 25 checks passed. Updated 39 checks passed in Chromium, including 320, 390, 1024, 1280 and 1440 px. |
-| Mutation baseline | Clean lightweight application caught 11 of 11. An earlier run was discarded because checksum failures masked defects. |
+| Browser | Original 25 checks passed. Updated 45 checks passed in Chromium, including 320, 390, 1024, 1280 and 1440 px. |
+| Mutation baseline | Clean lightweight application caught 11 of 11. The runner now stops before scoring if the unmodified tests fail. An earlier run was discarded because checksum failures masked defects. |
 | Container | Built and verified T02 and aggregate report access inside a network-disabled image. |
-| CI | Workflow configured for 3.12 and 3.13. No remote run verified. |
+| CI | [Original seven commits](https://github.com/songhannahha-hub/second-look/actions/runs/50456935242) passed on Python 3.12 and 3.13. See [current workflow runs](https://github.com/songhannahha-hub/second-look/actions/workflows/tests.yml) for later revisions. |
 
 [Original desk](docs/img/before.png) · [Updated desk](docs/img/ask.png) · [Mobile](docs/img/mobile.png) · [Evaluation](docs/img/results.png)
 
