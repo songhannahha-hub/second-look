@@ -11,10 +11,11 @@ only; --errors works for demo and dev.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
-import hashlib
-from collections import defaultdict
+from collections import Counter, defaultdict
+from itertools import product
 from pathlib import Path
 
 import duckdb
@@ -71,7 +72,8 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 
 def score(rows: list[dict], key: dict[str, dict], stock: dict[str, tuple[int, int]]) -> dict:
-    assert {r["case_id"] for r in rows} == set(key), "every scenario must have exactly one prediction"
+    if not key or len(rows) != len(key) or {r["case_id"] for r in rows} != set(key):
+        raise ValueError("Every scenario must have exactly one prediction.")
     by_thread: dict[str, list[bool]] = defaultdict(list)
     harms: dict[str, int] = defaultdict(int)
     s = defaultdict(int)
@@ -84,7 +86,7 @@ def score(rows: list[dict], key: dict[str, dict], stock: dict[str, tuple[int, in
         for w in why:
             harms[w] += 1
         s["correct_action"] += hit
-        s["correct_quantity"] += r["packs"] == g["packs"]
+        s["correct_quantity"] += r["action"] != "model_error" and r["packs"] == g["packs"]
         s["buyer_questions"] += asked
         s["unnecessary_questions"] += asked and not needed
         s["missed_questions"] += needed and not asked
@@ -119,6 +121,46 @@ def _pct(xs: list[float], q: float) -> float:
     return round(xs[min(len(xs) - 1, math.ceil(q * len(xs)) - 1)], 1)
 
 
+def validate_run(man: dict, key: dict, readings: list[dict], predictions: list[dict]) -> None:
+    """Reject incomplete or mixed runs without disclosing individual test cases."""
+    threads = Counter(g["thread"] for g in key.values())
+    if (len(key) != man["scenarios"] or len(threads) != man["conversations"]
+            or not threads or set(threads.values()) != {4}):
+        raise ValueError("Expected four scenarios for each declared conversation.")
+    readers = man["readers"]
+    policies = ("ask_if_missing", "ask_if_short", "outcome_aware")
+    if (not readers or "answer_key" in readers or len(set(readers)) != len(readers)
+            or sorted(man["policies"]) != sorted(policies)):
+        raise ValueError("Unexpected reader or policy configuration.")
+    by_thread = {(r["reader"], r["thread"]): r for r in readings}
+    if len(by_thread) != len(readings) or set(by_thread) != set(product(readers, threads)):
+        raise ValueError("Expected one reading per reader and conversation.")
+    expected = set(product(readers, policies, key))
+    if len(predictions) != len(expected) or {
+        (p["reader"], p["policy"], p["case_id"]) for p in predictions
+    } != expected:
+        raise ValueError("Missing, unexpected or duplicate predictions in the reader-policy matrix.")
+    for p in predictions:
+        thread = key[p["case_id"]]["thread"]
+        reading = by_thread[p["reader"], thread]
+        if (p["thread"] != thread or p["packs"] != reading.get("packs")
+                or (p["action"] == "model_error") != ("error" in reading)):
+            raise ValueError("Prediction inconsistent with its frozen reading.")
+        if (p["action"] in ACTIONABLE) != bool(p["plan"]):
+            raise ValueError("Action and proposed plan are inconsistent.")
+
+
+def check_inputs(man: dict) -> None:
+    split, scale = man["split"], man["scale"]
+    if split not in {"demo", "dev", "test"} or scale not in {"mini", "full"}:
+        raise ValueError("Invalid evaluation split or scale.")
+    files = [f"cases/{split}.jsonl", *(f"{scale}/{t}.parquet" for t in ("stock", "reservations", "components", "variants"))]
+    for name in files:
+        with (ROOT / name).open("rb") as src:
+            if hashlib.file_digest(src, "sha256").hexdigest() != man["inputs"].get(name):
+                raise ValueError("Evaluation inputs differ from the run manifest.")
+
+
 def main() -> None:
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("run")
@@ -132,13 +174,16 @@ def main() -> None:
     split = man["split"]
     if args.errors and split == "test":
         raise SystemExit("Test errors are not shown. Looking at them would turn test into dev.")
-    key, stock = _key(split), _stock(split, man["scale"])
+    check_inputs(man)
+    key = _key(split)
     preds = _jsonl(run / "predictions.jsonl")
+    readings = _jsonl(run / "readings.jsonl")
+    validate_run(man, key, readings, preds)
+    stock = _stock(split, man["scale"])
     groups: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for r in [*preds, *perfect_reader(split, key, man["scale"])]:
         groups[r["reader"], r["policy"]].append(r)
     table = {f"{rd}/{pol}": score(rows, key, stock) for (rd, pol), rows in groups.items()}
-    readings = _jsonl(run / "readings.jsonl")
     truth = {g["thread"]: g for g in key.values()}
     fields = {
         rd: {f: sum(x.get(f) == truth[x["thread"]][f] and "error" not in x for x in readings if x["reader"] == rd) for f in ("packs", "receipt", "gate")}

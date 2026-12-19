@@ -34,7 +34,7 @@ The program answers the open question both ways and checks which plans survive.
 
 **Rules do not travel well.** The new rules scored 96/96 on the conversations used to write them, then 90/104 on test, or 75/104 without phrases their author could have picked up indirectly. Compared with the supplied SQL by conversation, they were better on 4, worse on 2 and the same on 20. That is not a convincing win.
 
-**The remaining errors are the expensive kind.** Rules proposed 4 wrong commitments, all wrong quantities. The evidence checks missed them, because the quotes were real and the numbers were in the text.
+**Four proposals had the wrong quantity.** The aggregate scorer identifies that consequence. It cannot tell us which linguistic mistake caused it. An independent regression test illustrates one risk of relying on citations. A real quotation can answer a question about invoices while leaving delivery permission unresolved.
 
 ## Contamination, and what it does to the table
 

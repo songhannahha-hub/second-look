@@ -92,3 +92,43 @@ def test_committed_results_still_reproduce(monkeypatch, tmp_path):
         score.main()
         now, then = (json.loads((p / "scores.json").read_text())["results"] for p in (out, ROOT / "reports" / "results" / split))
         assert now == then
+
+
+def test_duplicate_prediction_cannot_inflate_accuracy():
+    key = {"x": {"thread": "one", "decision": "defer", "packs": 101}}
+    row = {"case_id": "x", "action": "defer", "packs": 101, "plan": None}
+    with pytest.raises(ValueError, match="exactly one"):
+        score.score([row, row], key, {"x": (70, 30)})
+
+
+def test_failed_reader_cannot_earn_credit_for_a_null_quantity():
+    key = {"x": {"thread": "one", "decision": "ask_unit", "packs": None}}
+    failure = {"case_id": "x", "action": "model_error", "packs": None, "plan": None}
+    result = score.score([failure], key, {"x": (70, 30)})
+    assert result["model_errors"] == 1
+    assert result["correct_quantity"] == result["correct_action"] == 0
+    assert result["missed_questions"] == 1
+
+
+def test_scorer_rejects_incomplete_or_mixed_runs():
+    policies = ["ask_if_missing", "ask_if_short", "outcome_aware"]
+    man = {"scenarios": 4, "conversations": 1, "readers": ["rules"], "policies": policies}
+    key = {str(i): {"thread": "one"} for i in range(4)}
+    readings = [{"reader": "rules", "thread": "one", "packs": 150}]
+    rows = [
+        {**readings[0], "policy": policy, "case_id": cid, "action": "defer", "plan": None}
+        for policy in policies for cid in key
+    ]
+    score.validate_run(man, key, readings, rows)
+    for corrupted in [rows[4:], rows[1:] + [rows[-1]], rows[:-1] + [dict(rows[-1], packs=20)],
+                      rows[:-1] + [dict(rows[-1], thread="another")], rows[:-1] + [dict(rows[-1], action="primary")]]:
+        with pytest.raises(ValueError):
+            score.validate_run(man, key, readings, corrupted)
+    with pytest.raises(ValueError, match="one reading"):
+        score.validate_run(man, key, readings * 2, rows)
+
+
+def test_changed_input_cannot_be_scored_with_old_predictions():
+    man = {"split": "dev", "scale": "mini", "inputs": {"cases/dev.jsonl": "incorrect"}}
+    with pytest.raises(ValueError, match="manifest"):
+        score.check_inputs(man)

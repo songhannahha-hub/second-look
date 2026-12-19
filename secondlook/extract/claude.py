@@ -8,9 +8,8 @@ an outcome, and one reading can be reused across every operational scenario.
 Why not a tool loop: nothing the model needs has to be looked up. Every fact it
 could fetch (stock, transfers) is a fact it should not weigh.
 
-Checked against https://platform.claude.com/docs/en/build-with-claude/structured-outputs
-on 2026-12-19: JSON goes in ``output_config.format``; refusals and truncation
-return 200 with a stop_reason; enum capitalisation is not guaranteed.
+The offline SDK tests exercise ``output_config.format``, refusals, truncation and enum casing.
+Confirm compatibility against the provider documentation before a live run.
 """
 
 from __future__ import annotations
@@ -33,12 +32,12 @@ from ..domain import Extraction, OrderThread, Span, Superseded, digest
 
 PROMPT_VERSION = "read-order-v1"
 DEFAULT_MODEL = "claude-opus-5-5"
-MAX_TOKENS = 4000  # covers thinking, which is on by default, plus about 600 tokens of JSON
+MAX_TOKENS = 4000
 TIMEOUT_S = 60.0
 
-# USD per million tokens (input, output), read 2026-12-19 from
-# https://platform.claude.com/docs/en/about-claude/pricing . Standard prices,
-# prompts under 100k tokens. An unknown model reports tokens and no dollars.
+# Provisional rates from the supplied prototype, in USD per million tokens.
+# Verify IDs and rates at https://platform.claude.com/docs/en/about-claude/pricing
+# before enabling any live reader. The offline tests use these as fixtures.
 PRICES = {
     "claude-opus-5-5": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),

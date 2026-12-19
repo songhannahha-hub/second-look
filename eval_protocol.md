@@ -1,6 +1,6 @@
 # Evaluation protocol
 
-Written before the new extractor was scored on the test partition and before any Claude call.
+The original design predates the turn-aware rules evaluation. This edition clarifies interpretation of phrase overlap and sample size. The partitions, readers and routing rules are unchanged. The original text remains in the initial commit.
 
 ## Question
 
@@ -17,7 +17,7 @@ Claim 2 does not need a language model. Crediting it to Claude would be wrong, s
 |---|---|---|---|
 | Supplied SQL (frozen) | yes | yes | yes |
 | Turn-aware rules (new) | yes | yes | yes |
-| Turn-aware rules without leaked phrases | yes | yes | yes |
+| Turn-aware rules without flagged phrases | yes | yes | yes |
 | Claude structured reading | pending authorization | pending | pending |
 | Answer key as reader (upper bound) | yes | yes | yes |
 
@@ -27,11 +27,11 @@ All policies share identical handling of cancelled orders, enquiries, unsettled 
 
 ## Data and its limits
 
-- 2 demo, 24 dev and 26 test conversations. Each has four operational scenarios, so test has 104 scenarios but only **26 independent language samples**.
+- 2 demo, 24 dev and 26 test conversations. Each has four operational scenarios, so test has 104 scenarios but only **26 distinct language samples**.
 - All conversations and labels were written by an AI assistant. No native speaker has checked them.
 - Test is public and fixed. It is not a secret holdout.
-- **The supplied SQL is contaminated.** 11 of its 32 phrase rules match no demo or dev conversation and do match test conversations (`experiments/audit_baseline.py`). Its test score is optimistic.
-- **The new rules are partly contaminated too.** Their author read that SQL file, so those 11 phrases were visible. The third row removes every one of them and gives a lower bound. No test conversation or answer was read.
+- **Possible contamination.** 11 of its 32 phrase rules match no demo or dev conversation and do match test conversations (`experiments/audit_baseline.py`). This overlap alone cannot show intent or measure bias.
+- **Prior exposure.** Their author read that SQL file, so those 11 phrases were visible. The third row removes flagged patterns as a sensitivity check. Neither score bounds performance on new language.
 - The four scenarios per conversation were chosen by the kit's author. How often a question is unnecessary here says nothing about how often it would be in a real business.
 
 ## Measures, always as counts
