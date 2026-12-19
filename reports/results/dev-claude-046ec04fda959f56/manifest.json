@@ -1,0 +1,65 @@
+{
+ "created": "2026-12-19T08:04:36+00:00",
+ "split": "dev",
+ "scale": "mini",
+ "conversations": 24,
+ "scenarios": 96,
+ "policy": "fictional-pilot-v3",
+ "policies": [
+  "ask_if_missing",
+  "ask_if_short",
+  "outcome_aware"
+ ],
+ "readers": [
+  "claude"
+ ],
+ "code": {
+  "conversation_baseline.sql": "15f6bb19d859dd3160e30bf496425e5353769ed734d14df5f6c3e4c5611a8f65",
+  "experiments/run.py": "fa546fcce5d31e0e20a324c5dc59c3969b7141a1073c7f907a63093126d158a9",
+  "route.sql": "619ad1bbcde8524fc3b566dae7d103ac7d7fb65d9aebacf27a90abc10fb48383",
+  "secondlook/__init__.py": "0dbb632f8a178d0598793b3fd13727cc3c7d65ce4d81519181b63eb29e65ed78",
+  "secondlook/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+  "secondlook/api.py": "439a2546a8992e540fbb859edb11fd482ff6bed1419248274c2b4a6896ee1e7e",
+  "secondlook/capacity.py": "470c5830901b53f2c54c626d6e0ba0253e68729ef3fc9345402e77c142d1691f",
+  "secondlook/cases.py": "db9e12326197577f50acd7a6ca86e77aeffbdfae0b4f0800c46f4dd023670faa",
+  "secondlook/cli.py": "2e31c619cd8f5e7e4cef7e0d7fd2d93b6cab55802d2848ad967be2044cf5227b",
+  "secondlook/domain.py": "a34f6f19d7cd447817951efece36b6ae19806227447d955e531aaf84af1f23b0",
+  "secondlook/evidence.py": "f1eaf058071da794d0746f1260a335a4e80cdde6868c288f2bdbf42e41463eef",
+  "secondlook/extract/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "secondlook/extract/claude.py": "8948eb4aa69cf3c05444ec2752f5d34aa89deff85707c0ee9cd3d1dcff4d9b26",
+  "secondlook/extract/rules.py": "87e910fc62cda83ef31da4149417128bb2ddbfc2ec9030237699abc6b6aa9db5",
+  "secondlook/extract/sql_baseline.py": "d0a1d624247dd9905ad94062d452cf49c7fb2bf49be90582e8ef0ada465f5b26",
+  "secondlook/hosted.py": "99d8eaddf8cf20e7df1a09c963639fce6464094781cdce7c451b40886b399d4d",
+  "secondlook/policy.py": "0f9bb99a26f50d53e6feadc63f509931a74dea624118483a5a74632ab7d41980",
+  "secondlook/sandbox.py": "e9da6a550b504d5ba36d047f87c792847bf05a70e3e69c83bb36f983b445166a",
+  "secondlook/service.py": "9f7b371acc26088f16704c1eddec98790277c04a7560015ec792915aac467ea4",
+  "secondlook/spend.py": "22734a30efbe233eda73c8ef17bf05b33236fec9f749c1df64df98708a96fac0",
+  "secondlook/wording.py": "f3fa795fd2b2b38f94a14b8ff73f957ac2530cc041bdb9953d1ba79ee042d708"
+ },
+ "inputs": {
+  "cases/dev.jsonl": "af96e873e3fc035987acbad8d0b916dae78e99a2571a0a7473b4db03c70bab66",
+  "mini/stock.parquet": "3b42b21efec116923ba845d596a02b5e4f78e447d411b197c6a142dd269d6eb7",
+  "mini/reservations.parquet": "708e24c25eabf83f7a319437fe7d5c58b1fa975264571a1d034456368cdfe8c6",
+  "mini/components.parquet": "b129646a7ff9bbd9bbd88660abd2d3dfd8fb73d10c3a1dc07944cc1da3122884",
+  "mini/variants.parquet": "75538a340bdaf31072be5a7386e993719b6738b1c8ce85cd856888a3fa794488"
+ },
+ "python": "3.12.16",
+ "duckdb": "2.0.1",
+ "claude": {
+  "model": "claude-haiku-5-5",
+  "sdk": "2.23.0",
+  "prompt_version": "read-order-v1",
+  "prompt_and_schema": "575aee913387c7e45b24",
+  "max_tokens": 2200,
+  "timeout_s": 60.0,
+  "retries": 0,
+  "effort": "medium",
+  "service_tier": "standard_only",
+  "inference_geo": "global",
+  "usd_per_million": [
+   0.1,
+   0.5
+  ],
+  "reserved_micro_usd": 2450
+ }
+}
