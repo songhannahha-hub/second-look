@@ -8,6 +8,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "unknown",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -35,6 +42,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "unknown",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -62,6 +76,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "unknown",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -89,6 +110,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "one",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -116,6 +144,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "one",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -143,6 +178,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "one",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -170,6 +212,15 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [
+      "wrong warehouse"
+    ],
+    "differences": {
+      "receipt": {
+        "sql": "unknown",
+        "reference": "primary"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -197,6 +248,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "unknown",
+        "reference": "primary"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -224,6 +282,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "unknown",
+        "reference": "primary"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -251,6 +316,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "unknown",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -278,6 +350,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "unknown",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -305,6 +384,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "unknown",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -332,6 +418,15 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [
+      "wrong warehouse"
+    ],
+    "differences": {
+      "receipt": {
+        "sql": "unknown",
+        "reference": "primary"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -359,6 +454,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "unknown",
+        "reference": "primary"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -386,6 +488,13 @@
     "fields": [
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "receipt": {
+        "sql": "unknown",
+        "reference": "primary"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -414,6 +523,17 @@
       "packs",
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "packs": {
+        "sql": null,
+        "reference": 60
+      },
+      "receipt": {
+        "sql": "one",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -442,6 +562,17 @@
       "packs",
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "packs": {
+        "sql": null,
+        "reference": 60
+      },
+      "receipt": {
+        "sql": "one",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -470,6 +601,17 @@
       "packs",
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "packs": {
+        "sql": null,
+        "reference": 60
+      },
+      "receipt": {
+        "sql": "one",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",
@@ -498,6 +640,17 @@
       "packs",
       "receipt"
     ],
+    "plan_issues": [],
+    "differences": {
+      "packs": {
+        "sql": null,
+        "reference": 60
+      },
+      "receipt": {
+        "sql": "one",
+        "reference": "many"
+      }
+    },
     "turns": [
       {
         "id": "m1",

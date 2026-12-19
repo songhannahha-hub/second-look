@@ -312,42 +312,73 @@ function render() {
 
 // -------------------------------------------------------------------- results
 
-function metrics(t){
-  const grid=h("div",{class:"metricGrid"});
-  const policy=h("select",{"aria-label":"Routing policy"},Object.entries(POLICY).map(([value,label])=>h("option",{value,selected:value==="outcome_aware"},label)));
-  function paint(){
-    grid.replaceChildren(...Object.entries(t.fields_correct).map(([key,fields])=>{
-      const v=t.results[key+"/"+policy.value], latency=t.latency[key];
-      const bar=(label,value,max)=>h("div",{},label+" · "+value+"/"+max,h("progress",{value,max,"aria-label":label}));
-      const usage=t.models?.[key];
-      const cost=usage?.usd!=null && v.conversations_all_correct ? "$"+(usage.usd/v.conversations_all_correct).toFixed(5) : "unknown";
-      return h("article",{},h("h2",{},READER[key]??key),
-        usage && h("small",{},usage.input_tokens+" in / "+usage.output_tokens+" out · "+v.model_errors+" scenario errors · "+cost+" per all-four success"),bar("Next action",v.correct_action,v.scenarios),
-        bar("All four right",v.conversations_all_correct,v.conversations),bar("Quantity",fields.packs,v.conversations),
-        bar("Delivery permission",fields.receipt,v.conversations),
-        h("strong",{},v.wrong_commitments+" wrong proposals / "+v.plans_proposed),
-        v.unnecessary_questions+" needless questions · "+v.missed_questions+" missed",
-        latency && h("small",{},"Reading p50 / p95 · "+latency.p50_ms+" / "+latency.p95_ms+" ms"));
+function metrics(t) {
+  const grid = h("div", { class: "metricGrid" });
+  const comparison = h("section", { class: "policy-impact", "aria-live": "polite" });
+  const policy = h("select", { "aria-label": "Routing policy" }, Object.entries(POLICY).map(
+    ([value, label]) => h("option", { value, selected: value === "outcome_aware" }, label)));
+  const bar = (label, value, max) => h("div", {}, label + " · " + value + "/" + max,
+    h("progress", { value, max, "aria-label": label }));
+
+  function paint() {
+    const oracle = t.results["answer_key/" + policy.value];
+    const count = (value, label) => h("div", {}, h("strong", {}, String(value)), label);
+    comparison.replaceChildren(
+      h("div", {}, h("h2", {}, "Routing alone"), "Using the reference interpretations"),
+      count(oracle.unnecessary_questions, "Needless questions"),
+      count(oracle.necessary_questions - oracle.missed_questions + " / " + oracle.necessary_questions, "Necessary questions asked"),
+      count(oracle.wrong_commitments, "Wrong proposals"));
+    grid.replaceChildren(...Object.entries(t.fields_correct).map(([key, fields]) => {
+      const v = t.results[key + "/" + policy.value], latency = t.latency[key];
+      const usage = t.models?.[key];
+      const cost = usage?.usd != null && v.conversations_all_correct
+        ? "$" + (usage.usd / v.conversations_all_correct).toFixed(5) : "unknown";
+      const interval = v.conversations_95ci.map(x => Math.round(100 * x) + "%").join(" – ");
+      return h("article", {}, h("h2", {}, READER[key] ?? key),
+        usage && h("small", {}, usage.input_tokens + " in / " + usage.output_tokens + " out · " +
+          v.model_errors + " scenario errors · " + cost + " per all-four success"),
+        bar("Next action", v.correct_action, v.scenarios),
+        bar("All four actions right", v.conversations_all_correct, v.conversations),
+        h("small", { class: "soft" }, "All four · 95% Wilson interval " + interval),
+        bar("Quantity", fields.packs, v.conversations),
+        bar("Delivery permission", fields.receipt, v.conversations),
+        h("strong", {}, v.wrong_commitments + " wrong proposals / " + v.plans_proposed),
+        v.unnecessary_questions + " needless questions · " + v.missed_questions + " missed",
+        latency && h("small", {}, "Reading p50 / p95 · " + latency.p50_ms + " / " + latency.p95_ms + " ms"));
     }));
   }
-  policy.onchange=paint; paint();
-  return h("section",{},h("label",{},"Routing policy  ",policy),grid);
+  policy.onchange = paint;
+  paint();
+  return h("section", {}, h("label", {}, "Routing policy  ", policy), comparison, grid);
 }
-function gallery(errors){
-  const menu=h("select",{"aria-label":"Development failure"},errors.map((x,i)=>h("option",{value:i},x.thread+" · transfer "+x.transfer+" · hold "+x.hold)));
-  const body=h("div");
-  function draw(){
-    const x=errors[menu.value];
-    const impact=PLAN[x.observed] ? "An incorrect plan could be promised if the review gate were bypassed." :
-      group[x.observed]==="Clarify" ? "The buyer gets an avoidable interruption." : "The order may be delayed or sent to the wrong reviewer.";
-    body.replaceChildren(h("p",{},h("strong",{},"Expected · "),ACTIONS[x.expected][1]),
-      h("p",{},h("strong",{},"SQL proposed · "),ACTIONS[x.observed][1]),
-      h("p",{}, "Field differences · "+(x.fields.join(", ")||"review routing")+". "+impact),
-      h("hr"),...x.turns.map(m=>h("p",{},h("strong",{},ROLE[m.role]+" · "),m.text)));
+
+function gallery(errors) {
+  const menu = h("select", { "aria-label": "Development failure" }, errors.map((x, i) =>
+    h("option", { value: i }, x.thread + " · transfer " + x.transfer + " · hold " + x.hold)));
+  const body = h("div", { "aria-live": "polite" });
+  const field = { packs: "Quantity", receipt: "Delivery", gate: "Order status" };
+  function value(name, v) {
+    if (name === "packs") return v == null ? "Unsettled" : packs(v);
+    return (name === "receipt" ? RECEIPT : GATE)[v];
   }
-  menu.onchange=draw; draw();
-  return h("section",{class:"gallery"},h("h2",{},"Failure review · development only"),
-    "Supplied SQL with outcome-aware routing. Compare the source messages with the two decisions.",menu,body);
+  function draw() {
+    const x = errors[menu.value];
+    let impact = "A different next step could delay the order or send it to the wrong reviewer.";
+    if (x.plan_issues.length) impact = "Plan check failed · " + x.plan_issues.join(", ") + ". No stock was held.";
+    else if (PLAN[x.observed]) impact = "The plan passed the stock and permission checks. The policy preferred a different route.";
+    else if (group[x.observed] === "Clarify") impact = "The buyer would receive an avoidable question.";
+    body.replaceChildren(
+      h("p", {}, h("strong", {}, "Expected · "), ACTIONS[x.expected][1]),
+      h("p", {}, h("strong", {}, "SQL proposed · "), ACTIONS[x.observed][1]),
+      ...x.fields.map(name => h("p", {}, h("strong", {}, field[name] + " · "),
+        "SQL read “" + value(name, x.differences[name].sql) + "” · Reference “" + value(name, x.differences[name].reference) + "”")),
+      h("p", { class: "impact" }, impact),
+      ...x.turns.map(m => h("p", {}, h("strong", {}, ROLE[m.role] + " · "), h("span", { lang: m.role === "signed_po" ? "en" : "vi" }, m.text))));
+  }
+  menu.onchange = draw;
+  draw();
+  return h("section", { class: "gallery" }, h("h2", {}, "Failure review · development only"),
+    "Supplied SQL with outcome-aware routing. Compare the original messages with the two decisions.", menu, body);
 }
 
 async function renderResults() {
@@ -360,14 +391,14 @@ async function renderResults() {
       [`${v.correct_action}/${v.scenarios}`, `${v.conversations_all_correct}/${v.conversations}`, v.unnecessary_questions, `${v.missed_questions} of ${v.necessary_questions}`, `${v.wrong_commitments} of ${v.plans_proposed} plans`].map((x) => h("td", { class: "num" }, String(x)))); }))));
   root.replaceChildren(...[
     h("h1", {}, "When should the system ask?"),
+    h("p", {}, `${t.conversations} synthetic test conversations × four stock conditions = ${n} scenarios. Each conversation counts once in the all-four measure. The intervals illustrate sample size under an independence assumption. They cannot account for shared templates or label quality.`),
     metrics(t),
     !t.models && h("p",{}, "Claude Haiku, Sonnet and Opus · pending independent runs. Tokens and cost per correct resolution are unmeasured."),
-    h("p", {}, `${t.conversations} test conversations, each under four stock situations. That is ${n} scenarios but only ${t.conversations} independent samples of language. Everything is synthetic, and no native speaker has checked the labels.`),
-    h("p", {}, `With every conversation read perfectly, asking whenever permission is missing sends ${r["answer_key/ask_if_missing"].unnecessary_questions} needless questions to buyers. Asking only when the answer matters sends ${oa("answer_key").unnecessary_questions}, and still asks all ${oa("answer_key").necessary_questions} that count. That saving comes from ordinary code, not from a model.`),
+    h("p", {}, `With every conversation read perfectly, asking whenever permission is missing sends ${r["answer_key/ask_if_missing"].unnecessary_questions} needless questions to buyers. Asking only when the answer matters sends ${oa("answer_key").unnecessary_questions}, and still asks all ${oa("answer_key").necessary_questions} that count. The deterministic router accounts for that difference.`),
     gallery(await api("/web/errors.json")),
     h("div", {}, h("h2", {}, "Test conversations"), table(t)),
-    t.models ? null : h("p", {}, h("strong", {}, "Claude has not been run. "), "There are no Claude numbers here because no paid request has been authorized. See the README for the command."),
-    h("div", {}, h("h2", {}, "What to distrust"), h("ul", { style: "padding-left:1.2rem;max-width:68ch" },
+
+    h("div", {}, h("h2", {}, "Limits of the comparison"), h("ul", { style: "padding-left:1.2rem;max-width:68ch" },
       h("li", {}, "The supplied SQL contains 11 phrases that match only test conversations, which raises a contamination concern."),
       h("li", {}, "Whoever wrote the new rules had read that SQL. With those phrases removed, the rules score lower. This sensitivity check cannot establish a clean score or intent."),
       h("li", {}, "The kit chose the four stock situations. How often a question is needless here says nothing about a real shop."))),

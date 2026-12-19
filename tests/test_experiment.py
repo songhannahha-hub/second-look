@@ -90,8 +90,13 @@ def test_committed_results_still_reproduce(monkeypatch, tmp_path):
         run.main()
         monkeypatch.setattr(sys, "argv", ["score", str(out)])
         score.main()
-        now, then = (json.loads((p / "scores.json").read_text())["results"] for p in (out, ROOT / "reports" / "results" / split))
-        assert now == then
+        now, then = (json.loads((p / "scores.json").read_text()) for p in (out, ROOT / "reports" / "results" / split))
+        assert now["results"] == then["results"]
+        assert now["fields_correct"] == then["fields_correct"]
+        if split == "dev":
+            from scoring.gallery import gallery
+
+            assert gallery(out) == json.loads((ROOT / "secondlook/web/errors.json").read_text())
 
 
 def test_duplicate_prediction_cannot_inflate_accuracy():

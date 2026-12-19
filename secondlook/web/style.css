@@ -201,3 +201,28 @@ input,button,select,textarea{border-color:#afc2c7;border-radius:6px}
 #translate{justify-self:start;font-size:13px}
 #translate[hidden],#jump{display:none}
 @media(max-width:860px){#jump{display:block;color:var(--pen);font-weight:600}}
+
+.policy-impact {
+  display:grid;
+  grid-template-columns: 1.5fr repeat(3,1fr);
+  align-items:center;
+  padding:1rem;
+  gap:1rem;
+  background:#123640;
+  color:#d6ebe9;
+  border-radius:8px;
+  font-size:13px;
+  margin-top:1rem;
+}
+.policy-impact h2 {color:white;margin:0 0 .15rem}
+.policy-impact strong {display:block;font-size:1.45rem;color:#8cead2}
+.gallery .impact {padding:.65rem;background:var(--pen-wash);border-left:3px solid var(--pen);margin:.65rem 0}
+.gallery p {line-height:1.8}
+.metricGrid article,.gallery,.results > * {min-width:0;overflow-wrap:anywhere}
+@media(max-width:740px){
+  .policy-impact{grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px}
+  .policy-impact div:first-child{grid-column:1/-1}
+  .policy-impact strong{font-size:1.05rem}
+  .results select{max-width:100%;font-size:13px}
+  .results{grid-template-columns:minmax(0,1fr)}
+}

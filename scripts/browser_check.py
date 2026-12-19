@@ -4,6 +4,7 @@ Optional: needs `pip install playwright` and a local Chrome. Start the app first
 (make demo), then: python scripts/browser_check.py http://127.0.0.1:8000
 """
 
+import os
 import shutil
 import sys
 from pathlib import Path
@@ -11,7 +12,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
-IMG = Path(__file__).resolve().parent.parent / "docs" / "img"
+IMG = Path(os.getenv("SECOND_LOOK_SCREENSHOTS", Path(__file__).resolve().parent.parent / "docs" / "img"))
+IMG.mkdir(parents=True, exist_ok=True)
 errors: list[str] = []
 passed = 0
 
@@ -96,10 +98,19 @@ with sync_playwright() as p:
     pg.screenshot(path=IMG / "results.png", full_page=True)
     ok("results show denominators", "/104" in pg.inner_text("#results"))
 
+    ok("uncertainty uses conversation counts", "66% – 94%" in pg.inner_text(".metricGrid"))
+    ok("a routing miss can still pass plan checks", "plan passed" in pg.inner_text(".impact"))
     pg.locator(".gallery select").select_option(index=1)
     ok("development cases switch", pg.locator(".gallery select").input_value()=="1")
     pg.get_by_label("Routing policy", exact=True).select_option("ask_if_missing")
     ok("routing comparison recomputes", "57/104" in pg.inner_text(".metricGrid"))
+    ok("router comparison isolates interpretation", "22" in pg.inner_text(".policy-impact"))
+    pg.get_by_label("Routing policy", exact=True).select_option("outcome_aware")
+    ok("outcome-aware routing keeps necessary questions", "10 / 10" in pg.inner_text(".policy-impact") and
+       pg.locator(".policy-impact strong").first.inner_text() == "0")
+    pg.set_viewport_size({"width": 320, "height": 844})
+    ok("test results fit narrow mobile", pg.evaluate("document.documentElement.scrollWidth") <= 320)
+    pg.set_viewport_size({"width": 1360, "height": 1000})
     pg.locator("#tab-desk").click()
     pg.locator("#search").fill("T02")
     pg.locator(".ticket").first.click()
