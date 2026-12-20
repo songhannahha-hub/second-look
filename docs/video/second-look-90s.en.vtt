@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.267
+The buyer wants 120 packs.
+Can we split the delivery?
+
+00:00:04.267 --> 00:00:09.033
+She says she’ll check with her warehouse.
+Should we ask her again?
+
+00:00:09.033 --> 00:00:14.667
+Hub 2 can send 50 packs to join the other 70.
+One delivery works either way.
+
+00:00:14.667 --> 00:00:21.133
+But what if the transfer’s still pending?
+Let’s check with dispatch before we ask the buyer.
+
+00:00:21.133 --> 00:00:25.033
+If the transfer falls through,
+her answer finally matters.
+
+00:00:25.033 --> 00:00:29.133
+Here’s the question in Vietnamese,
+with an English translation.
+
+00:00:29.133 --> 00:00:33.467
+Hold 20 of each color,
+and we can only make 100 packs.
+
+00:00:33.467 --> 00:00:36.667
+Even a yes leaves us 20 short.
+We’ll defer.
+
+00:00:36.667 --> 00:00:40.067
+Back at 120 packs,
+who can approve two trips?
+
+00:00:40.067 --> 00:00:43.200
+The sales rep says she agreed.
+That’s not enough.
+
+00:00:43.200 --> 00:00:46.767
+Now the buyer confirms it herself.
+Two trips will work.
+
+00:00:46.767 --> 00:00:52.100
+Click the quote. Her reply, “Yes, that’s fine,”
+links directly to the question she answered.
+
+00:00:52.100 --> 00:00:56.933
+An operator approves the split.
+70 packs first, then 50.
+
+00:00:56.933 --> 00:01:00.967
+Before we can reserve them,
+another order takes 10 packs.
+
+00:01:00.967 --> 00:01:04.967
+Second Look rechecks stock
+and rejects the stale approval.
+
+00:01:04.967 --> 00:01:09.333
+This buyer asked for one delivery,
+then changed her mind.
+
+00:01:09.333 --> 00:01:12.000
+Now she’s happy with
+two deliveries.
+
+00:01:12.000 --> 00:01:16.033
+SQL keeps the old answer.
+The rules catch her correction.
+
+00:01:16.033 --> 00:01:22.233
+In 26 synthetic conversations,
+Sonnet and Opus matched all 104 actions.
+
+00:01:22.233 --> 00:01:25.133
+Sonnet cost less than half
+as much as Opus.
+
+00:01:25.133 --> 00:01:30.000
+Routing alone cut 22 needless questions
+and kept all 10 that mattered.
