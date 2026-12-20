@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.995
+The buyer wants 120 packs.
+Should we ask again about two deliveries?
+
+00:00:03.995 --> 00:00:09.386
+She needs to check with her warehouse.
+She hasn’t agreed to two deliveries.
+
+00:00:09.386 --> 00:00:14.614
+Hub 2 can send 50 packs to join 70 at Hub 1.
+One delivery works either way.
+
+00:00:14.614 --> 00:00:21.199
+Check with dispatch first.
+Can Hub 2 get those 50 packs there in time?
+
+00:00:21.199 --> 00:00:25.069
+The transfer is blocked.
+Ask the buyer if two deliveries would work.
+
+00:00:25.069 --> 00:00:29.420
+The question is ready in Vietnamese.
+Review it in English before sending.
+
+00:00:29.420 --> 00:00:32.973
+Hold 20 of each color.
+That leaves just 100 packs for an order of 120.
+
+00:00:32.973 --> 00:00:36.631
+Even a yes leaves us 20 packs short.
+Defer the order.
+
+00:00:36.631 --> 00:00:40.280
+Restore the stock. Who can approve two trips?
+Let’s try sales.
+
+00:00:40.280 --> 00:00:43.341
+Sales claims approval.
+The buyer still needs to answer.
+
+00:00:43.341 --> 00:00:46.836
+The buyer agrees to the split.
+Two deliveries are now possible.
+
+00:00:46.836 --> 00:00:52.034
+The quote links the question to her reply.
+Here, “Ừ được em” means “Yes, that’s fine.”
+
+00:00:52.034 --> 00:00:57.146
+An operator approves the 70/50 split.
+The approval depends on current stock.
+
+00:00:57.146 --> 00:01:00.843
+Another order takes 10 packs.
+Can we still reserve 120?
+
+00:01:00.843 --> 00:01:04.886
+The app rejects the stale approval.
+The team must review the order again.
+
+00:01:04.886 --> 00:01:09.738
+A different buyer changes her mind.
+She first wanted one trip, then agreed to two.
+
+00:01:09.738 --> 00:01:12.203
+Which instruction wins?
+Compare the two readers.
+
+00:01:12.203 --> 00:01:16.131
+SQL keeps the old restriction.
+The rules follow the buyer’s correction.
+
+00:01:16.131 --> 00:01:21.320
+26 synthetic conversations, four scenarios each.
+Haiku matched 96 of 104 actions. Sonnet and Opus matched all 104.
+
+00:01:21.320 --> 00:01:25.150
+Sonnet cost less than half as much as Opus.
+Test cost was $0.185 for Sonnet and $0.392 for Opus.
+
+00:01:25.150 --> 00:01:30.000
+Routing alone cut needless questions from 22 to zero.
+It kept all 10 necessary questions.
