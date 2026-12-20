@@ -1,8 +1,14 @@
 # Validation record
 
-## Public demo build
+## Public deployment
 
-The [Render configuration](docs/DEPLOYMENT.md) targets one Free Docker service. Before publication, the local HTTPS container passed 48 Chromium checks and all 104 scenario switches across the 26 interactive examples. Two separate browser contexts confirmed hold isolation. The six recorded model reports matched the repository, with no external requests from the loaded application. The local Python suite passed 157 tests with one full-scale skip. Public verification is separate.
+Render reported a successful deployment of [4406fc8](https://github.com/songhannahha-hub/second-look/commit/4406fc841e3792808568a14cb49fe12a6168d648) to [Second Look](https://second-look-5gdy.onrender.com/). The [public browser check](https://github.com/songhannahha-hub/second-look/actions/runs/50572670019) compared the HTML, JavaScript and CSS against that revision. Chromium opened the desk in two anonymous sessions at desktop and phone widths. It confirmed the offline reader, cookie protections, independent stock holds, all four mobile scenarios and 104 scenario switches across the 26 interactive examples. The displayed application data matched all six recorded Claude reports. The interactive examples are distinct from the 26 test conversations.
+
+[Desktop](docs/img/public/desktop.png) · [Mobile](docs/img/public/mobile.png) · [Recorded results](docs/img/public/results.png)
+
+## Local demo build
+
+The [Render configuration](docs/DEPLOYMENT.md) targets one Free Docker service. Before publication, the local HTTPS container passed 48 Chromium checks and all 104 scenario switches across the 26 interactive examples. Two separate browser contexts confirmed hold isolation. The six recorded model reports matched the repository, with no external requests from the loaded application. The local Python suite passed 157 tests with one full-scale skip.
 
 ## Live Claude evaluation
 
@@ -23,4 +29,4 @@ The [Render configuration](docs/DEPLOYMENT.md) targets one Free Docker service. 
 
 [Original desk](docs/img/before.png) · [Updated desk](docs/img/ask.png) · [Mobile](docs/img/mobile.png) · [Evaluation](docs/img/results.png)
 
-Public deployment, native-speaker validation, production pilots and cross-browser certification remain open. Offline timings come from the original archive. Claude timings include request pacing.
+Native-speaker validation, production pilots and cross-browser certification remain open. Offline timings come from the original archive. Claude timings include request pacing.

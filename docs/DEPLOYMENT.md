@@ -2,6 +2,12 @@
 
 The [Render Blueprint](../render.yaml) provisions one Docker web service on the Free plan. A Python process handles the scenarios and keeps approvals in a private SQLite database per browser. The included DuckDB tables provide synthetic inventory. A static file server alone cannot run the order desk.
 
+## Published service
+
+[Open Second Look](https://second-look-5gdy.onrender.com/) · [Chromium verification](https://github.com/songhannahha-hub/second-look/actions/runs/50572670019) · [Deployed revision](https://github.com/songhannahha-hub/second-look/commit/4406fc841e3792808568a14cb49fe12a6168d648)
+
+Use the existing Render service for updates. The steps below are for a fresh deployment.
+
 ## First deployment
 
 1. Open [the Render Blueprint for Second Look](https://dashboard.render.com/blueprint/new?repo=https%3A%2F%2Fgithub.com%2Fsonghannahha-hub%2Fsecond-look). The owner signs in and connects this repository if prompted. Visitors need no account.

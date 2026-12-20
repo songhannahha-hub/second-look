@@ -1,10 +1,14 @@
 # Second Look
 
+**[Open the live demo ↗](https://second-look-5gdy.onrender.com/)** · No sign-in, installation or API key required.
+
 **When should an AI agent ask instead of act?** A buyer wants 120 mixed three-packs. She hasn't agreed to two deliveries. Before asking again, check whether her answer could change the plan.
 
-[Desktop walkthrough](docs/DEMO_SCRIPT.md) · [Mobile view](docs/img/mobile.png) · [Recorded model comparison](reports/claude-v1/README.md)
+On order **T02**, select **Pending**, then **Blocked**. Watch the next step change from checking with dispatch to asking the buyer. The desk uses offline rules and SQL. Open **Test results** for the recorded Claude evaluation. The free host may take a moment to wake up.
 
-![Order desk showing the four transfer scenarios and one consolidated delivery](docs/img/desktop.png)
+[Desktop walkthrough](docs/DEMO_SCRIPT.md) · [Mobile view](docs/img/public/mobile.png) · [Recorded model comparison](reports/claude-v1/README.md)
+
+![Order desk showing the four transfer scenarios and one consolidated delivery](docs/img/public/desktop.png)
 
 [Evaluation](docs/TECHNICAL_NOTE.md) · [Architecture](docs/DECISIONS.md) · [Learning guide](docs/LEARNING_GUIDE.md) · [Validation record](PROGRESS.md)
 

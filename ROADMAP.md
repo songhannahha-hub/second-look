@@ -7,4 +7,4 @@
 3. Compare Sonnet, Haiku and rules under the same conditions on that new set, subject to a separate spending decision. Investigate a rules-first fallback only if its escalation criteria can be evaluated independently.
 4. Interview operators using the questions in [the pilot plan](docs/PILOT.md). Keep execution and customer contact out of scope.
 
-Verify the public URL after deployment. Paid follow-ups and live operations require separate decisions.
+The [public demo](https://second-look-5gdy.onrender.com/) runs in an isolated sandbox. Paid follow-ups and live operations require separate decisions.
