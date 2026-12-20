@@ -371,7 +371,7 @@ function metrics(t) {
       const interval = v.conversations_95ci.map(x => Math.round(100 * x) + "%").join(" – ");
       return h("article", {}, h("h2", { title: key }, readerLabel(key)),
         usage && h("small", {}, usage.requests + " reads · " + svgNum.format(usage.input_tokens) + " in / " +
-          svgNum.format(usage.output_tokens) + " out · " + v.model_errors + " errors"),
+          svgNum.format(usage.output_tokens) + " out · " + (usage.requests - (usage.outcomes.ok ?? 0)) + " failed reads"),
         usage && h("small", {}, (usage.usd == null ? "Spend unknown" : "$" + usage.usd.toFixed(5) + " total") +
           " · " + cost + " per all-four success"),
         bar("Next action", v.correct_action, v.scenarios),

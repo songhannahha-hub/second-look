@@ -102,6 +102,7 @@ with sync_playwright() as p:
         card = pg.locator(f'.metricGrid article:has(h2[title="{model}"])')
         ok("saved usage matches report for " + model,
            f'{usage["requests"]} reads' in card.inner_text() and
+           f'{usage["requests"] - usage["outcomes"].get("ok", 0)} failed reads' in card.inner_text() and
            (usage["usd"] is None or f'${usage["usd"]:.5f} total' in card.inner_text()))
 
     ok("uncertainty uses conversation counts", "66% – 94%" in pg.inner_text(".metricGrid"))
