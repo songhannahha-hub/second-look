@@ -1,14 +1,16 @@
 # Second Look
 
-**[Open the live demo ↗](https://second-look-5gdy.onrender.com/)** · No sign-in, installation or API key required.
+**[▶ Watch the 90-second demo](https://cdn.jsdelivr.net/gh/songhannahha-hub/second-look@demo-video-v1/docs/video/second-look-90s.mp4)** · **[Open the live demo ↗](https://second-look-5gdy.onrender.com/)** · [Download MP4 (16.3 MB)](https://raw.githubusercontent.com/songhannahha-hub/second-look/refs/tags/demo-video-v1/docs/video/second-look-90s.mp4)
+
+[![Play the 90-second Second Look demo. One order, four decisions.](docs/img/public/watch-demo.png)](https://cdn.jsdelivr.net/gh/songhannahha-hub/second-look@demo-video-v1/docs/video/second-look-90s.mp4)
 
 **When should an AI agent ask instead of act?** A buyer wants 120 mixed three-packs. She hasn't agreed to two deliveries. Before asking again, check whether her answer could change the plan.
 
-On order **T02**, select **Pending**, then **Blocked**. Watch the next step change from checking with dispatch to asking the buyer. The desk uses offline rules and SQL. Open **Test results** for the recorded Claude evaluation. The free host may take a moment to wake up.
+The video follows one order through four stock scenarios, traces a decision to the buyer’s Vietnamese reply and shows why a stock change invalidates approval. The recording shows the offline app running in Chromium. The **Test results** tab displays the saved Claude evaluation without making live calls.
 
-[Desktop walkthrough](docs/DEMO_SCRIPT.md) · [Mobile view](docs/img/public/mobile.png) · [Recorded model comparison](reports/claude-v1/README.md)
+**Try it yourself.** No sign-in, installation or API key required. On order **T02**, select **Pending**, then **Blocked**. Watch the next step change from checking with dispatch to asking the buyer. The free host may take a moment to wake up.
 
-![Order desk showing the four transfer scenarios and one consolidated delivery](docs/img/public/desktop.png)
+[English captions (VTT)](https://github.com/songhannahha-hub/second-look/blob/demo-video-v1/docs/video/second-look-90s.en.vtt) · [Demo script](docs/DEMO_SCRIPT.md) · [Desktop view](docs/img/public/desktop.png) · [Mobile view](docs/img/public/mobile.png) · [Recorded model comparison](reports/claude-v1/README.md)
 
 [Evaluation](docs/TECHNICAL_NOTE.md) · [Architecture](docs/DECISIONS.md) · [Learning guide](docs/LEARNING_GUIDE.md) · [Validation record](PROGRESS.md)
 
