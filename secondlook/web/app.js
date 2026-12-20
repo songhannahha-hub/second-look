@@ -18,6 +18,8 @@ const packs = (n) => `${svgNum.format(n)} ${n === 1 ? "pack" : "packs"}`;
 
 async function api(path, method = "GET", body) {
   const r = await fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body && JSON.stringify(body) });
+  if (r.status === 401 || r.status === 429) throw new Error("This demo session ended. Reload the page to start again.");
+  if (r.status === 503) throw new Error("The demo is busy. Please try again shortly.");
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(data.message || "That input was not accepted. Check it and try again."), { code: data.code });
   return data;
@@ -45,10 +47,16 @@ const PLAN = { primary: (p) => `${p.hub1_packs} from hub 1, one delivery`, conso
 
 const state = { id: null, reader: "rules", view: null, before: null, session: null, lit: null, open: new Set() };
 
-function notice(text, ok = false) { $("notice").textContent = text; $("notice").className = ok ? "ok" : ""; }
+function notice(text, ok = false) {
+  $("notice").textContent = text;
+  $("notice").className = ok ? "ok" : "";
+  if (text && !ok && (!state.view || /reload|try again/i.test(text))) {
+    $("notice").append(" ", h("button", { type:"button", onclick: () => location.reload() }, "Reload"));
+  }
+}
 async function attempt(fn, success) {
   try { notice(""); await fn(); if (success) notice(success, true); }
-  catch (e) { notice(e.message); if (["STALE", "CHANGED"].includes(e.code)) await refresh(); }
+  catch (e) { if (!state.view) $("loading").hidden = true; notice(e.message); if (["STALE", "CHANGED"].includes(e.code)) await refresh(); }
 }
 
 async function refresh({ fresh = false } = {}) {
@@ -82,15 +90,16 @@ const glosses = new Map([
 ]);
 function renderChat() {
   const { thread } = state.view.decision;
-  $("card").textContent = `Order card: style ${thread.card.style}, size ${thread.card.size}. Mixed three-pack, one black, one navy, one grey.`;
+  $("card").textContent = `${thread.card.style} · Size ${thread.card.size} · Three-pack in black, navy and grey`;
   const d0 = state.view.decision, e = d0.extraction;
   $("qty").value = e.packs ?? "";
-  $("jump").textContent = ACTIONS[d0.action][1] + " ↓";
+
   $("summary").replaceChildren(h("strong", {}, e.packs == null ? "Quantity unresolved" : packs(e.packs)),
     h("span", {}, "Delivery · " + RECEIPT[e.receipt]));
   const authority = {buyer:"Buyer instruction", sales:"Staff · cannot grant permission", signed_po:"Signed PO · binding", warehouse:"Warehouse · internal",other_order:"Other order · excluded"};
   $("translate").hidden = !thread.messages.some(m=>glosses.has(m.text));
   $("translate").onclick = () => { state.english=!state.english; renderChat(); $("translate").focus(); };
+  $("translate").setAttribute("aria-pressed", String(!!state.english));
   $("translate").textContent = state.english ? "Hide English" : "Show English";
   const lit = state.lit ?? [];
   $("messages").replaceChildren(...thread.messages.map((m) => {
@@ -109,6 +118,7 @@ function renderChat() {
   $("quick").replaceChildren(...quick.map(([label, turns]) => h("button", { type: "button", onclick: () => attempt(async () => {
     for (const t of turns.filter(Boolean)) await api(`/api/cases/${state.id}/messages`, "POST", { role: t[0], text: t[1] });
     await refresh();
+    if (mobile.matches) overview.scrollIntoView({block:"start"});
   }) }, label)));
 }
 
@@ -125,7 +135,13 @@ function queue(){
   if(!rows.length) $("items").textContent="No matches. Clear search or change the filter.";
 }
 $("search").oninput=$("filter").onchange=queue;
+$("browse").onclick = () => {
+  const expanded = $("browse").getAttribute("aria-expanded") !== "true";
+  $("browse").setAttribute("aria-expanded", String(expanded));
+  if (expanded) $("search").focus();
+};
 function selectCase(id){
+  if (mobile.matches) $("browse").setAttribute("aria-expanded","false");
   state.pending=null;
   attempt(async()=>{
     if(state.visited?.has(id) || id.startsWith("new-")){state.id=id;await refresh({fresh:true});}
@@ -140,28 +156,29 @@ $("quantity").onsubmit=event=>{
 };
 function explorer(d){
   const {hub1:a,hub2:b}=d.capacity;
-  const words=["Confirmed","Unknown","Blocked","Blocked + hold 20"];
+  const words=["Confirmed","Pending","Blocked","Blocked + hold 20"];
   const labels={consolidate:"Consolidate",verify_transfer:"Check dispatch",ask_delivery:"Ask buyer",two_drops:"Two trips",primary:"One hub"};
-  return h("section",{class:"explore"},h("h2",{},"Same conversation · four conditions"),
-    h("p",{}, "Hub 1  ·  "+a+"   +   Hub 2  ·  "+b+"   =   "+packs(a+b)+" available"),
+  return h("section",{class:"explore"},h("h2",{},"One order, four scenarios"),
+    h("p",{class:"hint"},"Choose a transfer scenario to see when the buyer needs to answer."),
+    h("p",{class:"available"}, "Hub 1 · "+a+"  +  Hub 2 · "+b+"  =  "+packs(a+b)),
     h("div",{class:"rail"},state.view.alternatives.map(({action,situation,available},i)=>
-      h("button",{class:ACTIONS[action][0],"aria-pressed":String(situation.transfer===d.situation.transfer && situation.extra_hold_hub2===d.situation.extra_hold_hub2),
+      h("button",{class:ACTIONS[action][0],id:"scenario-"+i,"aria-pressed":String(situation.transfer===d.situation.transfer && situation.extra_hold_hub2===d.situation.extra_hold_hub2),
         onclick:()=>attempt(async()=>{await api("/api/cases/"+state.id+"/situation","PUT",situation);await refresh()})},
-        h("small",{},String.fromCharCode(65+i)+" / "+words[i]),h("strong",{},labels[action]??group[action]),packs(available)))),
-    h("small",{},"Two hubs can supply one delivery. Only separate arrivals need split permission."));
+        h("small",{},h("b",{},String.fromCharCode(65+i)),words[i]),h("strong",{},labels[action]??group[action]),packs(available)))),
+    h("small",{},"Both hubs can supply one delivery. Separate arrivals need permission."));
 }
 
 function controls(d) {
   const s = d.situation;
   const put = (patch) => attempt(async () => { await api(`/api/cases/${state.id}/situation`, "PUT", { ...s, ...patch }); await refresh(); });
-  const readers = [["rules", "Rules (offline)"], ["sql", "Supplied SQL (offline)"], ["claude", state.session.claude.on ? `Claude, live (${state.session.claude.requests_left} paid requests left)` : "Claude (not switched on)"]];
+  const readers = [["rules", "Rules (offline)"], ["sql", "Supplied SQL (offline)"], ["claude", state.session.claude.on ? `Claude, live (${state.session.claude.requests_left} paid requests left)` : "Claude (disabled)"]];
   return h("div", { class: "ops" },
     h("fieldset", {}, h("legend", {}, "Can hub 2 transfer stock in time?"),
       h("div", { class: "seg" }, [["confirmed", "Confirmed"], ["pending", "Not yet known"], ["closed", "No"]].map(([v, l]) =>
         h("label", {}, h("input", { type: "radio", name: "transfer", value: v, checked: s.transfer === v, onchange: () => put({ transfer: v }) }), l)))),
-    h("div", {}, h("label", { class: "lab", for: "hold" }, "Extra units of each color held at hub 2"),
+    h("div", {}, h("label", { class: "lab", for: "hold" }, "Hub 2 hold per color"),
       h("input", { id: "hold", type: "number", min: 0, max: 100000, step: 1, value: s.extra_hold_hub2, onchange: (e) => e.target.reportValidity() && put({ extra_hold_hub2: Number(e.target.value) }) })),
-    h("div", {}, h("label", { class: "lab", for: "reader" }, "Who reads the chat"),
+    h("div", {}, h("label", { class: "lab", for: "reader" }, "Reader"),
       h("select", { id: "reader", onchange: (e) => {
         const want = e.target.value, had = state.reader;
         if (want === "claude" && !confirm("Reading this conversation with Claude sends it to the API and uses one paid request. Continue?")) { e.target.value = had; return; }
@@ -188,12 +205,12 @@ function whatChanged() {
 
 function action(d) {
   const [tone, title] = ACTIONS[d.action];
-  return h("div", { class: `act ${tone}` },
+  return h("div", { class: `act ${tone}`, "aria-live": "polite", "aria-atomic": "true" },
     h("h1", {}, title), h("p", { class: "why" }, d.why), whatChanged(),
-    d.draft && h("div", { class: "draft" }, h("span", { class: "to" }, d.draft.to === "buyer" ? "Draft for the buyer. You send it." : "Draft for dispatch. The buyer does not see it."),
+    d.draft && h("div", { class: "draft" }, h("span", { class: "to" }, d.draft.to === "buyer" ? "Buyer draft · No message sent" : "Dispatch draft · No message sent"),
       h("span", { class: "vi", lang: "vi" }, d.draft.text), h("div", { class: "row" }, h("span", { class: "en" }, d.draft.gloss_en),
         h("button", { type: "button", onclick: async (e) => { try { await navigator.clipboard.writeText(d.draft.text); e.target.textContent = "Copied"; } catch { e.target.textContent = "Select the text to copy it"; } } }, "Copy"))),
-    h("p", { class: "next" }, `Who acts next: ${d.next_party}.`));
+    h("p", { class: "next" }, `Next step · ${d.next_party}.`));
 }
 
 function fork(v) {
@@ -270,7 +287,7 @@ function approval(v) {
     state.pending = { token: v.token, request: { approval_id: r.approval_id, idempotency_key: crypto.randomUUID() } };
     await refresh();
   }); } }, h("p", {}, `${PLAN[d.plan.kind](d.plan)}. Approving covers this exact conversation, transfer status and stock.`),
-    h("div", { class: "row" }, h("label", { for: "approver" }, "Your name"), h("input", { id: "approver", required: true, maxlength: 80, autocomplete: "off" }), h("button", { class: "primary" }, "Approve"), compete)));
+    h("div", { class: "row" }, h("label", { for: "approver" }, "Demo initials"), h("input", { id: "approver", placeholder: "e.g. MT", required: true, maxlength: 80, autocomplete: "off" }), h("button", { class: "primary" }, "Approve"), compete)));
 }
 
 function details(name, summary, body) {
@@ -296,10 +313,19 @@ function engineer(v) {
     h("div", {}, h("h3", {}, "Full decision"), h("pre", { tabindex: 0 }, JSON.stringify(d, null, 1)))]);
 }
 
+const mobile = matchMedia("(max-width: 860px)");
+const overview = h("div", { id: "overview", tabindex: -1 });
+function placeOverview() {
+  const target = mobile.matches ? $("mobile-review") : $("decision");
+  target.prepend(overview);
+}
+mobile.addEventListener("change", placeOverview);
 function renderWork() {
   const v = state.view, d = v.decision, focus = document.activeElement, keep = focus?.id || (focus?.name === "transfer" && "transfer");
-  $("decision").replaceChildren(...[explorer(d), action(d), controls(d), facts(d), fork(v), stock(d), approval(v), comparison(v), engineer(v)].filter(Boolean));
-  if (keep === "transfer") document.querySelector("input[name=transfer]:checked")?.focus(); else if (keep) $(keep)?.focus();
+  overview.replaceChildren(explorer(d), action(d), controls(d));
+  $("decision").replaceChildren(...[facts(d), fork(v), stock(d), approval(v), comparison(v), engineer(v)].filter(Boolean));
+  placeOverview();
+  if (keep === "transfer") document.querySelector("input[name=transfer]:checked")?.focus(); else if (keep) $(keep)?.focus({preventScroll:true});
 }
 function render() {
   const opt = [...$("example").options].some((o) => o.value === state.id);
@@ -335,7 +361,9 @@ function metrics(t) {
       count(oracle.unnecessary_questions, "Needless questions"),
       count(oracle.necessary_questions - oracle.missed_questions + " / " + oracle.necessary_questions, "Necessary questions asked"),
       count(oracle.wrong_commitments, "Wrong proposals"));
-    grid.replaceChildren(...Object.entries(t.fields_correct).map(([key, fields]) => {
+    const entries = Object.entries(t.fields_correct);
+    entries.sort(([a], [b]) => Number(!!t.models?.[b]) - Number(!!t.models?.[a]));
+    grid.replaceChildren(...entries.map(([key, fields]) => {
       const v = t.results[key + "/" + policy.value], latency = t.latency[key];
       const usage = t.models?.[key];
       const cost = usage?.usd != null && v.conversations_all_correct
@@ -343,7 +371,7 @@ function metrics(t) {
       const interval = v.conversations_95ci.map(x => Math.round(100 * x) + "%").join(" – ");
       return h("article", {}, h("h2", { title: key }, readerLabel(key)),
         usage && h("small", {}, usage.requests + " reads · " + svgNum.format(usage.input_tokens) + " in / " +
-          svgNum.format(usage.output_tokens) + " out · " + v.model_errors + " scenarios with failed reads"),
+          svgNum.format(usage.output_tokens) + " out · " + v.model_errors + " errors"),
         usage && h("small", {}, (usage.usd == null ? "Spend unknown" : "$" + usage.usd.toFixed(5) + " total") +
           " · " + cost + " per all-four success"),
         bar("Next action", v.correct_action, v.scenarios),
@@ -399,7 +427,10 @@ async function renderResults() {
     h("tbody", {}, Object.entries(d.results).map(([k, v]) => { const [rd, p] = k.split("/"); return h("tr", { class: p === "outcome_aware" ? "on" : null }, h("th", { scope: "row", title: rd }, readerLabel(rd)), h("td", {}, POLICY[p]),
       [`${v.correct_action}/${v.scenarios}`, `${v.conversations_all_correct}/${v.conversations}`, v.unnecessary_questions, `${v.missed_questions} of ${v.necessary_questions}`, `${v.wrong_commitments} of ${v.plans_proposed} plans`].map((x) => h("td", { class: "num" }, String(x)))); }))));
   root.replaceChildren(...[
-    h("h1", {}, "When should the system ask?"),
+    h("div", { class: "results-head" },
+      h("h1", {}, "When should the system ask?"),
+      t.models && h("p", {}, h("strong", {}, "Recorded Claude results"), " · No live calls. ",
+        h("a", { href:"https://github.com/songhannahha-hub/second-look/blob/main/reports/claude-v1/README.md", target:"_blank", rel:"noopener noreferrer" }, "View the experiment"))),
     h("p", {}, `${t.conversations} synthetic test conversations × four stock conditions = ${n} scenarios. Each conversation counts once in the all-four measure. The intervals illustrate sample size under an independence assumption. They cannot account for shared templates or label quality.`),
     metrics(t),
     t.models && h("p", { class: "soft" }, "Saved Claude calls only. Costs use test tokens at catalog rates. Each reading serves four situations and all three policies. Paced read times include token counting and waiting between calls. Switching policy here costs nothing."),
@@ -417,25 +448,30 @@ async function renderResults() {
       Object.keys(t.models).join(", "))].filter(Boolean));
 }
 function show(which) {
-  const res = which === "results"; $("desk").hidden = res; $("results").hidden = !res;
+  const res = which === "results"; $("desk").hidden = res || !state.view; $("results").hidden = !res;
   $("tab-desk").setAttribute("aria-pressed", String(!res)); $("tab-results").setAttribute("aria-pressed", String(res));
-  if (res) attempt(renderResults);
+  if (res && !$("results").childElementCount) attempt(renderResults);
+  window.scrollTo(0,0);
 }
 
 // ---------------------------------------------------------------------- start
 
 $("tab-desk").onclick = () => show("desk"); $("tab-results").onclick = () => show("results");
 $("example").onchange = e => selectCase(e.target.value);
-$("compose").onsubmit = (e) => { e.preventDefault(); attempt(async () => { await api(`/api/cases/${state.id}/messages`, "POST", { role: $("role").value, text: $("text").value }); $("text").value = ""; await refresh(); }); };
+$("compose").onsubmit = (e) => { e.preventDefault(); attempt(async () => { await api(`/api/cases/${state.id}/messages`, "POST", { role: $("role").value, text: $("text").value }); $("text").value = ""; await refresh(); if (mobile.matches) overview.scrollIntoView({block:"start"}); }); };
 $("new-open").onclick = () => { $("new-form").hidden = false; $("new-text").focus(); };
 $("new-cancel").onclick = () => { $("new-form").hidden = true; $("new-open").focus(); };
 $("new-form").onsubmit = (e) => { e.preventDefault(); attempt(async () => { await open({ card: { style: $("new-style").value, size: $("new-size").value }, text: $("new-text").value }); $("new-form").hidden = true; $("new-text").value = ""; }); };
 
 attempt(async () => {
-  state.session = await api("/api/session");
+  const {session, view} = await api("/api/start", "POST");
+  state.session = session;
+  state.id = view.case_id;
+  state.view = view;
+  $("mode").textContent = session.claude.on ? "Live reader enabled" : "Offline demo";
+  $("browse").textContent = "Browse " + session.examples.length + " cases";
+  $("loading").hidden = true;
   $("example").replaceChildren(...state.session.examples.map((x) => h("option", { value: x.id }, `${x.id}: ${x.first.slice(0, 46)}${x.first.length > 46 ? "…" : ""}`)));
-  await open({ example: "T02" });
-  const rows=await api("/api/queue");
-  for(const x of state.session.examples) x.action=rows.find(r=>r.id===x.id).action;
-  queue();
+  $("desk").hidden = !$("results").hidden;
+  render();
 });

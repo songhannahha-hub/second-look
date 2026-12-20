@@ -1,17 +1,31 @@
-# Offline demonstration container
+# Deploy the public portfolio demo
 
-The service requires Python, local DuckDB files and transactional state. Static hosting alone cannot serve this implementation. A single always-on managed container behind HTTPS avoids wake-up delays. A scale-to-zero instance costs less at low traffic but loses in-memory sessions and may make the first visitor wait. Check provider limits and rates before selecting a plan. No host is provisioned.
+The [Render Blueprint](../render.yaml) provisions one Docker web service on the Free plan. A Python process handles the scenarios and keeps approvals in a private SQLite database per browser. The included DuckDB tables provide synthetic inventory. A static file server alone cannot run the order desk.
 
-Build locally with BuildKit. If a corporate proxy signs outbound connections, mount the verified system trust bundle during the build with the optional secret shown below. Never disable TLS checks.
+## First deployment
+
+1. Open [the Render Blueprint for Second Look](https://dashboard.render.com/blueprint/new?repo=https%3A%2F%2Fgithub.com%2Fsonghannahha-hub%2Fsecond-look). The owner signs in and connects this repository if prompted. Visitors need no account.
+2. Select `main` and `render.yaml`. Check the proposed resources. Apply only if Render shows one **Free** web service and no charges. Do not add a payment method, paid disk, database, API key or shared environment group. The server reads the exact `RENDER_EXTERNAL_HOSTNAME` that Render supplies. The service listens on port 8080. The health check is `/health`.
+3. Wait for Live. Use the assigned public HTTPS address, which can include a generated suffix. Free instances can sleep after inactivity. The first visit after sleep can take longer and a restart clears temporary sessions.
+4. Run [Verify public demo](https://github.com/songhannahha-hub/second-look/actions/workflows/demo.yml) on `main` with the public URL. Confirm anonymous access in two clean Chromium contexts, the served asset hashes, all 104 switches across the 26 interactive cases, all six saved reports and session isolation. The workflow saves desktop, mobile and results screenshots. It does not call a model or publish a service.
+5. Link the verified address from the README. For future releases, deploy a green revision manually and repeat the browser check. Automatic application deploys are off. Review Blueprint changes separately. Roll back to the last verified release if checks fail.
+
+## Public boundaries
+
+The image runs as a non-root user. Its allowlist excludes the live Claude module, Anthropic SDK, credentials, held-out conversations, reference answers, raw model outputs and developer files. The results tab reads the verified aggregate reports. Offline rules and SQL power the interactive cases. Visitors cannot message customers or change inventory outside the sandbox.
+
+Only immutable stock query rows are shared. A secure, HTTP-only, same-site cookie identifies one browser's private session. Tabs in the same browser share that session. Foreign writes are refused. The server accepts at most 32 KiB per write, six concurrent API requests per session, 600 API requests per session and 24 active sessions per worker. Sessions expire after 30 minutes. Use one worker and one instance. These limits are safeguards for a portfolio demo. Use only fictional input.
+
+## Local verification
+
+Build with BuildKit. If the network signs connections with a managed CA, add `--secret id=ca,src=/etc/ssl/certs/ca-certificates.crt` to the build. Use a trusted local TLS proxy that preserves Host and Origin for browser checks.
 
 ```sh
-docker build -t second-look:offline .
-# With a managed CA on Debian or Ubuntu
-docker build --secret id=ca,src=/etc/ssl/certs/ca-certificates.crt -t second-look:offline .
+docker build -t second-look:portfolio .
+docker run --rm --read-only --tmpfs /tmp -p 127.0.0.1:8146:8080 \
+  -e DEMO_HOST=localhost second-look:portfolio
+# With https://localhost forwarding to 127.0.0.1:8146
+python scripts/check_demo.py https://localhost
 ```
 
-After separate publication approval, configure one replica and one worker, internal port 8080, health path /health and DEMO_HOST set to the exact external hostname without a scheme or port. Terminate TLS upstream and preserve Host and Origin. Do not inject provider credentials. Disable outbound traffic. No login is required.
-
-The non-root image copies an allowlisted subset of the checkout. It excludes answer keys, held-out conversations, traces and databases. The app disables the paid reader regardless of environment. Secure, HttpOnly, same-site cookies select an isolated in-memory database for each browser. Tabs in that browser share the same sandbox. The service rejects foreign writes and expires sessions after 30 minutes. Capacity is 24 sessions per process and 600 requests per session. Restarts discard everything. These are demo limits, not capacity measurements.
-
-Before going live, configure request-size and rate limits at the edge, disable body logging, check memory under load, review image dependencies and confirm secure cookies in two separate browsers. In A, approve and hold stock. Check B's capacity is unchanged. Exercise all four conditions in B. Verify the Claude option stays disabled, test expiry and restart, and verify held-out files return no data. Keep the last tested image digest for rollback. No external orders or customer data belong here.
+For an ordinary offline development session use `make demo`. The public configuration deliberately requires HTTPS for its session cookie.

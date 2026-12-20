@@ -3,27 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Second Look: order desk</title>
+<title>Second Look · Order decision lab</title>
+<meta name="description" content="Explore how the same Vietnamese order leads to four different decisions. Try offline scenarios and compare recorded Claude results.">
+<meta name="theme-color" content="#102c36">
+<link rel="preload" href="/web/fonts/be-vietnam-pro-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/web/fonts/be-vietnam-pro-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/web/style.css">
 <link rel="icon" href="data:,">
 </head>
 <body>
-<a class="skip" href="#decision">Skip to the decision</a>
+<a class="skip" href="#overview">Skip to the decision</a>
 <header class="bar">
   <strong class="name"><svg aria-hidden="true" viewBox="0 0 32 26" width="32" height="26"><g fill="none" stroke-width="3"><circle cx="11" cy="13" r="9" stroke="#65dfcb"/><circle cx="21" cy="13" r="9" stroke="white"/></g></svg>Second Look</strong>
-  <span class="sandbox">Sandbox · Synthetic orders · No messages sent</span>
+  <span class="sandbox"><b id="mode">Offline demo</b> Synthetic orders · Nothing sent</span>
   <nav aria-label="Views">
     <button type="button" id="tab-desk" aria-pressed="true">Order desk</button>
     <button type="button" id="tab-results" aria-pressed="false">Test results</button>
   </nav>
 </header>
 <div id="notice" role="status" aria-live="polite"></div>
-<main id="desk" class="desk">
+<div id="loading" role="status">Opening the order desk…</div>
+<noscript>Enable JavaScript to explore the order desk.</noscript>
+<main id="desk" class="desk" hidden>
+  <button id="browse" aria-controls="queue" aria-expanded="false" type="button">Browse cases</button>
   <aside id="queue" aria-label="Investigations">
     <h2>Investigations</h2>
     <input id="search" type="search" aria-label="Search investigations" placeholder="Search order or text">
     <select id="filter" aria-label="Filter by decision"><option value="">All decisions</option></select>
-    <p class="soft">Active decision · Others at default</p>
+    <p class="soft">Current case updates as you work.</p>
     <div id="items"></div>
   </aside>
   <section class="chat" aria-label="Conversation">
@@ -37,13 +44,13 @@
         <label>Style <input id="new-style" value="LB-0023" pattern="LB-\d{4}" required></label>
         <label>Size <select id="new-size"><option>M</option><option selected>L</option><option>XL</option><option>XXL</option><option>3XL</option></select></label>
       </div>
-      <label>Buyer's first message <textarea id="new-text" rows="2" required></textarea></label>
+      <label>First buyer message · Use fictional details <textarea id="new-text" rows="2" required></textarea></label>
       <div class="row"><button class="primary">Start</button><button type="button" id="new-cancel" class="quiet">Cancel</button></div>
     </form>
-    <a id="jump" href="#decision"></a>
     <div id="card" class="card"></div>
     <div id="summary"></div>
-    <button type="button" class="quiet" hidden id="translate">Show English</button>
+    <div id="mobile-review"></div>
+    <div class="thread-title"><h2>Order messages</h2><button type="button" hidden id="translate">Show English</button></div>
     <ol id="messages" class="messages"></ol>
     <form id="quantity" class="row">
       <label>Revise packs <input id="qty" type="number" required min="1" max="9999"></label>
@@ -59,7 +66,7 @@
           <option value="warehouse">Warehouse</option><option value="other_order">Another order</option>
         </select>
         <label class="sr" for="text">Message</label>
-        <input id="text" autocomplete="off" maxlength="2000" placeholder="Add a message and see what changes" required>
+        <input id="text" autocomplete="off" maxlength="2000" placeholder="Type a reply" required>
         <button>Add</button>
       </div>
     </form>

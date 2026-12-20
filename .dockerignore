@@ -1,5 +1,5 @@
 **
-!requirements-app.txt
+!requirements-demo.txt
 !secondlook/
 !secondlook/**
 **/__pycache__/
@@ -8,3 +8,7 @@
 !mini/*.parquet
 !conversation_baseline.sql
 !reports/results/**
+secondlook/extract/claude.py
+secondlook/cli.py
+secondlook/__main__.py
+secondlook/spend.py

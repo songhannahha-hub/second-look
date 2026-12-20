@@ -9,7 +9,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 URL = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000"
 IMG = Path(os.getenv("SECOND_LOOK_SCREENSHOTS", Path(__file__).resolve().parent.parent / "docs" / "img"))
@@ -35,14 +35,14 @@ with sync_playwright() as p:
 
     def title(text: str) -> bool:
         try:
-            pg.wait_for_function("t => document.querySelector('.act h1')?.textContent.includes(t)", arg=text, timeout=5000)
+            expect(pg.locator(".act h1")).to_contain_text(text)
             return True
         except Exception:
             print("      saw:", pg.inner_text(".act h1"), "| notice:", pg.inner_text("#notice"))
             return False
 
     def note(text: str) -> bool:
-        pg.wait_for_function("t => document.querySelector('#notice').textContent.includes(t)", arg=text, timeout=5000)
+        expect(pg.locator("#notice")).to_contain_text(text)
         return True
 
     def transfer(v: str) -> None:
@@ -62,7 +62,7 @@ with sync_playwright() as p:
     ok("says what changed", "from 0 to 20" in pg.inner_text(".was"))
     pg.fill("#hold", "-5"); pg.press("#hold", "Tab"); pg.wait_for_timeout(300); ok("a negative hold is refused", title("Don't promise"))  # noqa: E702
     pg.fill("#hold", "0"); pg.press("#hold", "Tab"); title("Ask the buyer about two")  # noqa: E702
-    pg.get_by_role("button", name="Sales claims approval").click(); pg.wait_for_function("document.querySelectorAll('.msg').length === 5")  # noqa: E702
+    pg.get_by_role("button", name="Sales claims approval").click(); expect(pg.locator(".msg")).to_have_count(5)  # noqa: E702
     ok("a sales claim grants nothing", title("Ask the buyer about two"))
     pg.get_by_role("button", name="Buyer agrees to two trips").click(); ok("a yes to the question allows two trips", title("Deliver in two trips"))  # noqa: E702
     pg.fill("#approver", "Mai"); pg.get_by_role("button", name="Approve", exact=True).click()  # noqa: E702
@@ -120,7 +120,7 @@ with sync_playwright() as p:
     pg.locator("#tab-desk").click()
     pg.locator("#search").fill("T02")
     pg.locator(".ticket").first.click()
-    pg.wait_for_function("document.querySelector('#example').value==='T02'")
+    expect(pg.locator("#example")).to_have_value("T02")
     pg.locator("#search").fill("")
     pg.select_option("#filter","Clarify")
     ok("decision filter", pg.locator(".ticket span").count()>0 and set(pg.locator(".ticket span").all_text_contents())=={"Clarify"})
@@ -145,7 +145,7 @@ with sync_playwright() as p:
     k = b.new_page(viewport={"width": 1360, "height": 900}); k.goto(URL); k.wait_for_selector(".act h1")  # noqa: E702
     k.keyboard.press("Tab"); ok("first Tab reaches the skip link", k.evaluate("document.activeElement.className") == "skip")  # noqa: E702
     k.locator("input[name=transfer]:checked").focus(); k.keyboard.press("ArrowRight")  # noqa: E702
-    k.wait_for_function("document.querySelector('.act h1').textContent.includes('dispatch')")
+    expect(k.locator(".act h1")).to_contain_text("dispatch")
     ok("arrow keys change the transfer and keep focus", k.evaluate("document.activeElement.value") == "pending")
     for w in (1440, 1280, 1024, 390, 320):
         m = b.new_page(viewport={"width": w, "height": 844}); m.goto(URL); m.wait_for_selector(".act h1")  # noqa: E702

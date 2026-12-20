@@ -2,9 +2,11 @@
 
 **When should an AI agent ask instead of act?** A buyer wants 120 mixed three-packs. She hasn't agreed to two deliveries. Before asking again, check whether her answer could change the plan.
 
-![Order investigation showing a Vietnamese conversation, two warehouses and a question for the buyer](docs/img/ask.png)
+[Desktop walkthrough](docs/DEMO_SCRIPT.md) · [Mobile view](docs/img/mobile.png) · [Recorded model comparison](reports/claude-v1/README.md)
 
-[90-second walkthrough](docs/DEMO_SCRIPT.md) · [Live Claude results](reports/claude-v1/README.md) · [Evaluation](docs/TECHNICAL_NOTE.md) · [Architecture](docs/DECISIONS.md) · [Learning guide](docs/LEARNING_GUIDE.md) · [Validation record](PROGRESS.md)
+![Order desk showing the four transfer scenarios and one consolidated delivery](docs/img/desktop.png)
+
+[Evaluation](docs/TECHNICAL_NOTE.md) · [Architecture](docs/DECISIONS.md) · [Learning guide](docs/LEARNING_GUIDE.md) · [Validation record](PROGRESS.md)
 
 ## Try it offline
 

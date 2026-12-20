@@ -57,8 +57,10 @@ class Competing(Record):
     idempotency_key: str = Field(min_length=1, max_length=80)
 
 
-def create_app(db: str | Path | None = None, scale: Scale | None = None, claude_http: Any = None, *, demo_host: str | None = None) -> FastAPI:
-    app = FastAPI(title="Second Look", version=__version__, docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json")
+def create_app(db: str | Path | None = None, scale: Scale | None = None, claude_http: Any = None, *,
+               demo_host: str | None = None, inventory: Inventory | None = None) -> FastAPI:
+    app = FastAPI(title="Second Look", version=__version__, docs_url=None if demo_host else "/api/docs",
+                  redoc_url=None, openapi_url=None if demo_host else "/api/openapi.json")
     # Local tool: refuse other host names so a web page cannot reach it by DNS tricks.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=[demo_host] if demo_host else ["127.0.0.1", "localhost", "testserver"])
 
@@ -71,7 +73,7 @@ def create_app(db: str | Path | None = None, scale: Scale | None = None, claude_
                                  trace_dir=ROOT / ".local" / "traces", http_client=claude_http)  # fmt: skip
         readers["claude"] = claude
 
-    box = Sandbox(db or ROOT / ".local" / "sandbox.sqlite", Inventory(scale or os.environ.get("SECOND_LOOK_SCALE", "mini")), readers)  # type: ignore[arg-type]
+    box = Sandbox(db or ROOT / ".local" / "sandbox.sqlite", inventory or Inventory(scale or os.environ.get("SECOND_LOOK_SCALE", "mini")), readers)  # type: ignore[arg-type]
     app.state.box = box
 
     @app.exception_handler(Refused)
@@ -139,6 +141,16 @@ def create_app(db: str | Path | None = None, scale: Scale | None = None, claude_
             "token": approval_token(d), "hold": box.active_hold(case_id), "other_holds": box.other_holds(thread.card, case_id),
             "alternatives": alternatives, "compare": compare, "answers": _answers(d), "events": box.events(case_id)[-30:],
         }  # fmt: skip
+
+    @app.post("/api/start")
+    def start() -> dict:
+        """Open the default case and load the desk in a single round trip."""
+        open_case(NewCase(example="T02"))
+        data = session()
+        actions = {r["id"]: r["action"] for r in queue()}
+        for row in data["examples"]:
+            row["action"] = actions[row["id"]]
+        return {"session": data, "view": view("T02")}
 
     @app.post("/api/cases/{case_id}/messages")
     def add(case_id: str, body: NewMessage) -> dict[str, bool]:

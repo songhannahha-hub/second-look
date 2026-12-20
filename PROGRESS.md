@@ -1,5 +1,9 @@
 # Validation record
 
+## Public demo build
+
+The [Render configuration](docs/DEPLOYMENT.md) targets one Free Docker service. Before publication, the local HTTPS container passed 48 Chromium checks and all 104 scenario switches across the 26 interactive examples. Two separate browser contexts confirmed hold isolation. The six recorded model reports matched the repository, with no external requests from the loaded application. The local Python suite passed 157 tests with one full-scale skip. Public verification is separate.
+
 ## Live Claude evaluation
 
 [One GitHub Actions run](https://github.com/songhannahha-hub/second-look/actions/runs/50463075978) completed 150 requests in order, with no failed responses. [The six manifests and aggregate reports](reports/claude-v1/README.md) reconcile to $1.1291692 in token usage at published rates. The dashboard passed 48 Chromium checks with these reports, including request counts and prices for all three models.

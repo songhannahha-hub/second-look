@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: second-look
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeployTrigger: "off"
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8080"
