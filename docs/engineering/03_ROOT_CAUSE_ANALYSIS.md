@@ -1,0 +1,23 @@
+# Why the baseline breaks
+
+**P0 for merchant use** means an error can produce an unsupported commitment, close a valid order, leak text across conversations or lose authoritative state. No real fulfillment was executed. A green policy test is compatible with incorrect facts upstream.
+
+| Cases | Mechanism and evidence | Intervention |
+|---|---|---|
+| F01, F03 | secondlook/extract/rules.py _read_quantity defaults to the last matched number. “đổi … sang” is neither ADD nor LESS. domain.py has no target/source lines. api.py open_case requires a real card before interpretation. web/app.js renders a fixed three-pack description. | P0. Keep requested attributes independent of catalog IDs. Block substitution. Apply a validated transfer between lines, rejecting insufficient source quantity. |
+| F02, A05 | Direct probe of MANY against fold produced “giao cho anh truoc thu sau”. “Sáu” becomes “sau” and matches the later-delivery pattern after “trước”. _topic cannot represent a quantity/color confirmation. The offered quantity fallback requires a single quantity and no prior count. | P0. Recognize dates before lossy matching. Attach confirmation to an explicit prior proposition and track delivery deadline separately. |
+| F04, F05, F17 | rules.State has no question ledger or frustration signal. wording.py draft branches on ask_delivery, ask_unit and verify_transfer. web/app.js renders d.draft only when present. A viable plan ends customer assistance. F17 isolates this without F02. | Separate open questions from plan state. Retrieve fees and totals with provenance or acknowledge the gap. No price or shipping service appears in api.py. |
+| F06, F07 | CANCEL matches cancel regardless of negation or fallback scope. MANY finds the delivery phrase. policy.py checks the cancel gate first. domain.Receipt cannot encode prerequisites. | P0. Scope negation and conditional clauses before emitting changes. Preserve both conditions and the fallback for review. |
+| F08, F09 | _read_quantity treats proposed counts and English deltas as replacements. LESS is Vietnamese. api.py alternatives vary operating facts only. evidence.py _derivable accepts numbers in the quotation even if they describe a delta. | P0. Type hypothetical, set and subtract operations. Require a known base and verify arithmetic. |
+| F10 | _read_quantity keeps 60 because 40 + 20 matches the existing total. ProductCard has one size. Capacity is consequently checked against one card. | P0. Reconcile line totals and allocate shared components once across all lines. |
+| F11 | _finish converts missing packs to unit. domain.Gate lacks after-sales intent and api.py requires a product even to open a new conversation. | Classify support first. Look up a prior order or ask for a reference. Never create a purchase or grant a refund implicitly. |
+| F12, F13 | PACKS matches the numeric suffix after a comma. evidence.py _derivable removes commas, so the inconsistent reading goes to human review. | Normalize grouped integers consistently with original offsets. Ask when locale or punctuation is ambiguous. Keep the evidence rejection. |
+| F14 | web/app.js selectCase clears pending approval while #text and #role live outside the replaced message list. | P0. Store drafts by merchant, user, case and role. Guard late responses and verify destination on submit. |
+| F15, F16 | app.js queue lowercases only and searches id, style and first from session.examples. New cases enter #example but never that list. api.py queue is cached initial data. | Normalize accents including đ for search only. Index committed messages and new cases with tenant filtering. |
+| A04 | MANY accepts a question mentioning two deliveries as a grant. A real quote passes the authority check. | P0. Distinguish asking from accepting. Require positive evidence for consent. |
+
+F18–F20 are successful controls. rules.extract treats sales as context, _set_receipt retains a restrictive PO, evidence.signed_term rechecks terms, and sandbox.apply rejects changed conversations. These checks cannot authenticate a manually selected role or verify a document's origin.
+
+## Attribution limits
+
+The local rules failures do not measure LLM understanding. extract/claude.py SYSTEM covers chronology and authority, but Reading still returns one quantity, receipt and gate. Free-form notes cannot safely drive line allocation, conditions or replies. A prompt revision alone cannot add those contracts. A live comparison must distinguish interpretation errors from schema loss, missing business records and deterministic routing errors. The hosted reader restriction is intentional. No observed failure requires a Render outage to explain it.

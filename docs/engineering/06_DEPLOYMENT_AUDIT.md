@@ -1,0 +1,22 @@
+# Deployment audit
+
+**Keep the public deployment as a disposable demo.** Read-only requests to https://second-look-5gdy.onrender.com/ returned HTTP 200 for /health (ready), /, /web/app.js and /web/style.css. The three frontend bodies matched 70a1ab4 byte for byte. docs/DEPLOYMENT.md identifies 4406fc8 as deployed. The Git diff from there to this checkout contains only documentation and images. These checks cannot attest to the running backend revision, environment variables, live availability over time or actual platform settings. No remote session writes, deployment or model calls were made.
+
+| Evidence | Current behavior | Operational implication |
+|---|---|---|
+| render.yaml and Dockerfile | Free Docker service, main, auto-deploy off, health path /health. Python 3.12 slim, requirements-demo.txt, non-root UID, one Uvicorn worker on fixed 8080. PORT matches the blueprint. Only selected examples, inventory, SQL and results are copied alongside secondlook. | Keep one worker while sessions are in-process. A port override alone will not change the command. Pin image digest for reproducibility. |
+| secondlook/hosted.py factory and Demo | DEMO_HOST or RENDER_EXTERNAL_HOSTNAME, exact host and HTTPS origin checks for writes, CSP, frame denial, secure HttpOnly strict cookie. /health responds before session creation. 32 KiB write limit. | Preserve origin and request limits. Add readiness for inventory and migration state before operating a merchant system. A cookie is not a merchant identity. |
+| hosted.py serve | 256 session slots, 24 active databases, 6 simultaneous requests and 600 requests per session. Uninitialized sessions expire after 90 seconds, initialized ones after 1,800 seconds from creation. SQLite in memory per browser, shared read-only inventory. | Restart or expiry loses edits, approvals and holds. Separate visitors cannot coordinate stock. Replicas would split sessions. Avoid real orders. |
+| web/app.js api and attempt | 401 and 429 offer reload, 503 reports busy. Reload posts /api/start. | A temporary concurrency limit can resemble expiry. Separate retry guidance, retain unsent drafts securely and reconcile completed writes before retries. |
+| api.py create_app and Dockerfile | SECOND_LOOK_LIVE=0 and demo_host prevents Claude registration even with a key. Recorded results remain visible. | Correct for the demo. Adding a key alone would not enable hosted AI. Never put provider credentials in frontend code. |
+| .github/workflows/tests.yml | Push and PR checks on Python 3.12 and 3.13, Chromium on 3.12. | Preserve matrix. Add isolated regression job with pinned browser dependencies. |
+| .github/workflows/demo.yml and scripts/check_demo.py | Manual main-only browser verification uses anonymous sessions. | Keep separate from offline tests. This audit exercised local interactions and public static GETs only. |
+| .github/workflows/claude.yml | Guarded manual main run or special evaluation tag can invoke paid generation and publish aggregate changes to main. | Keep protected approval and spending controls. Review write permissions and prefer a separately reviewed results change before another campaign. |
+
+## Dependencies and controls
+
+No secrets were needed or inspected. Live authorization and credentials are unverified. For future local inference api.py requires SECOND_LOOK_LIVE and ANTHROPIC_API_KEY. extract/claude.py also checks SECOND_LOOK_CONFIRMED_PRICES against the selected model for ledger-backed calls. Verify provider availability and current pricing independently. The default application request limit is five. The client disables SDK retries, sets a 60-second timeout and records local traces. spend.py reserves against an $8 local ledger. This is a local safeguard, not a shared billing limit. Protect .local, restrict retention and avoid copying real conversation traces into artifacts.
+
+Before a merchant trial, provision authentication and tenant isolation, durable storage with tested restores, authoritative catalog/price/availability/fulfillment and returns adapters, trace redaction, monitoring, secret rotation and a kill switch. None is established by the demo configuration. Test restore, expiry, duplicate delivery and dependency outage in staging. Keep external sends, payments and reservations disabled pending separate authorization.
+
+The .dockerignore allowlist also excludes the local CLI, live Claude adapter and spend module from the build context. Hosted AI would require an explicit packaging and security change in addition to a new reader policy.
