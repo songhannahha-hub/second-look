@@ -4,6 +4,8 @@ import re
 from collections import Counter
 from typing import Literal
 
+from pydantic import Field
+
 from .changes import require
 from .commands import Command
 from .engine import transition
@@ -26,11 +28,17 @@ class Number(Model):
     ]
 
 
+class Spoken(Model):
+    quote: str
+    role: Literal["operation", "total"]
+
+
 class Proposal(Model):
     expected: Amount
     chat: Text
     reading: Reading
     numbers: list[Number]
+    spoken: list[Spoken] = Field(default_factory=list)
 
 
 class Preview(Model):
@@ -62,6 +70,41 @@ def validate(w: Workspace, p: Proposal) -> Preview:
     expected = Counter(
         ("operation", op.quantity) for op in r.operations if op.quantity is not None
     )
+    expected.update(("operation", op.factor) for op in r.operations if op.factor)
+    import unicodedata
+
+    words = {
+        "đôi": 2,
+        "double": 2,
+        "twice": 2,
+        "triple": 3,
+        "chục": 10,
+        "tá": 12,
+        "nửa chục": 5,
+        "trăm rưỡi": 150,
+    }
+    digits = ["không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín"]
+    for i, word in enumerate(digits):
+        words[word] = i
+        for tens in range(1, 10):
+            prefix = "mười" if tens == 1 else digits[tens] + " mươi"
+            words[prefix] = 10 * tens
+            if i:
+                words[
+                    prefix
+                    + " "
+                    + ("lăm" if i == 5 else "mốt" if i == 1 and tens > 1 else word)
+                ] = 10 * tens + i
+    text = unicodedata.normalize("NFC", r.evidence.quote.casefold())
+    occupied = set()
+    for ref in p.spoken:
+        word = unicodedata.normalize("NFC", ref.quote.casefold())
+        hits = list(re.finditer(r"(?<!\w)" + re.escape(word) + r"(?!\w)", text))
+        require(word in words and len(hits) == 1, "Clarify written numeral")
+        positions = set(range(*hits[0].span()))
+        require(not positions & occupied, "Repeated numeral")
+        occupied.update(positions)
+        values[ref.role, words[word]] += 1
     if r.total is not None:
         expected["total", r.total] += 1
     require(values == expected, "Clarify unsupported quantity or written numeral")

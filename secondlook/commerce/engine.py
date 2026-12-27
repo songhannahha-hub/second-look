@@ -81,6 +81,11 @@ def interpret(c, a, v):
             order.area = x.area
         if x.operations or x.area:
             revise(c, v, order, "customer", evidence=x.evidence)
+        # Replace soft timing preferences only. Binding requirements survive.
+        if any(t.kind in ("after", "by", "before") for t in x.conditions):
+            c.preferences = [
+                p for p in c.preferences if p.topic not in ("delivery_date", "timing")
+            ]
         c.conditions.extend(x.conditions)
         if x.permission:
             if x.permission.split and c.po and c.po.single:
@@ -179,7 +184,7 @@ def view(w, c):
                     if offer
                     and accepted(c)
                     and term.kind in violations(c, offer.plan)
-                    and term.kind in ("by", "before", "single")
+                    and term.kind in ("by", "before", "after", "single")
                     else "unmet"
                     if term.kind in violations(c, offer.plan if offer else r.options[0])
                     else "supported"

@@ -144,11 +144,24 @@ class Line(RequestedProduct):
 
 
 class Operation(Model):
-    kind: Literal["add", "remove", "set", "increase", "decrease", "move", "attributes"]
+    kind: Literal[
+        "add",
+        "remove",
+        "set",
+        "increase",
+        "decrease",
+        "move",
+        "attributes",
+        "scale",
+        "each_add",
+        "each_subtract",
+        "per_group",
+    ]
     ids: list[Text]
     quantity: Qty | None = None
     attributes: RequestedProduct = Field(default_factory=RequestedProduct)
     target: Text | None = None
+    factor: Qty | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class Change(Model):
@@ -157,12 +170,12 @@ class Change(Model):
 
 
 class Condition(Model):
-    kind: Literal["before", "by", "free_shipping", "no_extra_fee", "single"]
+    kind: Literal["before", "by", "after", "free_shipping", "no_extra_fee", "single"]
     day: date | None = None
 
     @model_validator(mode="after")
     def dated(self):
-        if (self.kind in ("before", "by")) != (self.day is not None):
+        if (self.kind in ("before", "by", "after")) != (self.day is not None):
             raise ValueError("Date required only for deadlines")
         return self
 

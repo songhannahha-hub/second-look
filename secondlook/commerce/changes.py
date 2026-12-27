@@ -16,6 +16,31 @@ def apply(order: Order, change: Change) -> Order:
     require(len(rows) == len(order.lines), "Duplicate lines")
     for op in change.operations:
         k, q, ids = op.kind, op.quantity, op.ids
+        require(
+            (op.factor is not None) == (k == "per_group"),
+            "Specify a factor only for per_group",
+        )
+        if k in ("scale", "each_add", "each_subtract", "per_group"):
+            require(
+                q and ids and len(set(ids)) == len(ids) and all(i in rows for i in ids),
+                "Clarify quantity and targets",
+            )
+            require(
+                not op.target and not op.attributes.model_dump(exclude_none=True),
+                "Separate quantity and attribute changes",
+            )
+            require(len({rows[i].unit for i in ids}) == 1, "Inconsistent units")
+            for i in ids:
+                old = rows[i].quantity
+                value = {
+                    "scale": old * q,
+                    "each_add": old + q,
+                    "each_subtract": old - q,
+                    "per_group": q * (op.factor or 1),
+                }[k]
+                require(0 < value <= 100000, "Clarify derived quantity")
+                rows[i].quantity = value
+            continue
         attrs = op.attributes.model_dump(exclude_none=True)
         require(
             len(ids) == len(set(ids)) and (len(ids) == 1 or k == "attributes" and ids),

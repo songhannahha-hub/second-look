@@ -28,6 +28,7 @@ def violations(c, plan):
             and c.grant == "none"
             and fee
         )
+        or (x.kind == "after" and plan.drops[0].day <= x.day)
         or (x.kind == "before" and plan.drops[-1].day >= x.day)
         or (x.kind == "by" and plan.drops[-1].day > x.day)
     ]

@@ -1,0 +1,14 @@
+[
+ ["P01","Anh lấy gấp đôi số bộ đen, còn trắng giữ nguyên",[14,8]],
+ ["P02","Cho anh thêm mỗi màu 1 bộ nha",[8,9]],
+ ["P03","Bỏ bớt 2 bộ mỗi màu em nhé",[5,6]],
+ ["P04","Đổi hết màu trắng qua size M, đen vẫn L",[7,8]],
+ ["P05","Anh lấy 1 bộ đen cho mỗi người trong nhóm 4 người, thay số đen cũ nhé",[4,8]],
+ ["P06","Hôm qua anh mua 3 bộ đen, hôm nay giữ nguyên đơn này",[7,8]],
+ ["P07","Anh muốn đổi 2 bộ đen bị lỗi của đơn tuần trước",[7,8]],
+ ["P08","Nếu không đủ trắng thì đổi 2 bộ sang đen, khoan đổi để anh hỏi vợ",[7,8]],
+ ["P09","Giữ nguyên đơn, cho anh hỏi 1 bộ giá bao nhiêu?",[7,8]],
+ ["P10","Anh không hủy đâu, chỉ hỏi nếu hủy có bị mất cọc không?",[7,8]],
+ ["P11","Chỉ giao sau thứ Sáu, đừng giao trước nhé",[7,8]],
+ ["P12","Anh cần in logo lên từng bộ, tính thêm bao nhiêu?",[7,8]]
+]
