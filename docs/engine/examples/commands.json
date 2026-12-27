@@ -1,0 +1,346 @@
+[
+  {
+    "chat": "tuan",
+    "expected": 0,
+    "key": "0",
+    "action": {
+      "kind": "open",
+      "customer": {
+        "id": "tuan",
+        "name": "Đặng Tuấn"
+      }
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 1,
+    "key": "1",
+    "action": {
+      "kind": "customer",
+      "text": "em cho anh 5 bộ đen và 10 bộ trắng nhé"
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 2,
+    "key": "2",
+    "action": {
+      "kind": "interpret",
+      "reading": {
+        "evidence": {
+          "message": 0,
+          "quote": "em cho anh 5 bộ đen và 10 bộ trắng nhé"
+        },
+        "intent": "request",
+        "operations": [
+          {
+            "kind": "add",
+            "ids": [
+              "b"
+            ],
+            "quantity": 5,
+            "attributes": {
+              "product": "cotton",
+              "color": "black",
+              "size": null,
+              "unit": "bộ"
+            }
+          },
+          {
+            "kind": "add",
+            "ids": [
+              "w"
+            ],
+            "quantity": 10,
+            "attributes": {
+              "product": "cotton",
+              "color": "white",
+              "size": null,
+              "unit": "bộ"
+            }
+          }
+        ],
+        "total": 15
+      }
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 3,
+    "key": "3",
+    "action": {
+      "kind": "sent",
+      "text": "5 bộ đen và 10 bộ trắng, tổng 15 bộ đúng không ạ?"
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 4,
+    "key": "4",
+    "action": {
+      "kind": "customer",
+      "text": "Ừ đúng rồi em, giao cho anh trước thứ Sáu được không?"
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 5,
+    "key": "5",
+    "action": {
+      "kind": "interpret",
+      "reading": {
+        "evidence": {
+          "message": 2,
+          "quote": "Ừ đúng rồi em, giao cho anh trước thứ Sáu được không?"
+        },
+        "intent": "confirm",
+        "total": 15,
+        "questions": [
+          "delivery_date"
+        ],
+        "conditions": [
+          {
+            "kind": "before",
+            "day": "2027-01-01"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 6,
+    "key": "6",
+    "action": {
+      "kind": "customer",
+      "text": "Thôi em đổi giúp anh 2 bộ trắng sang đen, tổng vẫn như cũ nhé. Size L hết nha em."
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 7,
+    "key": "7",
+    "action": {
+      "kind": "interpret",
+      "reading": {
+        "evidence": {
+          "message": 3,
+          "quote": "Thôi em đổi giúp anh 2 bộ trắng sang đen, tổng vẫn như cũ nhé. Size L hết nha em."
+        },
+        "intent": "request",
+        "operations": [
+          {
+            "kind": "move",
+            "ids": [
+              "w"
+            ],
+            "target": "b",
+            "quantity": 2
+          },
+          {
+            "kind": "attributes",
+            "ids": [
+              "b",
+              "w"
+            ],
+            "attributes": {
+              "size": "L"
+            }
+          }
+        ],
+        "total": 15
+      }
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 8,
+    "key": "8",
+    "action": {
+      "kind": "customer",
+      "text": "Anh hỏi phí ship bao nhiêu mà em? Sao không trả lời anh vậy?"
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 9,
+    "key": "9",
+    "action": {
+      "kind": "interpret",
+      "reading": {
+        "evidence": {
+          "message": 4,
+          "quote": "Anh hỏi phí ship bao nhiêu mà em? Sao không trả lời anh vậy?"
+        },
+        "intent": "question",
+        "questions": [
+          "shipping_fee"
+        ]
+      }
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 10,
+    "key": "10",
+    "action": {
+      "kind": "customer",
+      "text": "Giao về 12 đường số 5, Quận 7 nha em."
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 11,
+    "key": "11",
+    "action": {
+      "kind": "interpret",
+      "reading": {
+        "evidence": {
+          "message": 5,
+          "quote": "Giao về 12 đường số 5, Quận 7 nha em."
+        },
+        "intent": "request",
+        "area": "city"
+      }
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 12,
+    "key": "12",
+    "action": {
+      "kind": "workshop",
+      "batch": "lot1",
+      "ready": "2027-01-02",
+      "source": "Workshop"
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 13,
+    "key": "13",
+    "action": {
+      "kind": "courier",
+      "slots": [
+        {
+          "area": "city",
+          "pickup": "2026-12-30",
+          "arrival": "2026-12-30",
+          "source": "Courier desk"
+        },
+        {
+          "area": "city",
+          "pickup": "2027-01-02",
+          "arrival": "2027-01-02",
+          "source": "Courier desk"
+        }
+      ]
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 14,
+    "key": "14",
+    "action": {
+      "kind": "offer",
+      "option": 1,
+      "scope": "schedule"
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 15,
+    "key": "15",
+    "action": {
+      "kind": "customer",
+      "text": "Anh đồng ý giao 2 lần nhé, cho anh xin tổng tiền với.",
+      "reply_to_offer": 0
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 16,
+    "key": "16",
+    "action": {
+      "kind": "response",
+      "attested": true,
+      "response": {
+        "offer": 0,
+        "decision": "accept",
+        "evidence": {
+          "message": 7,
+          "quote": "Anh đồng ý giao 2 lần nhé, cho anh xin tổng tiền với."
+        }
+      },
+      "questions": [
+        "total"
+      ]
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 17,
+    "key": "17",
+    "action": {
+      "kind": "grant",
+      "pay": "extra"
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 18,
+    "key": "18",
+    "action": {
+      "kind": "offer",
+      "option": 1,
+      "scope": "full"
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 19,
+    "key": "19",
+    "action": {
+      "kind": "customer",
+      "text": "Ok em, chốt vậy đi.",
+      "reply_to_offer": 1
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 20,
+    "key": "20",
+    "action": {
+      "kind": "response",
+      "attested": true,
+      "response": {
+        "offer": 1,
+        "decision": "accept",
+        "evidence": {
+          "message": 9,
+          "quote": "Ok em, chốt vậy đi."
+        }
+      },
+      "questions": []
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 21,
+    "key": "21",
+    "action": {
+      "kind": "confirm"
+    }
+  },
+  {
+    "chat": "tuan",
+    "expected": 22,
+    "key": "22",
+    "action": {
+      "kind": "workshop",
+      "batch": "lot1",
+      "ready": "2027-01-04",
+      "source": "Workshop update"
+    }
+  }
+]

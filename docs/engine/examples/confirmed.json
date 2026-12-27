@@ -1,0 +1,758 @@
+{
+  "version": 22,
+  "conversation": {
+    "customer": {
+      "id": "tuan",
+      "name": "Đặng Tuấn"
+    },
+    "messages": [
+      {
+        "reply_to_offer": null,
+        "author": "customer",
+        "text": "em cho anh 5 bộ đen và 10 bộ trắng nhé",
+        "at": "2026-12-27T18:01:02.839819Z"
+      },
+      {
+        "reply_to_offer": null,
+        "author": "merchant",
+        "text": "5 bộ đen và 10 bộ trắng, tổng 15 bộ đúng không ạ?",
+        "at": "2026-12-27T18:01:02.872260Z"
+      },
+      {
+        "reply_to_offer": null,
+        "author": "customer",
+        "text": "Ừ đúng rồi em, giao cho anh trước thứ Sáu được không?",
+        "at": "2026-12-27T18:01:02.894105Z"
+      },
+      {
+        "reply_to_offer": null,
+        "author": "customer",
+        "text": "Thôi em đổi giúp anh 2 bộ trắng sang đen, tổng vẫn như cũ nhé. Size L hết nha em.",
+        "at": "2026-12-27T18:01:02.946115Z"
+      },
+      {
+        "reply_to_offer": null,
+        "author": "customer",
+        "text": "Anh hỏi phí ship bao nhiêu mà em? Sao không trả lời anh vậy?",
+        "at": "2026-12-27T18:01:02.998001Z"
+      },
+      {
+        "reply_to_offer": null,
+        "author": "customer",
+        "text": "Giao về 12 đường số 5, Quận 7 nha em.",
+        "at": "2026-12-27T18:01:03.030169Z"
+      },
+      {
+        "reply_to_offer": null,
+        "author": "merchant",
+        "text": "Proposed delivery to city | b: 7 bộ cotton black L | w: 8 bộ cotton white L | 2026-12-30: {'b': 7, 'w': 6} | 2027-01-02: {'w': 2} | Schedule only, price and fees pending | Please accept these exact terms.",
+        "at": "2026-12-27T18:01:03.082274Z"
+      },
+      {
+        "reply_to_offer": 0,
+        "author": "customer",
+        "text": "Anh đồng ý giao 2 lần nhé, cho anh xin tổng tiền với.",
+        "at": "2026-12-27T18:01:03.105222Z"
+      },
+      {
+        "reply_to_offer": null,
+        "author": "merchant",
+        "text": "Proposed delivery to city | b: 7 bộ cotton black L | w: 8 bộ cotton white L | 2026-12-30: {'b': 7, 'w': 6} | 2027-01-02: {'w': 2} | VND unit prices {'b': 105000, 'w': 105000}, goods 1575000, discount 0, shipping 30000, total 1605000 | Please accept these exact terms.",
+        "at": "2026-12-27T18:01:03.157924Z"
+      },
+      {
+        "reply_to_offer": 1,
+        "author": "customer",
+        "text": "Ok em, chốt vậy đi.",
+        "at": "2026-12-27T18:01:03.213405Z"
+      }
+    ],
+    "pending": [],
+    "readings": [
+      {
+        "operations": [
+          {
+            "kind": "add",
+            "ids": [
+              "b"
+            ],
+            "quantity": 5,
+            "attributes": {
+              "product": "cotton",
+              "color": "black",
+              "size": null,
+              "unit": "bộ"
+            },
+            "target": null
+          },
+          {
+            "kind": "add",
+            "ids": [
+              "w"
+            ],
+            "quantity": 10,
+            "attributes": {
+              "product": "cotton",
+              "color": "white",
+              "size": null,
+              "unit": "bộ"
+            },
+            "target": null
+          }
+        ],
+        "total": 15,
+        "evidence": {
+          "message": 0,
+          "quote": "em cho anh 5 bộ đen và 10 bộ trắng nhé"
+        },
+        "intent": "request",
+        "questions": [],
+        "preferences": [],
+        "conditions": [],
+        "permission": null,
+        "support": null,
+        "area": null,
+        "unread": []
+      },
+      {
+        "operations": [],
+        "total": 15,
+        "evidence": {
+          "message": 2,
+          "quote": "Ừ đúng rồi em, giao cho anh trước thứ Sáu được không?"
+        },
+        "intent": "confirm",
+        "questions": [
+          "delivery_date"
+        ],
+        "preferences": [],
+        "conditions": [
+          {
+            "kind": "before",
+            "day": "2027-01-01"
+          }
+        ],
+        "permission": null,
+        "support": null,
+        "area": null,
+        "unread": []
+      },
+      {
+        "operations": [
+          {
+            "kind": "move",
+            "ids": [
+              "w"
+            ],
+            "quantity": 2,
+            "attributes": {
+              "product": null,
+              "color": null,
+              "size": null,
+              "unit": null
+            },
+            "target": "b"
+          },
+          {
+            "kind": "attributes",
+            "ids": [
+              "b",
+              "w"
+            ],
+            "quantity": null,
+            "attributes": {
+              "product": null,
+              "color": null,
+              "size": "L",
+              "unit": null
+            },
+            "target": null
+          }
+        ],
+        "total": 15,
+        "evidence": {
+          "message": 3,
+          "quote": "Thôi em đổi giúp anh 2 bộ trắng sang đen, tổng vẫn như cũ nhé. Size L hết nha em."
+        },
+        "intent": "request",
+        "questions": [],
+        "preferences": [],
+        "conditions": [],
+        "permission": null,
+        "support": null,
+        "area": null,
+        "unread": []
+      },
+      {
+        "operations": [],
+        "total": null,
+        "evidence": {
+          "message": 4,
+          "quote": "Anh hỏi phí ship bao nhiêu mà em? Sao không trả lời anh vậy?"
+        },
+        "intent": "question",
+        "questions": [
+          "shipping_fee"
+        ],
+        "preferences": [],
+        "conditions": [],
+        "permission": null,
+        "support": null,
+        "area": null,
+        "unread": []
+      },
+      {
+        "operations": [],
+        "total": null,
+        "evidence": {
+          "message": 5,
+          "quote": "Giao về 12 đường số 5, Quận 7 nha em."
+        },
+        "intent": "request",
+        "questions": [],
+        "preferences": [],
+        "conditions": [],
+        "permission": null,
+        "support": null,
+        "area": "city",
+        "unread": []
+      }
+    ],
+    "revisions": [
+      {
+        "number": 3,
+        "order": {
+          "lines": [
+            {
+              "product": "cotton",
+              "color": "black",
+              "size": null,
+              "unit": "bộ",
+              "id": "b",
+              "quantity": 5
+            },
+            {
+              "product": "cotton",
+              "color": "white",
+              "size": null,
+              "unit": "bộ",
+              "id": "w",
+              "quantity": 10
+            }
+          ],
+          "area": null
+        },
+        "source": "customer",
+        "evidence": {
+          "message": 0,
+          "quote": "em cho anh 5 bộ đen và 10 bộ trắng nhé"
+        },
+        "reason": null
+      },
+      {
+        "number": 8,
+        "order": {
+          "lines": [
+            {
+              "product": "cotton",
+              "color": "black",
+              "size": "L",
+              "unit": "bộ",
+              "id": "b",
+              "quantity": 7
+            },
+            {
+              "product": "cotton",
+              "color": "white",
+              "size": "L",
+              "unit": "bộ",
+              "id": "w",
+              "quantity": 8
+            }
+          ],
+          "area": null
+        },
+        "source": "customer",
+        "evidence": {
+          "message": 3,
+          "quote": "Thôi em đổi giúp anh 2 bộ trắng sang đen, tổng vẫn như cũ nhé. Size L hết nha em."
+        },
+        "reason": null
+      },
+      {
+        "number": 12,
+        "order": {
+          "lines": [
+            {
+              "product": "cotton",
+              "color": "black",
+              "size": "L",
+              "unit": "bộ",
+              "id": "b",
+              "quantity": 7
+            },
+            {
+              "product": "cotton",
+              "color": "white",
+              "size": "L",
+              "unit": "bộ",
+              "id": "w",
+              "quantity": 8
+            }
+          ],
+          "area": "city"
+        },
+        "source": "customer",
+        "evidence": {
+          "message": 5,
+          "quote": "Giao về 12 đường số 5, Quận 7 nha em."
+        },
+        "reason": null
+      }
+    ],
+    "confirmed": {
+      "version": 22,
+      "offer": {
+        "sent": 8,
+        "revision": 19,
+        "shop_version": 2,
+        "order": {
+          "lines": [
+            {
+              "product": "cotton",
+              "color": "black",
+              "size": "L",
+              "unit": "bộ",
+              "id": "b",
+              "quantity": 7
+            },
+            {
+              "product": "cotton",
+              "color": "white",
+              "size": "L",
+              "unit": "bộ",
+              "id": "w",
+              "quantity": 8
+            }
+          ],
+          "area": "city"
+        },
+        "plan": {
+          "drops": [
+            {
+              "day": "2026-12-30",
+              "items": {
+                "b": 7,
+                "w": 6
+              }
+            },
+            {
+              "day": "2027-01-02",
+              "items": {
+                "w": 2
+              }
+            }
+          ],
+          "holds": {
+            "stock/cotton-black-L": 7,
+            "stock/cotton-white-L": 6,
+            "batch/lot1": 2
+          },
+          "prices": {
+            "b": 105000,
+            "w": 105000
+          },
+          "goods": 1575000,
+          "shipping": 30000,
+          "discount": 0,
+          "total": 1605000
+        },
+        "terms": [
+          {
+            "kind": "before",
+            "day": "2027-01-01"
+          }
+        ],
+        "scope": "full"
+      },
+      "acceptance": {
+        "offer": 1,
+        "decision": "accept",
+        "evidence": {
+          "message": 9,
+          "quote": "Ok em, chốt vậy đi."
+        }
+      },
+      "merchant": "demo"
+    },
+    "approvals": [
+      {
+        "version": 22,
+        "offer": {
+          "sent": 8,
+          "revision": 19,
+          "shop_version": 2,
+          "order": {
+            "lines": [
+              {
+                "product": "cotton",
+                "color": "black",
+                "size": "L",
+                "unit": "bộ",
+                "id": "b",
+                "quantity": 7
+              },
+              {
+                "product": "cotton",
+                "color": "white",
+                "size": "L",
+                "unit": "bộ",
+                "id": "w",
+                "quantity": 8
+              }
+            ],
+            "area": "city"
+          },
+          "plan": {
+            "drops": [
+              {
+                "day": "2026-12-30",
+                "items": {
+                  "b": 7,
+                  "w": 6
+                }
+              },
+              {
+                "day": "2027-01-02",
+                "items": {
+                  "w": 2
+                }
+              }
+            ],
+            "holds": {
+              "stock/cotton-black-L": 7,
+              "stock/cotton-white-L": 6,
+              "batch/lot1": 2
+            },
+            "prices": {
+              "b": 105000,
+              "w": 105000
+            },
+            "goods": 1575000,
+            "shipping": 30000,
+            "discount": 0,
+            "total": 1605000
+          },
+          "terms": [
+            {
+              "kind": "before",
+              "day": "2027-01-01"
+            }
+          ],
+          "scope": "full"
+        },
+        "acceptance": {
+          "offer": 1,
+          "decision": "accept",
+          "evidence": {
+            "message": 9,
+            "quote": "Ok em, chốt vậy đi."
+          }
+        },
+        "merchant": "demo"
+      }
+    ],
+    "conditions": [
+      {
+        "kind": "before",
+        "day": "2027-01-01"
+      }
+    ],
+    "preferences": [],
+    "permissions": [],
+    "questions": [
+      {
+        "topic": "delivery_date",
+        "evidence": {
+          "message": 2,
+          "quote": "Ừ đúng rồi em, giao cho anh trước thứ Sáu được không?"
+        },
+        "answered_by": 6
+      },
+      {
+        "topic": "shipping_fee",
+        "evidence": {
+          "message": 4,
+          "quote": "Anh hỏi phí ship bao nhiêu mà em? Sao không trả lời anh vậy?"
+        },
+        "answered_by": 8
+      },
+      {
+        "topic": "total",
+        "evidence": {
+          "message": 7,
+          "quote": "Anh đồng ý giao 2 lần nhé, cho anh xin tổng tiền với."
+        },
+        "answered_by": 8
+      }
+    ],
+    "support": [],
+    "offers": [
+      {
+        "sent": 6,
+        "revision": 15,
+        "shop_version": 2,
+        "order": {
+          "lines": [
+            {
+              "product": "cotton",
+              "color": "black",
+              "size": "L",
+              "unit": "bộ",
+              "id": "b",
+              "quantity": 7
+            },
+            {
+              "product": "cotton",
+              "color": "white",
+              "size": "L",
+              "unit": "bộ",
+              "id": "w",
+              "quantity": 8
+            }
+          ],
+          "area": "city"
+        },
+        "plan": {
+          "drops": [
+            {
+              "day": "2026-12-30",
+              "items": {
+                "b": 7,
+                "w": 6
+              }
+            },
+            {
+              "day": "2027-01-02",
+              "items": {
+                "w": 2
+              }
+            }
+          ],
+          "holds": {
+            "stock/cotton-black-L": 7,
+            "stock/cotton-white-L": 6,
+            "batch/lot1": 2
+          },
+          "prices": {
+            "b": 105000,
+            "w": 105000
+          },
+          "goods": 1575000,
+          "shipping": 60000,
+          "discount": 0,
+          "total": 1635000
+        },
+        "terms": [
+          {
+            "kind": "before",
+            "day": "2027-01-01"
+          }
+        ],
+        "scope": "schedule"
+      },
+      {
+        "sent": 8,
+        "revision": 19,
+        "shop_version": 2,
+        "order": {
+          "lines": [
+            {
+              "product": "cotton",
+              "color": "black",
+              "size": "L",
+              "unit": "bộ",
+              "id": "b",
+              "quantity": 7
+            },
+            {
+              "product": "cotton",
+              "color": "white",
+              "size": "L",
+              "unit": "bộ",
+              "id": "w",
+              "quantity": 8
+            }
+          ],
+          "area": "city"
+        },
+        "plan": {
+          "drops": [
+            {
+              "day": "2026-12-30",
+              "items": {
+                "b": 7,
+                "w": 6
+              }
+            },
+            {
+              "day": "2027-01-02",
+              "items": {
+                "w": 2
+              }
+            }
+          ],
+          "holds": {
+            "stock/cotton-black-L": 7,
+            "stock/cotton-white-L": 6,
+            "batch/lot1": 2
+          },
+          "prices": {
+            "b": 105000,
+            "w": 105000
+          },
+          "goods": 1575000,
+          "shipping": 30000,
+          "discount": 0,
+          "total": 1605000
+        },
+        "terms": [
+          {
+            "kind": "before",
+            "day": "2027-01-01"
+          }
+        ],
+        "scope": "full"
+      }
+    ],
+    "responses": [
+      {
+        "offer": 0,
+        "decision": "accept",
+        "evidence": {
+          "message": 7,
+          "quote": "Anh đồng ý giao 2 lần nhé, cho anh xin tổng tiền với."
+        }
+      },
+      {
+        "offer": 1,
+        "decision": "accept",
+        "evidence": {
+          "message": 9,
+          "quote": "Ok em, chốt vậy đi."
+        }
+      }
+    ],
+    "current": 1,
+    "draft": "",
+    "suggestions": [],
+    "private": [],
+    "simulations": [],
+    "undo": [],
+    "grant": "extra",
+    "po": null,
+    "cancel_requested": false,
+    "po_conflict": false,
+    "review": false
+  },
+  "order": {
+    "lines": [
+      {
+        "product": "cotton",
+        "color": "black",
+        "size": "L",
+        "unit": "bộ",
+        "id": "b",
+        "quantity": 7
+      },
+      {
+        "product": "cotton",
+        "color": "white",
+        "size": "L",
+        "unit": "bộ",
+        "id": "w",
+        "quantity": 8
+      }
+    ],
+    "area": "city"
+  },
+  "review": {
+    "blockers": [
+      "Already confirmed"
+    ],
+    "options": [
+      {
+        "drops": [
+          {
+            "day": "2027-01-02",
+            "items": {
+              "b": 7,
+              "w": 8
+            }
+          }
+        ],
+        "holds": {
+          "stock/cotton-black-L": 7,
+          "stock/cotton-white-L": 6,
+          "batch/lot1": 2
+        },
+        "prices": {
+          "b": 105000,
+          "w": 105000
+        },
+        "goods": 1575000,
+        "shipping": 30000,
+        "discount": 0,
+        "total": 1605000
+      },
+      {
+        "drops": [
+          {
+            "day": "2026-12-30",
+            "items": {
+              "b": 7,
+              "w": 6
+            }
+          },
+          {
+            "day": "2027-01-02",
+            "items": {
+              "w": 2
+            }
+          }
+        ],
+        "holds": {
+          "stock/cotton-black-L": 7,
+          "stock/cotton-white-L": 6,
+          "batch/lot1": 2
+        },
+        "prices": {
+          "b": 105000,
+          "w": 105000
+        },
+        "goods": 1575000,
+        "shipping": 30000,
+        "discount": 0,
+        "total": 1605000
+      }
+    ],
+    "shortages": {
+      "cotton-white-L": 2
+    },
+    "next_step": "confirmed"
+  },
+  "can_confirm": false,
+  "status": "confirmed",
+  "reply_state": "suggestion_needed",
+  "proposed_change": false,
+  "condition_status": [
+    {
+      "requirement": {
+        "kind": "before",
+        "day": "2027-01-01"
+      },
+      "status": "renegotiated"
+    }
+  ],
+  "cancellation_fallback": false
+}

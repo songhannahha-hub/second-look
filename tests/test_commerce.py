@@ -566,3 +566,66 @@ def test_full_date_alternative_requires_new_acceptance(desk):
     d.send("offer", scope="full", option=0)
     d.send("customer", text="old", reply_to_offer=0, fail="Unmatched")
     assert not d.get()["can_confirm"]
+
+
+def test_two_orders_race_for_the_same_units(desk):
+    d = desk
+    prepare(d, 15)
+    d.send("offer", option=0, scope="full")
+    assert d.accept()["can_confirm"]
+    d.open("other")
+    d.buyer(
+        "second order",
+        intent="request",
+        area="city",
+        operations=[add("b", 15, "black")],
+    )
+    d.send("offer", option=0, scope="full")
+    assert d.accept()["can_confirm"]
+    commands = [
+        {
+            "expected": d.version,
+            "chat": chat,
+            "key": chat,
+            "action": {"kind": "confirm"},
+        }
+        for chat in ["tuan", "other"]
+    ]
+    with ThreadPoolExecutor(2) as pool:
+        results = list(pool.map(d.post, commands))
+    assert sorted(r.status_code for r in results) == [200, 409]
+    loser = commands[0 if results[0].status_code == 409 else 1]
+    current = d.get("/v1/chats/" + loser["chat"])
+    assert current["review"]["shortages"] == {"cotton-black-L": 10}
+    assert not current["can_confirm"]
+    assert (
+        d.post(dict(loser, expected=current["version"], key="retry")).status_code == 409
+    )
+
+
+def test_documented_replay(tmp_path):
+    import json
+    from pathlib import Path
+
+    folder = Path(__file__).resolve().parents[1] / "docs/engine/examples"
+    commands = json.loads((folder / "commands.json").read_text())
+    expected = {
+        row["version"]: row for row in json.loads((folder / "steps.json").read_text())
+    }
+    assert len(expected) == 9
+    path = tmp_path / "replay.sqlite"
+    client = TestClient(create_app(path))
+    headers = {"X-Session": client.post("/v1/sessions").json()["session"]}
+    for cmd in commands:
+        response = client.post("/v1/commands", json=cmd, headers=headers)
+        assert response.status_code == 200, response.text
+        row = response.json()
+        row.pop("conversation")
+        if row["version"] in expected:
+            assert row == expected.pop(row["version"])
+    assert not expected
+    # Restart with the same database. A stale appointment cannot recover approval.
+    restarted = TestClient(create_app(path))
+    final = restarted.get("/v1/chats/tuan", headers=headers).json()
+    assert final["status"] == "needs_review"
+    assert final["conversation"]["confirmed"]["offer"]["plan"]["total"] == 1605000

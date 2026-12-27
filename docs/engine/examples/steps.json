@@ -1,0 +1,606 @@
+[
+  {
+    "version": 3,
+    "order": {
+      "lines": [
+        {
+          "product": "cotton",
+          "color": "black",
+          "size": null,
+          "unit": "bộ",
+          "id": "b",
+          "quantity": 5
+        },
+        {
+          "product": "cotton",
+          "color": "white",
+          "size": null,
+          "unit": "bộ",
+          "id": "w",
+          "quantity": 10
+        }
+      ],
+      "area": null
+    },
+    "review": {
+      "blockers": [
+        "Verify shipping area",
+        "Resolve product, color, size and unit for b",
+        "Resolve product, color, size and unit for w",
+        "Send current full terms and obtain explicit customer acceptance"
+      ],
+      "options": [],
+      "shortages": {},
+      "next_step": "resolve_blockers"
+    },
+    "can_confirm": false,
+    "status": "draft",
+    "reply_state": "suggestion_needed",
+    "proposed_change": false,
+    "condition_status": [],
+    "cancellation_fallback": false
+  },
+  {
+    "version": 6,
+    "order": {
+      "lines": [
+        {
+          "product": "cotton",
+          "color": "black",
+          "size": null,
+          "unit": "bộ",
+          "id": "b",
+          "quantity": 5
+        },
+        {
+          "product": "cotton",
+          "color": "white",
+          "size": null,
+          "unit": "bộ",
+          "id": "w",
+          "quantity": 10
+        }
+      ],
+      "area": null
+    },
+    "review": {
+      "blockers": [
+        "Verify shipping area",
+        "Resolve product, color, size and unit for b",
+        "Resolve product, color, size and unit for w",
+        "Send answers to open customer questions",
+        "Send current full terms and obtain explicit customer acceptance"
+      ],
+      "options": [],
+      "shortages": {},
+      "next_step": "resolve_blockers"
+    },
+    "can_confirm": false,
+    "status": "draft",
+    "reply_state": "suggestion_needed",
+    "proposed_change": false,
+    "condition_status": [
+      {
+        "requirement": {
+          "kind": "before",
+          "day": "2027-01-01"
+        },
+        "status": "unknown"
+      }
+    ],
+    "cancellation_fallback": false
+  },
+  {
+    "version": 8,
+    "order": {
+      "lines": [
+        {
+          "product": "cotton",
+          "color": "black",
+          "size": "L",
+          "unit": "bộ",
+          "id": "b",
+          "quantity": 7
+        },
+        {
+          "product": "cotton",
+          "color": "white",
+          "size": "L",
+          "unit": "bộ",
+          "id": "w",
+          "quantity": 8
+        }
+      ],
+      "area": null
+    },
+    "review": {
+      "blockers": [
+        "Verify shipping area",
+        "Verify incoming batch readiness with workshop",
+        "Send answers to open customer questions",
+        "Send current full terms and obtain explicit customer acceptance"
+      ],
+      "options": [],
+      "shortages": {
+        "cotton-white-L": 2
+      },
+      "next_step": "verify_workshop"
+    },
+    "can_confirm": false,
+    "status": "draft",
+    "reply_state": "suggestion_needed",
+    "proposed_change": false,
+    "condition_status": [
+      {
+        "requirement": {
+          "kind": "before",
+          "day": "2027-01-01"
+        },
+        "status": "unknown"
+      }
+    ],
+    "cancellation_fallback": false
+  },
+  {
+    "version": 10,
+    "order": {
+      "lines": [
+        {
+          "product": "cotton",
+          "color": "black",
+          "size": "L",
+          "unit": "bộ",
+          "id": "b",
+          "quantity": 7
+        },
+        {
+          "product": "cotton",
+          "color": "white",
+          "size": "L",
+          "unit": "bộ",
+          "id": "w",
+          "quantity": 8
+        }
+      ],
+      "area": null
+    },
+    "review": {
+      "blockers": [
+        "Verify shipping area",
+        "Verify incoming batch readiness with workshop",
+        "Send answers to open customer questions",
+        "Send current full terms and obtain explicit customer acceptance"
+      ],
+      "options": [],
+      "shortages": {
+        "cotton-white-L": 2
+      },
+      "next_step": "verify_workshop"
+    },
+    "can_confirm": false,
+    "status": "draft",
+    "reply_state": "suggestion_needed",
+    "proposed_change": false,
+    "condition_status": [
+      {
+        "requirement": {
+          "kind": "before",
+          "day": "2027-01-01"
+        },
+        "status": "unknown"
+      }
+    ],
+    "cancellation_fallback": false
+  },
+  {
+    "version": 12,
+    "order": {
+      "lines": [
+        {
+          "product": "cotton",
+          "color": "black",
+          "size": "L",
+          "unit": "bộ",
+          "id": "b",
+          "quantity": 7
+        },
+        {
+          "product": "cotton",
+          "color": "white",
+          "size": "L",
+          "unit": "bộ",
+          "id": "w",
+          "quantity": 8
+        }
+      ],
+      "area": "city"
+    },
+    "review": {
+      "blockers": [
+        "Verify incoming batch readiness with workshop",
+        "Send answers to open customer questions",
+        "Send current full terms and obtain explicit customer acceptance"
+      ],
+      "options": [],
+      "shortages": {
+        "cotton-white-L": 2
+      },
+      "next_step": "verify_workshop"
+    },
+    "can_confirm": false,
+    "status": "draft",
+    "reply_state": "suggestion_needed",
+    "proposed_change": false,
+    "condition_status": [
+      {
+        "requirement": {
+          "kind": "before",
+          "day": "2027-01-01"
+        },
+        "status": "unknown"
+      }
+    ],
+    "cancellation_fallback": false
+  },
+  {
+    "version": 14,
+    "order": {
+      "lines": [
+        {
+          "product": "cotton",
+          "color": "black",
+          "size": "L",
+          "unit": "bộ",
+          "id": "b",
+          "quantity": 7
+        },
+        {
+          "product": "cotton",
+          "color": "white",
+          "size": "L",
+          "unit": "bộ",
+          "id": "w",
+          "quantity": 8
+        }
+      ],
+      "area": "city"
+    },
+    "review": {
+      "blockers": [
+        "Send answers to open customer questions",
+        "Send current full terms and obtain explicit customer acceptance",
+        "CONDITION_OPEN: before"
+      ],
+      "options": [
+        {
+          "drops": [
+            {
+              "day": "2027-01-02",
+              "items": {
+                "b": 7,
+                "w": 8
+              }
+            }
+          ],
+          "holds": {
+            "stock/cotton-black-L": 7,
+            "stock/cotton-white-L": 6,
+            "batch/lot1": 2
+          },
+          "prices": {
+            "b": 105000,
+            "w": 105000
+          },
+          "goods": 1575000,
+          "shipping": 30000,
+          "discount": 0,
+          "total": 1605000
+        },
+        {
+          "drops": [
+            {
+              "day": "2026-12-30",
+              "items": {
+                "b": 7,
+                "w": 6
+              }
+            },
+            {
+              "day": "2027-01-02",
+              "items": {
+                "w": 2
+              }
+            }
+          ],
+          "holds": {
+            "stock/cotton-black-L": 7,
+            "stock/cotton-white-L": 6,
+            "batch/lot1": 2
+          },
+          "prices": {
+            "b": 105000,
+            "w": 105000
+          },
+          "goods": 1575000,
+          "shipping": 60000,
+          "discount": 0,
+          "total": 1635000
+        }
+      ],
+      "shortages": {
+        "cotton-white-L": 2
+      },
+      "next_step": "offer_alternative"
+    },
+    "can_confirm": false,
+    "status": "draft",
+    "reply_state": "suggestion_needed",
+    "proposed_change": false,
+    "condition_status": [
+      {
+        "requirement": {
+          "kind": "before",
+          "day": "2027-01-01"
+        },
+        "status": "unmet"
+      }
+    ],
+    "cancellation_fallback": false
+  },
+  {
+    "version": 19,
+    "order": {
+      "lines": [
+        {
+          "product": "cotton",
+          "color": "black",
+          "size": "L",
+          "unit": "bộ",
+          "id": "b",
+          "quantity": 7
+        },
+        {
+          "product": "cotton",
+          "color": "white",
+          "size": "L",
+          "unit": "bộ",
+          "id": "w",
+          "quantity": 8
+        }
+      ],
+      "area": "city"
+    },
+    "review": {
+      "blockers": [
+        "Send current full terms and obtain explicit customer acceptance",
+        "CONDITION_OPEN: before"
+      ],
+      "options": [
+        {
+          "drops": [
+            {
+              "day": "2027-01-02",
+              "items": {
+                "b": 7,
+                "w": 8
+              }
+            }
+          ],
+          "holds": {
+            "stock/cotton-black-L": 7,
+            "stock/cotton-white-L": 6,
+            "batch/lot1": 2
+          },
+          "prices": {
+            "b": 105000,
+            "w": 105000
+          },
+          "goods": 1575000,
+          "shipping": 30000,
+          "discount": 0,
+          "total": 1605000
+        },
+        {
+          "drops": [
+            {
+              "day": "2026-12-30",
+              "items": {
+                "b": 7,
+                "w": 6
+              }
+            },
+            {
+              "day": "2027-01-02",
+              "items": {
+                "w": 2
+              }
+            }
+          ],
+          "holds": {
+            "stock/cotton-black-L": 7,
+            "stock/cotton-white-L": 6,
+            "batch/lot1": 2
+          },
+          "prices": {
+            "b": 105000,
+            "w": 105000
+          },
+          "goods": 1575000,
+          "shipping": 30000,
+          "discount": 0,
+          "total": 1605000
+        }
+      ],
+      "shortages": {
+        "cotton-white-L": 2
+      },
+      "next_step": "await_customer"
+    },
+    "can_confirm": false,
+    "status": "draft",
+    "reply_state": "waiting",
+    "proposed_change": false,
+    "condition_status": [
+      {
+        "requirement": {
+          "kind": "before",
+          "day": "2027-01-01"
+        },
+        "status": "unmet"
+      }
+    ],
+    "cancellation_fallback": false
+  },
+  {
+    "version": 22,
+    "order": {
+      "lines": [
+        {
+          "product": "cotton",
+          "color": "black",
+          "size": "L",
+          "unit": "bộ",
+          "id": "b",
+          "quantity": 7
+        },
+        {
+          "product": "cotton",
+          "color": "white",
+          "size": "L",
+          "unit": "bộ",
+          "id": "w",
+          "quantity": 8
+        }
+      ],
+      "area": "city"
+    },
+    "review": {
+      "blockers": [
+        "Already confirmed"
+      ],
+      "options": [
+        {
+          "drops": [
+            {
+              "day": "2027-01-02",
+              "items": {
+                "b": 7,
+                "w": 8
+              }
+            }
+          ],
+          "holds": {
+            "stock/cotton-black-L": 7,
+            "stock/cotton-white-L": 6,
+            "batch/lot1": 2
+          },
+          "prices": {
+            "b": 105000,
+            "w": 105000
+          },
+          "goods": 1575000,
+          "shipping": 30000,
+          "discount": 0,
+          "total": 1605000
+        },
+        {
+          "drops": [
+            {
+              "day": "2026-12-30",
+              "items": {
+                "b": 7,
+                "w": 6
+              }
+            },
+            {
+              "day": "2027-01-02",
+              "items": {
+                "w": 2
+              }
+            }
+          ],
+          "holds": {
+            "stock/cotton-black-L": 7,
+            "stock/cotton-white-L": 6,
+            "batch/lot1": 2
+          },
+          "prices": {
+            "b": 105000,
+            "w": 105000
+          },
+          "goods": 1575000,
+          "shipping": 30000,
+          "discount": 0,
+          "total": 1605000
+        }
+      ],
+      "shortages": {
+        "cotton-white-L": 2
+      },
+      "next_step": "confirmed"
+    },
+    "can_confirm": false,
+    "status": "confirmed",
+    "reply_state": "suggestion_needed",
+    "proposed_change": false,
+    "condition_status": [
+      {
+        "requirement": {
+          "kind": "before",
+          "day": "2027-01-01"
+        },
+        "status": "renegotiated"
+      }
+    ],
+    "cancellation_fallback": false
+  },
+  {
+    "version": 23,
+    "order": {
+      "lines": [
+        {
+          "product": "cotton",
+          "color": "black",
+          "size": "L",
+          "unit": "bộ",
+          "id": "b",
+          "quantity": 7
+        },
+        {
+          "product": "cotton",
+          "color": "white",
+          "size": "L",
+          "unit": "bộ",
+          "id": "w",
+          "quantity": 8
+        }
+      ],
+      "area": "city"
+    },
+    "review": {
+      "blockers": [
+        "Verify courier arrival after stock is ready",
+        "Send current full terms and obtain explicit customer acceptance"
+      ],
+      "options": [],
+      "shortages": {
+        "cotton-white-L": 2
+      },
+      "next_step": "verify_courier"
+    },
+    "can_confirm": false,
+    "status": "needs_review",
+    "reply_state": "suggestion_needed",
+    "proposed_change": false,
+    "condition_status": [
+      {
+        "requirement": {
+          "kind": "before",
+          "day": "2027-01-01"
+        },
+        "status": "unknown"
+      }
+    ],
+    "cancellation_fallback": false
+  }
+]
