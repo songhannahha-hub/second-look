@@ -2,6 +2,7 @@
 
 from datetime import date, datetime
 from typing import Annotated, Literal, Protocol
+
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
@@ -29,11 +30,12 @@ class Customer(Participant):
 
 
 class Evidence(Model):
-    message: int
+    message: Amount
     quote: Text
 
 
 class Message(Model):
+    reply_to_offer: Amount | None = None
     author: Author
     text: Text
     at: datetime
@@ -71,6 +73,7 @@ class Workshop(Model):
     sku: Text
     quantity: Qty
     ready: date | None = None
+    unavailable: bool = False
     source: Text | None = None
 
 
@@ -92,7 +95,14 @@ class Discount(Model):
     amount: Amount
 
 
+class RecordSource(Model):
+    at: datetime
+    merchant: Text
+    revision: int
+
+
 class Shop(Model):
+    records: dict[str, RecordSource] = {}
     merchant: Merchant
     warehouse: Warehouse
     products: dict[str, Product]
@@ -262,7 +272,7 @@ class Offer(Model):
 
 
 class Response(Model):
-    offer: int
+    offer: Amount
     decision: Literal["accept", "refuse"]
     evidence: Evidence
 
@@ -298,6 +308,7 @@ class Conversation(Model):
     grant: Literal["none", "extra", "all"] = "none"
     po: PO | None = None
     cancel_requested: bool = False
+    po_conflict: bool = False
     review: bool = False
 
     @property

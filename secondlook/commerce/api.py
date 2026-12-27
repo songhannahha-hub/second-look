@@ -3,16 +3,19 @@
 import sqlite3
 import unicodedata
 from contextlib import closing
+from datetime import UTC, datetime
 from secrets import token_urlsafe
-from datetime import datetime, timezone
-from fastapi import FastAPI, HTTPException, Header
-from fastapi.encoders import jsonable_encoder
+
+from fastapi import FastAPI, Header, HTTPException
 from pydantic import ValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
+
 from .changes import Blocked, require
-from .models import Workspace, Shop
 from .commands import Command
 from .engine import transition, view
+from .fulfillment import Review, review
+from .models import Condition, Conversation, Model, Order, Revision, Shop, Workspace
+from .proposals import Preview, Proposal, validate
 from .shop import demo
 
 
@@ -22,6 +25,24 @@ def fold(text):
         for ch in unicodedata.normalize("NFD", text.casefold().replace("đ", "d"))
         if not unicodedata.combining(ch)
     )
+
+
+class ConditionState(Model):
+    requirement: Condition
+    status: str
+
+
+class Detail(Model):
+    version: int
+    conversation: Conversation
+    order: Order
+    review: Review
+    can_confirm: bool
+    status: str
+    reply_state: str
+    proposed_change: bool
+    condition_status: list[ConditionState]
+    cancellation_fallback: bool
 
 
 class Store:
@@ -75,7 +96,7 @@ class Store:
                     command.key,
                     w.version,
                     body,
-                    datetime.now(timezone.utc).isoformat(),
+                    datetime.now(UTC).isoformat(),
                     result,
                 ),
             )
@@ -121,18 +142,42 @@ def create_app(path=".local/commerce-v1.sqlite"):
             ],
         }
 
-    @app.get("/v1/chats/{chat}")
+    @app.get("/v1/chats/{chat}", response_model=Detail)
     def get(chat: str, x_session: str = Header()):
         w = store.read(x_session)
         if chat not in w.chats:
             raise HTTPException(404, "Unknown conversation")
         return view(w, w.chats[chat])
 
-    @app.post("/v1/commands")
+    @app.post("/v1/proposals", response_model=Preview)
+    def preview(proposal: Proposal, x_session: str = Header()):
+        try:
+            return validate(store.read(x_session), proposal)
+        except (Blocked, ValidationError) as exc:
+            raise HTTPException(409, str(exc)) from exc
+
+    @app.get("/v1/chats/{chat}/trials/{index}", response_model=Review)
+    def trial(chat: str, index: int, x_session: str = Header()):
+        # read() owns an isolated snapshot. Exclude this chat's own holds.
+        w = store.read(x_session)
+        c = w.chats.get(chat)
+        if not c or not 0 <= index < len(c.simulations):
+            raise HTTPException(404, "Unknown trial")
+        c.revisions.append(
+            Revision(
+                number=w.version, source="merchant", order=c.simulations[index].order
+            )
+        )
+        result = review(w, c)
+        result.blockers.append("Simulation only")
+        result.next_step = "compare"
+        return result
+
+    @app.post("/v1/commands", response_model=Detail)
     def run(cmd: Command, x_session: str = Header()):
         try:
             w = store.run(x_session, cmd)
-            return jsonable_encoder(view(w, w.chats[cmd.chat]))
+            return view(w, w.chats[cmd.chat])
         except (Blocked, ValidationError) as exc:
             raise HTTPException(409, str(exc)) from exc
 

@@ -2,13 +2,16 @@
 
 from collections import Counter
 from itertools import combinations
-from .models import Conversation, Workspace, Drop, Plan, Model
+
+from pydantic import Field
+
+from .models import Conversation, Drop, Model, Plan, Workspace
 
 
 class Review(Model):
-    blockers: list[str] = []
-    options: list[Plan] = []
-    shortages: dict[str, int] = {}
+    blockers: list[str] = Field(default_factory=list)
+    options: list[Plan] = Field(default_factory=list)
+    shortages: dict[str, int] = Field(default_factory=dict)
     next_step: str = ""
 
 
@@ -34,6 +37,8 @@ def review(w: Workspace, c: Conversation) -> Review:
     s = w.shop
     order = c.order
     r = Review()
+    if c.po_conflict:
+        r.blockers.append("Resolve conflicting split request with signed PO owner")
     if c.pending:
         r.blockers.append("Read or clarify pending messages")
     if c.cancel_requested:
@@ -87,7 +92,9 @@ def review(w: Workspace, c: Conversation) -> Review:
     unknown = False
     for k, n in r.shortages.items():
         lots = [
-            (b, max(0, free["batch/" + i])) for i, b in s.batches.items() if b.sku == k
+            (b, max(0, free["batch/" + i]))
+            for i, b in s.batches.items()
+            if not b.unavailable and b.sku == k
         ]
         if sum(a for b, a in lots) < n:
             r.blockers.append(
@@ -115,7 +122,11 @@ def review(w: Workspace, c: Conversation) -> Review:
                 pools = ["stock/" + k] + [
                     "batch/" + j
                     for j, b in s.batches.items()
-                    if b.sku == k and b.ready and b.source and b.ready <= t.pickup
+                    if not b.unavailable
+                    and b.sku == k
+                    and b.ready
+                    and b.source
+                    and b.ready <= t.pickup
                 ]
                 for pool in pools:
                     amount = min(remaining[i], max(0, free[pool] - held[pool]))
@@ -161,5 +172,11 @@ def review(w: Workspace, c: Conversation) -> Review:
             -sum(p.drops[0].items.values()),
         )
     )
-    r.next_step = "offer_alternative" if violations(c, r.options[0]) else "send_recap"
+    unmet = violations(c, r.options[0])
+    if set(unmet) & {"free_shipping", "no_extra_fee"}:
+        r.next_step = "review_fee_grant"
+    elif unmet:
+        r.next_step = "offer_alternative"
+    else:
+        r.next_step = "send_recap"
     return r

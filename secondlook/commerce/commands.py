@@ -1,19 +1,21 @@
+from datetime import date
 from typing import Annotated, Literal
+
 from pydantic import Field
+
 from .models import (
+    PO,
+    Amount,
     Change,
     Correction,
     Courier,
     Customer,
     Model,
-    PO,
     Price,
     Reading,
     Response,
     Text,
-    Amount,
 )
-from datetime import date
 
 
 class Open(Model):
@@ -21,10 +23,16 @@ class Open(Model):
     customer: Customer
 
 
-class Note(Model):
-    kind: Literal["customer", "private", "sent", "suggest"]
+class Incoming(Model):
+    kind: Literal["customer"]
     text: Text
-    answers: list[int] = []
+    reply_to_offer: Amount | None = None
+
+
+class Note(Model):
+    kind: Literal["private", "sent", "suggest"]
+    text: Text
+    answers: list[int] = Field(default_factory=list)
 
 
 class Draft(Model):
@@ -63,7 +71,7 @@ class Decide(Model):
     kind: Literal["response"]
     response: Response
     attested: Literal[True]
-    questions: list[Text] = []
+    questions: list[Text] = Field(default_factory=list)
 
 
 class Grant(Model):
@@ -79,6 +87,7 @@ class WorkshopUpdate(Model):
     kind: Literal["workshop"]
     batch: Text
     ready: date | None
+    unavailable: bool = False
     source: Text
 
 
@@ -103,6 +112,7 @@ class Pricing(Model):
 
 Action = Annotated[
     Open
+    | Incoming
     | Note
     | Draft
     | Interpret

@@ -1,6 +1,7 @@
 """Pure command transitions over a private copy of a workspace."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
+
 from .changes import apply, require
 from .commands import Command
 from .fulfillment import review, violations
@@ -11,6 +12,7 @@ from .models import (
     Offer,
     PrivateQuestion,
     Question,
+    RecordSource,
     Revision,
     Simulation,
     SuggestedReply,
@@ -18,8 +20,15 @@ from .models import (
 )
 
 
-def append(c, author, text):
-    c.messages.append(Message(author=author, text=text, at=datetime.now(timezone.utc)))
+def append(c, author, text, reply_to_offer=None):
+    c.messages.append(
+        Message(
+            reply_to_offer=reply_to_offer,
+            author=author,
+            text=text,
+            at=datetime.now(UTC),
+        )
+    )
     return len(c.messages) - 1
 
 
@@ -42,7 +51,15 @@ def revise(c, version, order, source, **details):
 
 def interpret(c, a, v):
     x = a.reading
-    evidence(c, x.evidence)
+    m = evidence(c, x.evidence)
+    require(m.text == x.evidence.quote, "Review the complete customer message")
+    require(
+        not x.area or x.intent == "request", "Only requests may set a delivery area"
+    )
+    require(
+        not x.permission or x.intent in ("request", "confirm"),
+        "A question cannot grant permission",
+    )
     require(
         not x.unread and x.intent != "unknown",
         "Clarify unread content before continuing",
@@ -66,6 +83,8 @@ def interpret(c, a, v):
             revise(c, v, order, "customer", evidence=x.evidence)
         c.conditions.extend(x.conditions)
         if x.permission:
+            if x.permission.split and c.po and c.po.single:
+                c.po_conflict = True
             c.permissions.append(x.permission)
             c.conditions.extend(x.permission.requirements)
         if x.support:
@@ -78,14 +97,18 @@ def interpret(c, a, v):
     c.pending.pop(0)
 
 
-def reply(c):
+def reply(c, version):
     if not c.messages or c.messages[-1].author != "customer":
         return "waiting"
     if c.pending:
         return "reading_required"
     if not c.suggestions:
         return "suggestion_needed"
-    return "check_revision"
+    return (
+        "unverified_suggestion"
+        if c.suggestions[-1].base + 1 == version
+        else "suggestion_stale"
+    )
 
 
 def accepted(c):
@@ -120,7 +143,8 @@ def view(w, c):
         r.next_step = "confirm"
     if c.confirmed and not c.review:
         r.blockers.append("Already confirmed")
-    if c.pending:
+        r.next_step = "confirmed"
+    elif c.pending:
         r.next_step = "read_message"
     elif r.blockers and r.next_step == "confirm":
         r.next_step = "resolve_blockers"
@@ -128,15 +152,43 @@ def view(w, c):
         offer and not accepted(c) and not any(x.offer == c.current for x in c.responses)
     ):
         r.next_step = "await_customer"
-    return dict(
-        version=w.version,
-        conversation=c,
-        order=c.order,
-        review=r,
-        can_confirm=not r.blockers,
-        status="needs_review" if c.review else "confirmed" if c.confirmed else "draft",
-        reply_state=reply(c),
-    )
+    if not r.next_step:
+        r.next_step = "resolve_blockers"
+    if c.cancel_requested or c.po_conflict or c.support:
+        r.next_step = "merchant_review"
+    return {
+        "version": w.version,
+        "conversation": c,
+        "order": c.order,
+        "review": r,
+        "can_confirm": not r.blockers,
+        "status": "needs_review"
+        if c.review
+        else "confirmed"
+        if c.confirmed
+        else "draft",
+        "reply_state": reply(c, w.version),
+        "proposed_change": bool(c.confirmed and c.order != c.confirmed.offer.order),
+        "condition_status": [
+            {
+                "requirement": term,
+                "status": (
+                    "unknown"
+                    if not r.options
+                    else "renegotiated"
+                    if offer
+                    and accepted(c)
+                    and term.kind in violations(c, offer.plan)
+                    and term.kind in ("by", "before", "single")
+                    else "unmet"
+                    if term.kind in violations(c, offer.plan if offer else r.options[0])
+                    else "supported"
+                ),
+            }
+            for term in c.conditions
+        ],
+        "cancellation_fallback": any(p.otherwise_cancel for p in c.permissions),
+    }
 
 
 def send_offer(w, c, a, v):
@@ -187,6 +239,9 @@ def respond(w, c, a):
     x = a.response
     m = evidence(c, x.evidence)
     require(c.current == x.offer and not accepted(c), "No matching unanswered offer")
+    require(
+        m.reply_to_offer == x.offer, "Require a customer reply linked to this offer"
+    )
     o = c.offers[x.offer]
     require(
         o.sent + 1 == x.evidence.message and x.evidence.quote == m.text,
@@ -208,6 +263,11 @@ def business(w, a):
     if a.kind == "workshop":
         require(a.batch in s.batches, "Unknown batch")
         b = s.batches[a.batch]
+        require(
+            not a.unavailable or a.ready is None,
+            "Unavailable batches cannot have a ready date",
+        )
+        b.unavailable = a.unavailable
         b.ready, b.source = a.ready, a.source
     elif a.kind == "courier":
         s.slots = a.slots
@@ -219,6 +279,14 @@ def business(w, a):
         s.stock[a.sku].available = a.available
     else:
         return False
+    key = (
+        a.kind
+        + "/"
+        + str(getattr(a, "batch", getattr(a, "sku", getattr(a, "product", "slots"))))
+    )
+    s.records[key] = RecordSource(
+        at=datetime.now(UTC), merchant=s.merchant.id, revision=w.version
+    )
     s.version += 1
     for c in w.chats.values():
         c.current = None
@@ -248,7 +316,11 @@ def transition(state: Workspace, cmd: Command):
     ):
         c.review = True
     if k == "customer":
-        c.pending.append(append(c, "customer", a.text))
+        require(
+            a.reply_to_offer is None or c.current == a.reply_to_offer,
+            "Unmatched customer reply",
+        )
+        c.pending.append(append(c, "customer", a.text, a.reply_to_offer))
     elif k == "interpret":
         interpret(c, a, v)
         c.current = None
@@ -274,6 +346,7 @@ def transition(state: Workspace, cmd: Command):
     elif k == "signed_po":
         append(c, "signed_po", a.text)
         c.po = a.terms
+        c.po_conflict = False
         c.current = None
     elif k == "correct":
         revise(

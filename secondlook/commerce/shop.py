@@ -1,19 +1,19 @@
-from datetime import date
+from datetime import UTC, date, datetime
+
 from .models import (
-    Shop,
-    Merchant,
-    Warehouse,
-    Stock,
-    Variant,
-    Workshop,
-    Product,
-    Price,
-    Workspace,
     Conversation,
     Customer,
+    Merchant,
     Message,
+    Price,
+    Product,
+    Shop,
+    Stock,
+    Variant,
+    Warehouse,
+    Workshop,
+    Workspace,
 )
-from datetime import datetime, timezone
 
 
 def demo():
@@ -65,7 +65,7 @@ def demo():
                 Message(
                     author="customer",
                     text=text,
-                    at=datetime(2026, 12, 28, tzinfo=timezone.utc),
+                    at=datetime(2026, 12, 28, tzinfo=UTC),
                 )
             ],
             pending=[0],
