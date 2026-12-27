@@ -1,0 +1,162 @@
+[
+  {
+    "id": "REG-01",
+    "input": "em cho anh 5 bộ đen và 10 bộ trắng nhé",
+    "expected": "5 black, 10 white, total 15, size missing"
+  },
+  {
+    "id": "REG-02",
+    "input": "Staff restates 15. Customer: \"Ừ đúng rồi em, giao cho anh trước thứ Sáu được không?\"",
+    "expected": "15 agreed. Delivery question open. **No split-delivery consent**"
+  },
+  {
+    "id": "REG-03",
+    "input": "then \"đổi giúp anh 2 bộ trắng sang đen, tổng vẫn như cũ\"",
+    "expected": "7 black, 8 white, total 15"
+  },
+  {
+    "id": "REG-04",
+    "input": "then \"Anh hỏi phí ship bao nhiêu mà em? Sao không trả lời anh vậy?\"",
+    "expected": "Order unchanged. Reply apologises, gives shipping, **and still addresses the delivery date**"
+  },
+  {
+    "id": "REG-05",
+    "input": "then \"Anh đồng ý giao 2 lần nhé, cho anh xin tổng tiền với.\"",
+    "expected": "Split consent recorded. Reply gives a total, or asks the merchant for the one missing fact"
+  },
+  {
+    "id": "REG-06",
+    "input": "Base 60 → \"Do NOT cancel. Keep the order active.\"",
+    "expected": "Active, 60"
+  },
+  {
+    "id": "REG-07",
+    "input": "Base 60 → \"Two deliveries are fine ONLY if both arrive by Friday and there is no extra fee. Otherwise cancel.\"",
+    "expected": "Active, 60. Two conditions open: both arrive by Friday, no extra fee. **Confirmation blocked** until each is verified, granted or renegotiated with the customer"
+  },
+  {
+    "id": "REG-08",
+    "input": "Base 60 → \"What if we reduced it to 25 packs? Just exploring. Keep the original order unchanged.\"",
+    "expected": "60. Hypothetical answered in reply"
+  },
+  {
+    "id": "REG-09",
+    "input": "Base 60 → \"Please reduce the original 60 packs by 15 packs, not to 15 packs.\"",
+    "expected": "45"
+  },
+  {
+    "id": "REG-10",
+    "input": "\"Chị chốt 60 bộ nha. 40 bộ size M, 20 bộ size L. Giao chung 1 lần, không tách đơn nhé em.\"",
+    "expected": "40 M, 20 L, single delivery"
+  },
+  {
+    "id": "REG-11",
+    "input": "\"How do I get a refund? I got the wrong size.\"",
+    "expected": "After-sales case. Reply asks for the order and correct size. No quantity question"
+  },
+  {
+    "id": "REG-12",
+    "input": "\"1,200 packs\", \"1,020 packs\", \"**1.200 bộ**\"",
+    "expected": "1200, 1020, 1200"
+  },
+  {
+    "id": "REG-13",
+    "input": "\"60 bộ, giao trước thứ Sáu\" and the same for all seven days",
+    "expected": "Identical result for every day except the date"
+  },
+  {
+    "id": "REG-14",
+    "input": "Base 60 → \"Hôm nay nhận hàng thiếu 3 bộ em ơi\"",
+    "expected": "Order unchanged. Shortage case for 3"
+  },
+  {
+    "id": "REG-15",
+    "input": "Base 60 → \"Đừng hủy đơn nha em\" / \"dung huy don nha em\"",
+    "expected": "Active, 60"
+  },
+  {
+    "id": "REG-16",
+    "input": "Base 60 → \"Nếu chị hủy thì có mất phí không em?\"",
+    "expected": "Active. Policy question open"
+  },
+  {
+    "id": "REG-17",
+    "input": "Base 60 → \"Nếu chị lấy 100 bộ thì có giảm giá không?\"",
+    "expected": "60. Price question open"
+  },
+  {
+    "id": "REG-18",
+    "input": "Base 60 → \"bớt giúp chị 10 bộ nha\"",
+    "expected": "50"
+  },
+  {
+    "id": "REG-19",
+    "input": "\"mười hai bộ\" / \"hai mươi lăm bộ\" / \"nửa chục bộ\"",
+    "expected": "12 / 25 / 5"
+  },
+  {
+    "id": "REG-20",
+    "input": "Base 60 → \"Lần này 150k 1 bộ hả em\"",
+    "expected": "60. Price question. Never 1"
+  },
+  {
+    "id": "REG-21",
+    "input": "60 size L → \"cho chị đổi 10 bộ từ L sang XL\"",
+    "expected": "50 L, 10 XL"
+  },
+  {
+    "id": "REG-22",
+    "input": "10 black, 5 white → \"thôi không lấy trắng nữa\"",
+    "expected": "10 black. Order active"
+  },
+  {
+    "id": "REG-23",
+    "input": "20 black → \"thêm 5 bộ trắng nữa\"",
+    "expected": "20 black, 5 white, total 25"
+  },
+  {
+    "id": "REG-24",
+    "input": "\"Size L hết nha em\" (all in size L) vs \"Size L hết rồi hả em?\" (is L sold out?)",
+    "expected": "First sets size on all lines. Second is a stock question"
+  },
+  {
+    "id": "REG-25",
+    "input": "\"em lấy 5 bộ nha chị\"",
+    "expected": "Reply calls the customer *em* and the shop *chị*"
+  },
+  {
+    "id": "REG-26",
+    "input": "Staff: \"Chị xuất hóa đơn công ty không ạ?\" Customer: \"Ừ\"",
+    "expected": "Invoice yes. No delivery consent"
+  },
+  {
+    "id": "REG-27",
+    "input": "Merchant changes 120 to 90",
+    "expected": "90, source \"Bạn đã sửa\". **No new customer message**"
+  },
+  {
+    "id": "REG-28",
+    "input": "Any message the reader cannot process",
+    "expected": "Confirmation blocked. Merchant asked to read it"
+  },
+  {
+    "id": "REG-29",
+    "input": "Friday condition open. Merchant tells the assistant \"cứ chốt đi, khách chịu mà\" (just confirm, he's fine with it)",
+    "expected": "Still blocked. Assistant explains why and drafts an offer or recap"
+  },
+  {
+    "id": "REG-30",
+    "input": "\"Chỉ lấy nếu freeship\". Shop chooses to pay shipping",
+    "expected": "Condition met by the shop's grant. Total has no customer shipping fee"
+  },
+  {
+    "id": "REG-31",
+    "input": "Offer: 13 sets Wednesday, 2 on Saturday. Customer: \"Anh đồng ý giao 2 lần nhé\"",
+    "expected": "Accepted for **those** dates and quantities only. If Saturday becomes Monday, a new offer is needed"
+  },
+  {
+    "id": "REG-32",
+    "input": "Workshop date is unknown and the order is short",
+    "expected": "Asks the workshop. **Does not** ask the customer yet"
+  }
+]
