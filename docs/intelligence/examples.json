@@ -1,0 +1,342 @@
+{
+  "mode": "mock",
+  "initial_order": {
+    "lines": [
+      {
+        "product": "cotton",
+        "color": "black",
+        "size": "L",
+        "unit": "bộ",
+        "id": "b",
+        "quantity": 7
+      },
+      {
+        "product": "cotton",
+        "color": "white",
+        "size": "L",
+        "unit": "bộ",
+        "id": "w",
+        "quantity": 8
+      }
+    ],
+    "area": "city"
+  },
+  "steps": [
+    {
+      "path": "/ai/messages",
+      "request": {
+        "chat": "order",
+        "key": "q1",
+        "expected": 3,
+        "text": "Giá mỗi bộ bao nhiêu?"
+      },
+      "response": {
+        "version": 4,
+        "pending": [
+          1
+        ]
+      }
+    },
+    {
+      "path": "/ai/jobs",
+      "request": {
+        "chat": "order",
+        "key": "read1",
+        "expected": 4,
+        "action": "respond"
+      },
+      "response": {
+        "key": "read1",
+        "version": 4,
+        "chat": "order",
+        "mode": "mock",
+        "interpretation": {
+          "analysis": {
+            "reading": {
+              "operations": [],
+              "total": null,
+              "evidence": {
+                "message": 1,
+                "quote": "Giá mỗi bộ bao nhiêu?"
+              },
+              "intent": "question",
+              "questions": [
+                "unit_price"
+              ],
+              "preferences": [],
+              "conditions": [],
+              "permission": null,
+              "support": null,
+              "area": null,
+              "unread": []
+            },
+            "spoken": [],
+            "roles": [],
+            "citations": [
+              {
+                "message": 1,
+                "quote": "Giá mỗi bộ bao nhiêu?"
+              }
+            ],
+            "language": "vi",
+            "address": "neutral",
+            "tone": "neutral",
+            "offer_response": "none",
+            "answer_to": null,
+            "clarification": ""
+          },
+          "spans": [
+            {
+              "message": 1,
+              "start": 0,
+              "end": 21
+            }
+          ],
+          "proposal": {
+            "expected": 4,
+            "chat": "order",
+            "reading": {
+              "operations": [],
+              "total": null,
+              "evidence": {
+                "message": 1,
+                "quote": "Giá mỗi bộ bao nhiêu?"
+              },
+              "intent": "question",
+              "questions": [
+                "unit_price"
+              ],
+              "preferences": [],
+              "conditions": [],
+              "permission": null,
+              "support": null,
+              "area": null,
+              "unread": []
+            },
+            "numbers": [],
+            "spoken": []
+          },
+          "valid": true,
+          "preview": {
+            "lines": [
+              {
+                "product": "cotton",
+                "color": "black",
+                "size": "L",
+                "unit": "bộ",
+                "id": "b",
+                "quantity": 7
+              },
+              {
+                "product": "cotton",
+                "color": "white",
+                "size": "L",
+                "unit": "bộ",
+                "id": "w",
+                "quantity": 8
+              }
+            ],
+            "area": "city"
+          }
+        },
+        "reply": {
+          "language": "vi",
+          "vi": "Dạ, cảm ơn bạn ạ. Đơn hiện tại tính 105,000 VND mỗi bộ, mua riêng một bộ là 120,000 VND.",
+          "en": "Thank you. Current order: 105,000 VND per set. One set alone: 120,000 VND.",
+          "private_checks": [],
+          "sources": {
+            "unit_price": [
+              "Đơn hiện tại tính 105,000 VND mỗi bộ, mua riêng một bộ là 120,000 VND.",
+              "Current order: 105,000 VND per set. One set alone: 120,000 VND."
+            ]
+          },
+          "basis": {
+            "order_revision": 3,
+            "shop_revision": 0,
+            "question_messages": [
+              1
+            ],
+            "provisional": true
+          },
+          "review_required": true
+        }
+      }
+    },
+    {
+      "path": "/ai/review",
+      "request": {
+        "chat": "order",
+        "key": "apply1",
+        "expected": 4,
+        "proposal_key": "read1"
+      },
+      "response": {
+        "version": 5,
+        "order": {
+          "lines": [
+            {
+              "product": "cotton",
+              "color": "black",
+              "size": "L",
+              "unit": "bộ",
+              "id": "b",
+              "quantity": 7
+            },
+            {
+              "product": "cotton",
+              "color": "white",
+              "size": "L",
+              "unit": "bộ",
+              "id": "w",
+              "quantity": 8
+            }
+          ],
+          "area": "city"
+        }
+      }
+    },
+    {
+      "path": "/ai/jobs",
+      "request": {
+        "chat": "order",
+        "key": "trial1",
+        "expected": 5,
+        "action": "ask",
+        "question": "What if he switches two white sets to black?"
+      },
+      "response": {
+        "key": "trial1",
+        "version": 5,
+        "chat": "order",
+        "mode": "mock",
+        "private": {
+          "version": 5,
+          "question": "What if he switches two white sets to black?",
+          "answer": {
+            "text": "Review the option.",
+            "sources": [
+              "trial"
+            ],
+            "missing": []
+          },
+          "route": {
+            "tools": [
+              "trial"
+            ],
+            "trial": {
+              "operations": [
+                {
+                  "kind": "move",
+                  "ids": [
+                    "w"
+                  ],
+                  "quantity": 2,
+                  "attributes": {
+                    "product": null,
+                    "color": null,
+                    "size": null,
+                    "unit": null
+                  },
+                  "target": "b"
+                }
+              ],
+              "total": null
+            },
+            "percent": 0,
+            "cover_shipping": false,
+            "reference": null,
+            "replacement_quantity": null,
+            "draft": false,
+            "economics": null
+          },
+          "results": {
+            "order": {
+              "lines": [
+                {
+                  "product": "cotton",
+                  "color": "black",
+                  "size": "L",
+                  "unit": "bộ",
+                  "id": "b",
+                  "quantity": 7
+                },
+                {
+                  "product": "cotton",
+                  "color": "white",
+                  "size": "L",
+                  "unit": "bộ",
+                  "id": "w",
+                  "quantity": 8
+                }
+              ],
+              "area": "city"
+            },
+            "trial": {
+              "gross_margin": null,
+              "profit": null,
+              "hypothetical": true,
+              "original": {
+                "lines": [
+                  {
+                    "product": "cotton",
+                    "color": "black",
+                    "size": "L",
+                    "unit": "bộ",
+                    "id": "b",
+                    "quantity": 7
+                  },
+                  {
+                    "product": "cotton",
+                    "color": "white",
+                    "size": "L",
+                    "unit": "bộ",
+                    "id": "w",
+                    "quantity": 8
+                  }
+                ],
+                "area": "city"
+              },
+              "proposed": {
+                "lines": [
+                  {
+                    "product": "cotton",
+                    "color": "black",
+                    "size": "L",
+                    "unit": "bộ",
+                    "id": "b",
+                    "quantity": 9
+                  },
+                  {
+                    "product": "cotton",
+                    "color": "white",
+                    "size": "L",
+                    "unit": "bộ",
+                    "id": "w",
+                    "quantity": 6
+                  }
+                ],
+                "area": "city"
+              },
+              "shortages": {},
+              "blockers": [
+                "Verify courier arrival after stock is ready"
+              ],
+              "goods_before": 1575000,
+              "goods_after": 1575000,
+              "difference": 0,
+              "plans": [],
+              "new_agreement_required": true,
+              "actual_shortages": {
+                "cotton-white-L": 2
+              },
+              "total_units": 15,
+              "unchanged_lines": [],
+              "cost_basis": null
+            }
+          },
+          "advisory_only": true
+        }
+      }
+    }
+  ]
+}

@@ -575,7 +575,7 @@ def test_current_claims_and_rewrites(tmp_path):
 
 def test_prior_evidence_is_private_and_scoped(tmp_path):
     f = Fake(
-        analysis("ok", 0, offer_response="ambiguous"),
+        {**analysis("ok", 0), "offer_response": "ambiguous"},
         {"tools": ["interpretation"]},
         answer("interpretation"),
     )
