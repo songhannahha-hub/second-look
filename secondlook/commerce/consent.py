@@ -34,7 +34,7 @@ WORDS = set(
     """ok oke okay okie oki okela oce uh uhm uhu um u uk vang da yes yep yeah yup ya sure deal done agree agreed accept accepted confirm
     confirmed perfect great good fine cool nice awesome correct right absolutely definitely alright approved approve ordered wonderful excellent brilliant lovely exactly indeed yay duyet dung cung iu yeu chot chuan duoc dc dk
     em anh chi shop ban minh co chu bac di con chau ad ban toi tui tao moi nguoi
-    a ah ha nha nhe nhen nghen nghe ne ni oi luon roi vay the di thoi_ do day la thi va cho giup gium dum voi_ hihi haha hehe hi
+    a ah ha nha nhe nhen nghen nghe ne ni oi luon roi vay the di thoi_ do day la thi va voi cho giup gium dum voi_ hihi haha hehe hi
     don hang nay do hang nhan giao ca het tat
     the that this it is to i we us me you my our your and for please now then all both everything order offer total delivery deliveries
     shipping price a an of on in at with_ will be are so just_ very""".split()
@@ -45,7 +45,7 @@ ASKING = set("""xin voi bao nhieu may tong tien gia ship phi gui cho biet khi na
 # set but "bỏ" is remove, "chị" is the customer but "chỉ" is only. Accented text must match exactly.
 EXACT = {
     "bo": {"bộ"}, "chi": {"chị"}, "cho": {"cho"}, "do": {"đó", "do"}, "quan": {"quần"}, "co": {"cô", "có"},
-    "tru": set(), "dung": {"đúng"}, "duyet": {"duyệt"}, "cung": {"cũng"}, "ca": {"cả"}, "la": {"là"}, "the": {"thế", "the"}, "nhan": {"nhận"}, "tao": {"tao"},
+    "tru": set(), "dung": {"đúng"}, "duyet": {"duyệt"}, "cung": {"cũng"}, "ca": {"cả"}, "la": {"là"}, "the": {"thế", "the"}, "nhan": {"nhận"}, "voi": {"với"}, "tao": {"tao"},
 }
 TRAPS = {"đổi", "đừng", "dừng", "bỏ", "chỉ", "đỏ"}
 DAYS = {
@@ -103,6 +103,56 @@ def swapped(offer, plain, known):
             known[m.start() : m.end()] = [None] * (m.end() - m.start())
 
 
+def partial(offer, shop, plain, known, money):
+    """A yes that names only part of the offer may be a yes to that part.
+
+    "Ok đen nha" uses nothing but the offer's own words. If any colour, size, item, day, count or
+    amount is named, the whole set has to be, or the merchant takes a look.
+    """
+
+    def flag(spots):
+        for a, b in spots:
+            known[a:b] = [None] * (b - a)
+
+    def named(options):
+        """options: {thing: names}. Flags what is named when some of the things are not."""
+        found = {}
+        for thing, names in options.items():
+            spots = [m.span() for n in names if n for m in re.finditer(rf"\b{re.escape(n)}\b", plain)]
+            if spots:
+                found[thing] = spots
+        if found and len(found) < len(options):
+            flag([x for spots in found.values() for x in spots])
+
+    lines, drops = offer.order.lines, offer.plan.drops
+    named({c: {flat(n) for n in color(c)} for c in {x.color for x in lines if x.color}})
+    named({z: {f"size {z.casefold()}"} for z in {x.size for x in lines if x.size}})
+    named({d.day: DAYS[d.day.weekday()] for d in drops})
+    own = {}
+    for key in {x.product for x in lines if x.product}:
+        p = shop.products.get(key)
+        own[key] = {w for n in ((p.name, p.name_en) if p else ()) if n for w in flat(n).split()} - {"bo", "set", "ao", "quan"}
+    if len(own) > 1:
+        named({k: v - set().union(*(o for j, o in own.items() if j != k)) for k, v in own.items()})
+    counts = [
+        m for m in re.finditer(r"(?<![\w.,/])\d{1,4}(?![\w.,/]*\d)", plain)
+        if not re.search(r"(thu |ngay |\bt|/ ?|(jan|dec|january|december|thang) )$", plain[: m.start()])
+        and not re.match(r" ?(/|lan\b|chuyen|dot\b|deliver|trip|shipment|k\b|(tr|trieu)\b|jan|dec|thang|st\b|nd\b|rd\b|th\b)", plain[m.end():])
+    ]  # fmt: skip
+    priced = [m.span() for m in MONEY.finditer(plain)]
+    counts = [m for m in counts if not any(a <= m.start() < b for a, b in priced)]
+    said = {int(m[0]) for m in counts}
+    whole = ({sum(x.quantity for x in lines)}, {x.quantity for x in lines}, {sum(d.items.values()) for d in drops})
+    if said and not any(w <= said for w in whole):
+        flag([m.span() for m in counts])
+    amounts = [m for m in MONEY.finditer(plain) if amount(m) in money]
+    if amounts and offer.plan.total not in {amount(m) for m in amounts}:
+        flag([m.span() for m in amounts])
+    # "All in white" claims one thing about everything.
+    if len({x.color for x in lines}) > 1:
+        flag([m.span() for m in re.finditer(rf"{EVERYTHING}(?: (in|mau|do))? ({'|'.join(re.escape(flat(n)) for x in lines for n in color(x.color) if n)})\b", plain)])
+
+
 def misplaced(plan, plain, known, text):
     """Restated terms must also be put together the way the offer has them.
 
@@ -118,7 +168,7 @@ def misplaced(plan, plain, known, text):
             if at:
                 days.append((min(at), d))
         numbers = [m for m in re.finditer(r"(?<![\w.,])\d{1,4}(?![\w.,]*\d)", piece) if all(known[a + m.start() : a + m.end()])]
-        numbers = [m for m in numbers if not re.search(r"(thu |ngay |t|/ ?)$", piece[: m.start()]) and not re.match(r" ?(/|lan|chuyen|dot|deliver|trip|k\b|tr)", piece[m.end():])]
+        numbers = [m for m in numbers if not re.search(r"(thu |ngay |t|/ ?)$", piece[: m.start()]) and not re.match(r" ?(/|lan|chuyen|dot|deliver|trip|k\b|(tr|trieu)\b)", piece[m.end():])]
         if len(days) == 1:
             d = days[0][1]
             fits = {sum(d.items.values()), *d.items.values()}
@@ -169,8 +219,6 @@ def leftover(text, offer, shop, asked=()):
             known[m.start() : m.end() + after.end()] = [True] * (m.end() + after.end() - m.start())
         elif int(m[0]) in counts and unit not in ("k", "tr", "h", "gio", "pm", "am", "thang", "month", "months", "percent"):
             clear(m)
-    swapped(offer, plain, known)
-    misplaced(plan, plain, known, text)
     n = len(plan.drops)
     for m in re.finditer(r"\b(mot|hai|one|two) (lan|chuyen|dot|deliver(y|ies)|trips?|shipments?)\b", plain):
         if {"mot": 1, "one": 1, "hai": 2, "two": 2}[m[1]] == n:
@@ -180,6 +228,10 @@ def leftover(text, offer, shop, asked=()):
             # "đợi hàng" waits for the goods, "đổi hàng" exchanges them. "đừng" is not "đúng".
             if not TRAPS & set(re.findall(r"\w+", text[m.start() : m.end()].casefold())):
                 clear(m)
+    # Checked last. These mark words again that were cleared one at a time.
+    swapped(offer, plain, known)
+    misplaced(plan, plain, known, text)
+    partial(offer, shop, plain, known, money)
     fine = WORDS | things | {"tong", "tien", "ship", "phi", "gia", "vnd", "dong"} | (ASKING if asked else set())
     accented = plain != text.casefold().replace("đ", "d")
     tones = {t for x in offer.order.lines for t in color(x.color)[0].split()}

@@ -79,3 +79,24 @@ def test_an_override_keeps_the_words_in_the_history(tmp_path):
     assert accept(d) == 409 and accept(d, acknowledge=True) == 200
     note = [e for e in d.c["events"] if e["type"] == "note" and e["kind"] == "accept"][-1]
     assert "xịn" in " ".join(note["words"])
+
+
+@pytest.mark.parametrize("text", [
+    "Ok đen nha", "ok chi trang nha", "Yes, the black", "Chốt 13 bộ nha", "Ok giao thứ Tư nha em", "Ok 2 bộ thứ Bảy", "Yes, 7",
+    "Ok, Wednesday please", "ok 8 bo nha", "chot thu 7", "Chốt 15 bộ đen", "Chốt giao 1 lần", "Ok, tổng 1.575.000 nha", "Ok all in white",
+])
+def test_naming_part_of_the_offer_is_not_a_plain_yes(sent, text):
+    """Found by attacking the rule: each of these uses only words the offer itself contains."""
+    from secondlook.commerce.consent import leftover
+
+    assert leftover(text, *sent)[0]
+
+
+@pytest.mark.parametrize("text", [
+    "Ok 15 bộ, chốt", "Yes, all 15 sets", "Ok 7 đen với 8 trắng", "ok 2 lần giao nha", "Ok thứ Tư với thứ Bảy nha",
+    "Yes, black and white, size L", "Ok 1605000", "yes 1,605,000 for 2 deliveries", "OK tổng 1 triệu 605 phải không em, chốt nha",
+])
+def test_restating_all_of_it_still_takes_one_tap(sent, text):
+    from secondlook.commerce.consent import leftover
+
+    assert leftover(text, *sent) == ([], False)
