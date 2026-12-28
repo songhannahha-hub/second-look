@@ -1,6 +1,10 @@
 # Validation record
 
-## Round 6A: the merchant desk
+## Round 6B offline checkpoint
+
+The original Codex worktree was recovered. See [comparison and results](docs/desk/RECONCILIATION.md) and the [five-conversation plan](docs/evaluation/SMOKE.md). Paid evaluation remains pending.
+
+## Round 6A: the merchant desk (historical record)
 
 The React prototype now runs on the real order engine through one local service. Codex's own Round 6A code was never pushed, so it was rebuilt from the verified prototype archive and commit `4749662`.
 

@@ -1,5 +1,7 @@
 # Second Look
 
+[Round 6B recovery and verification](docs/desk/RECONCILIATION.md) supersedes earlier recovery status.
+
 **[▶ Watch the narrated 90-second demo](https://cdn.jsdelivr.net/gh/songhannahha-hub/second-look@demo-video-v2/docs/video/second-look-90s.mp4)** · **[Open the live demo ↗](https://second-look-5gdy.onrender.com/)** · [Download MP4 (16.5 MB)](https://raw.githubusercontent.com/songhannahha-hub/second-look/refs/tags/demo-video-v2/docs/video/second-look-90s.mp4)
 
 [![Play the 90-second Second Look demo with English narration and captions.](docs/img/public/watch-demo.png)](https://cdn.jsdelivr.net/gh/songhannahha-hub/second-look@demo-video-v2/docs/video/second-look-90s.mp4)

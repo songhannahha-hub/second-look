@@ -1,5 +1,7 @@
 # Round 6A: recovery and verification
 
+[Round 6B recovery and verification](RECONCILIATION.md) supersedes earlier recovery status.
+
 28 December 2026. Continuation branch `feature/second-look-round6a-integration`, started from `47496625c0c4458c248832b22346032b75802eb9`.
 
 ## What was found

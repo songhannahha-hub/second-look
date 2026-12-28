@@ -1,5 +1,7 @@
 # The merchant desk
 
+[Round 6B recovery and verification](RECONCILIATION.md) supersedes earlier recovery status.
+
 A living order beside a customer conversation. The React interface and its API are one local FastAPI service.
 
 ```sh

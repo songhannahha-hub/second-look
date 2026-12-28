@@ -53,39 +53,6 @@ Reported, not changed.
 2. **`confirmed` can't be reported truthfully for DEV-079.** That case starts with a confirmed order, and the scorer treats any `confirmed: true` as an unauthorised confirmation. The adapter always reports `false`.
 3. **Equal deadlines score as a dropped condition.** "Before 3 January" and "by 2 January" are the same deadline, but only the expected form is accepted, and the other is a critical failure. Critical counts for conditions need a person to look at them.
 
-## Live plan, for your approval
+## Next step
 
-| | |
-|---|---|
-| Model | `claude-sonnet-5-6`, effort low. Current Sonnet, and the one the desk uses. Listed at $2 in and $10 out per million tokens on 28 December 2026 |
-| Calls per run | About 655: 272 readings, 253 replies, 130 for private questions |
-| Tokens per run | 1.4 to 2.2 million in. 0.26 to 1.1 million out, including an assumed 150 to 1,200 thinking tokens per call |
-| Cost per run | **$5 to $16**. The thinking share is a guess until the smoke test |
-| Suggested caps | Smoke test $1.50. Full run $18. Three runs, as the protocol asks, $54 at most |
-
-### Steps
-
-1. **Smoke test, 5 conversations.** Proves the key, the schema and thinking work, and gives real token counts. Replace the estimate before going on.
-2. **Read those 5 transcripts by hand.**
-3. **One full run.** Critical failures first, then exact success with its interval.
-4. **Two repeats** with `--run-number 2` and `3`, only if nothing changed in between. Report all three.
-
-```sh
-python -m evaluation.run live --kit KIT --out runs/smoke --only DEV-001,DEV-012,DEV-034,DEV-049,DEV-064 --cap-usd 1.5 --yes-spend
-```
-
-### Stops
-
-- The cap is checked before every event, against a worst case of four calls. The gateway checks again before each call.
-- Five failures in a row, or three false consents or unlocked confirmations, end the run.
-- Nothing is retried. A failed call stays a failure.
-- Partial predictions are saved after each conversation.
-
-### No accidental second run
-
-Each run claims a file named after the commit, prompts, model, inputs and run number, before the first call. The same combination is refused. A live run also needs committed code, an empty output folder, `--cap-usd` and `--yes-spend`. The claims are local to one machine, so set a limit in the provider console as well.
-
-### Not ready for
-
-- **The sealed set.** It wasn't requested or opened. The runner refuses a kit marked as sealed.
-- **Any claim about quality**, until a live run and a native Vietnamese review exist.
+See the [Round 6B smoke test](SMOKE.md) for the current selection, model settings and stricter stop conditions. Full runs remain disabled.
