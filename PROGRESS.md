@@ -1,5 +1,9 @@
 # Validation record
 
+## Round 6C: reliability before the first live run
+
+Terms can cover some of the items, a yes covers only the exact offer, spending has one lifetime record, and every live call leaves evidence. See [results, limits and reconciliation](docs/desk/ROUND_6C.md) and the [live smoke test](docs/evaluation/SMOKE.md), which is ready and **not yet run**.
+
 ## Round 6B offline checkpoint
 
 The original Codex worktree was recovered. See [comparison and results](docs/desk/RECONCILIATION.md) and the [five-conversation plan](docs/evaluation/SMOKE.md). Paid evaluation remains pending.

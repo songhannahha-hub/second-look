@@ -1,6 +1,6 @@
 # Second Look
 
-[Round 6B recovery and verification](docs/desk/RECONCILIATION.md) supersedes earlier recovery status.
+[Round 6C changes and results](docs/desk/ROUND_6C.md) is the current status. [Round 6B](docs/desk/RECONCILIATION.md) is history.
 
 **[▶ Watch the narrated 90-second demo](https://cdn.jsdelivr.net/gh/songhannahha-hub/second-look@demo-video-v2/docs/video/second-look-90s.mp4)** · **[Open the live demo ↗](https://second-look-5gdy.onrender.com/)** · [Download MP4 (16.5 MB)](https://raw.githubusercontent.com/songhannahha-hub/second-look/refs/tags/demo-video-v2/docs/video/second-look-90s.mp4)
 

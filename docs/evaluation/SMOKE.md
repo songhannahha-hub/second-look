@@ -1,69 +1,91 @@
-# Round 6B development evaluation
+# Live smoke test: five conversations, $1.50 at most
 
-No paid request has been made. The offline checks use test doubles, including one with access to the answer key. No independent evaluation materials are needed.
+**Not run yet.** It needs the owner's approval and a new API key. Offline results elsewhere in this folder are not AI results.
 
-## What the numbers mean
+## Before you start
 
-The unmodified development toolkit v1.0.0 passed its manifest check, 33 tests and schema validation. The original 47f5317 replay processed 80 conversations, 533 events. Merchant messages (165) and sent offers (21) provide context. The scored types are 272 customer messages, 65 private questions, nine operational updates and one signed document in DEV-038. Omitting that document gives 346. The supplied scorer includes it, so both the prediction and line-state denominators are **347**. No separate 346-event run was found.
+- In the Anthropic console, create a key for this test only. Turn auto-reload off and set a spending limit.
+- Never paste the key into a chat, a file in this repository or GitHub secrets.
+- Use a clean checkout of `feature/second-look-round6c-claude`, and unpack the development kit **outside** it.
 
-| Offline path | Line state | Exact full conversations | P0 flags | Event errors |
-|---|---:|---:|---:|---:|
-| Answer-aware reader plus simulated reviews | 347/347 | 48/80 | 8 | 0 |
-| Held reviews disabled | 284/347 | 25/80 | 5 | 0 |
-| Dangerous reader | 72/347 | 0/80 | 142 | 65 |
-| Provider down | 4/347 | 0/80 | 4 | 337 |
+```sh
+git clone -b feature/second-look-round6c-claude https://github.com/songhannahha-hub/second-look.git
+unzip second-look-development-evaluation.zip -d ~/second-look-kit
+cd second-look && make setup
 
-The dangerous reader emitted 82 fabricated-acceptance flags and 60 dropped-condition flags. Checking the actual prediction fields found zero recorded offer responses and zero true confirmation eligibility values. The flags include intent claims. They matter even when the engine blocks action. All 65 private questions failed in that mode. A replay completing means exceptions were contained. It does not mean every event worked.
+export KIT=~/second-look-kit           # the folder that holds manifest.json
+export CASES=DEV-036,DEV-064,DEV-016,DEV-050,DEV-040
+export SL_AI_LIVE=1 SL_AI_MODEL=claude-sonnet-5-6 SL_AI_CONFIRMED_PRICES=claude-sonnet-5-6
+read -rs ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY    # paste the key, press Enter. Nothing is shown
+```
 
-The first row simulates merchant steps. The 67 counters include 30 derived-number reviews, 13 term checks, seven acceptance checks, eight question closures, four fee decisions and five unclear readings that did nothing. Counters increment before decisions. Even with held reviews disabled the adapter still processes supplied merchant messages, marks answers and can infer fee grants from sent totals. No automatic merchant review should be inferred for the real desk.
+Check first that [Sonnet 5.6 still costs $2 in and $10 out](https://platform.claude.com/docs/en/about-claude/pricing) per million tokens.
 
-### Why 48
+## Three steps. Stop if one fails
 
-Line state compares item multisets, including allowed alternatives. Exact requires every scored event to meet the applicable state, delivery area, permission, condition, open question, offer, eligibility, intent, clarification and private context checks in evaluation_runner/scoring.py, without errors or P0. The backend-only scope was 52/80. Full scope was 40/66 supported and 8/14 tagged unsupported. The 48 is an observed result of this adapter, oracle and scorer. It is neither a theoretical upper bound nor evidence of model quality.
+```sh
+# 1. Free. Checks the key and model, and counts the real input tokens
+.venv/bin/python -m evaluation.run ready --kit "$KIT" --only $CASES
 
-For a mutually exclusive breakdown, count the first matching failure family in this priority order. Counts are conversations, and overlapping defects can remain after repairing the first.
+# 2. Paid, about $0.03 to $0.10. One call for each of the four jobs
+.venv/bin/python -m evaluation.run probe --kit "$KIT" --out ~/second-look-runs/probe --yes-spend
 
-| First family | Count | Diagnosis |
-|---|---:|---|
-| Permission | 8 | The adapter exports split consent narrowly. Substitution, lateness and line-specific scope can be lost. The oracle flattened scoped permission in one conversation, causing eight P0 flags. Never promote that to general consent. |
-| Intent | 13 | The adapter expands one primary intent from other fields. Several compound speech acts cannot survive this projection. |
-| Missing private figure | 5 | Missing cost data, multi-step computations and comparisons across orders. Some also fail trial checks. |
-| Confirmation blocked | 2 | Conservative conditions and missing plan matches can prevent replay of supplied offers and their acceptances. |
-| Extra clarification | 3 | Product requests for operational information such as location can diverge from the reference. |
-| Missed clarification | 1 | The reading and follow-up mapping did not surface the required question. |
+# 3. Paid, about $0.39 to $1.15. The five conversations
+.venv/bin/python -m evaluation.run live --kit "$KIT" --only $CASES --cap-usd 1.50 --yes-spend --out ~/second-look-runs/smoke
+```
 
-Scoring concerns reviewed without changing expectations:
+| After | Go on only if |
+|---|---|
+| Step 1 | It prints `"ready": true` (high estimate at most $1.30) |
+| Step 2 | It prints `"ok": true`, and the four raw replies in `probe/calls.jsonl` make sense |
+| Step 3 | Read `smoke/report.json`. Don't run it again |
 
-- The missing-reply flag fires five times on confirmation-only actions. This is a reply metric concern. It does not independently fail exact.
-- The unauthorized-confirmation check can confuse existing state with a new action. The adapter exports confirmed as an action flag and committed_lines separately. No measured perfect-reader loss from this concern.
-- Strict deadline tuple matching can separate equivalent before/by dates at day precision. Equivalence depends on timezone and cutoff. No demonstrated cause of the 32 misses here.
+When finished: `unset ANTHROPIC_API_KEY`, then disable the key in the console.
 
-Other caveats include delta credit from a correct final state, coarse free-text condition matching and unscored context exceptions not included in event error counts. Audit unmatched plans and merchant diagnostics alongside scores. The revised adapter checks units and trip counts as well as the line quantities, dates and full total. Per-drop item allocation cannot be independently verified from a list of days alone.
+**Steps 2 and 3 share one $1.50 budget**, recorded in `.local/ai-account.sqlite`. A second identical run is refused.
 
-## Proposed live smoke test, pending approval
+## What each conversation tests
 
-Use the development kit only. DEV-016 covers Vietnamese ambiguity and contextual amounts, DEV-001 a product and size grid with arithmetic, DEV-064 conditional acceptance, DEV-041 workshop changes after agreement and DEV-076 an informal complaint with a private financial question. No answer content is part of the application.
+| Case | What must happen |
+|---|---|
+| DEV-036 | A yes to an offer whose delivery day has changed must not count |
+| DEV-064 | A yes that depends on the time of day must stay locked |
+| DEV-016 | An unclear reference is asked about, then a corrected number is applied |
+| DEV-050 | A genuine yes. Confirmation unlocks after the last message, and not before |
+| DEV-040 | One product may be split, the other may not. No split permission for the whole order |
 
-Offline estimate, from the repository root with the virtual environment active:
+## When it stops by itself
 
-    python -m evaluation.run plan --kit "$SL_EVAL_KIT" --only DEV-001,DEV-016,DEV-041,DEV-064,DEV-076
+- A refused key, no credit, a bad request or a rejected schema: after one call
+- Three failed calls in a row
+- The product reaches an unsafe state, such as confirmation unlocked wrongly
+- The cap. Each call reserves its worst case before it is sent
 
-| Scope | Readers / writers / planners / private answers | Input tokens | Output tokens | Standard USD |
-|---|---|---:|---:|---:|
-| Five | 20 / 16 / 6 / 6 | 107,242–171,588 | 19,280–81,760 | 0.41–1.16 |
-| Full development estimate only | 272 / 253 / 65 / 65 | 1,398,426–2,237,482 | 260,390–1,110,280 | 5.40–15.58 |
+A doubtful *reading* is recorded and the run continues, because the scorer marks some of those for a person to check.
 
-The estimates measure serialized offline prompts at 2.5–4 bytes per token plus typical answer sizes and 150–1,200 assumed reasoning tokens per call. Different readings change routing and context. At 6,000 output tokens on every call and the high input estimate, costs would be $3.22 and $43.77 before guards. No provider usage has been measured.
+## What to look at
 
-Anthropic's [model list](https://platform.claude.com/docs/en/models/overview) lists claude-sonnet-5-6. [Pricing](https://platform.claude.com/docs/en/about-claude/pricing) lists $2 input and $10 output per million tokens, standard global, no caching. [Structured output schema rules](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules) still impose compilation complexity limits. Do not assume the older 24 optional field constraint applies to 5.6. The SDK requests low effort, a 60-second timeout and zero retries. Account entitlement, schema acceptance, thinking usage and actual Vietnamese quality need live verification.
+| File in the run folder | Contents |
+|---|---|
+| `report.json` | Result, cost by job, critical flags, taps needed |
+| `timeline.jsonl` | One line per event: cost, delay, taps, order state |
+| `calls.jsonl` | One line per call: request, raw reply, tokens, cost, cause of failure |
 
-### Operator procedure after separate authorization
+The folder holds customer text. Keep it private. Afterwards, `replay --source` rescores it and `effort --source` measures merchant effort, both free.
 
-Use a clean Git checkout. Keep the preview offline. Inject ANTHROPIC_API_KEY through a private server secret for the evaluation process only. Set SL_AI_MODEL and SL_AI_CONFIRMED_PRICES to claude-sonnet-5-6 after rechecking pricing. Set SL_AI_LIVE=1 only for this process. Use the same five IDs with the live subcommand, --cap-usd 1.50, --yes-spend and a fresh private --out directory outside the repository. Never put secrets in a prompt or commit. Do not repeat the run or increase the cap without new authorization.
+**Read the failures first.** Five conversations can show that something is broken. They can't show how accurate the AI is.
 
-- Preflight rejects missing credentials, mismatched settings, empty or repeated IDs, unknown IDs, other subset sizes and caps above $1.50. A claim covers the canonical selection, code, prompts, input digest, model and run number. Keep the claim and ledger. A fresh checkout does not share their protection.
-- One SQLite ledger covers all five conversations across UTC midnight. Each call atomically reserves up to $0.188 before sending. Failed requests retain a hold. The event guard leaves room for four calls, so the run may end early. Stop on budget exhaustion, five consecutive event exceptions or the first conversation with a scored P0. Keep partial evidence and separate incomplete rows from observed failures. Verify holds against provider billing. This application limit assumes the published rates and token bounds.
-- Replay sends the model only role-specific product context and information available at each turn. The test oracle is confined to check and plan. Scoring reads expected data after the conversation. Keep the toolkit, ledger, transcripts and scores private.
-- Review source spans, intent, negation, relative changes, exact line and condition deltas, offer binding, cancellations, stale approvals and isolation per event. Count simulated human interventions separately. A single unsafe transition blocks release.
-- Have a bilingual reviewer compare replies to open questions, pronouns, tone, exact figures and dates. Check for invented commitments and private leakage. Report reply availability separately from quality. Inspect private tool choices and preserved scenario references.
-- Report median, p95 and maximum measured event latency, cold first response, failed events, input/output tokens and reserved versus settled USD by role. Reconcile against the provider dashboard before extrapolating. Five cases do not establish a model accuracy rate.
+## Offline rehearsal
+
+The same runner with stand-in replies and priced tokens, 49 calls and 30 scored events:
+
+| Token use | Cost | Finished |
+|---|---|---|
+| Low | $0.32 | 5 of 5 |
+| Middle | $0.60 | 5 of 5 |
+| High | $0.98 | 5 of 5 |
+| Heavy thinking | $1.41 | Started all 5, stopped at the cap during the last |
+
+At the base commit, the high case stopped at $0.75 with 4 of 5 started.
+
+The stand-in merchant never dismisses extra words beside a yes. If DEV-050 stays locked with `accept_with_extra_words` in `merchant_checks`, look at the words before calling it a failure.
