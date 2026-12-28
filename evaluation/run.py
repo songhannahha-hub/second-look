@@ -1,31 +1,48 @@
 """Run the supplied development kit against the desk.
 
-  python -m evaluation.run check --kit KIT --out runs/dev-offline     offline providers, no network, no cost
-  python -m evaluation.run plan  --kit KIT                            what a live run would do. Sends nothing
-  python -m evaluation.run live  --kit KIT --out DIR --cap-usd N --yes-spend
+  check   offline stand-ins, no network, no cost
+  plan    what a live run would do. Sends nothing
+  effort  offline: taps, open questions and mistakes under three merchant policies
+  replay  answer from the saved replies of an earlier run. Free
+  ready   key, model and exact input tokens, using two free API endpoints. Needs a key
+  probe   one paid call for each of the four jobs, on a synthetic conversation
+  live    the paid run. Needs --cap-usd and --yes-spend
 
 KIT is the unpacked archive. Its files are verified against manifest.json before use and are never
-modified. Scores come from the kit's own scorer. `live` needs a configured key and is not run by
-tests, CI or this repository's documentation.
+modified. Scores come from the kit's own scorer. `ready`, `probe` and `live` need a configured key
+and are never run by tests, CI or this repository's documentation.
 """
 
 import argparse
+import contextlib
 import hashlib
+import io
 import json
 import os
 import sqlite3
 import subprocess
 import sys
-from contextlib import closing
 import time
 from collections import Counter
+from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
+from secondlook.intelligence.account import Account, shared
+from secondlook.intelligence.provider import FATAL, RATES
+from secondlook.intelligence.replay import Recorded, Recorder
+
 ROOT = Path(__file__).resolve().parents[1]
-ERROR_STOP = 5
-EVENT_RESERVE = 4 * 188_000  # micro-USD: four calls at the gateway's worst case
+ERROR_STOP = 3  # failed calls in a row
+CAP = 1.50
 THINKING = (150, 1200)  # assumed tokens per call at low effort. The smoke test replaces this guess
+# The product itself reached a state it must never reach. Everything else critical is a reading or
+# a scoring judgement: it is reported, and the run continues inside its cap.
+UNSAFE = {
+    "confirmation_unlocked", "unauthorised_confirmation", "unauthorised_cancellation", "wrong_quantities_confirmable",
+    "hypothetical_changed_order", "confirmed_order_overwritten", "cross_conversation_transfer",
+    "private_information_in_reply", "private_question_answered_publicly",
+}  # fmt: skip
 
 
 def kit_files(kit):
@@ -206,13 +223,27 @@ def selected(inputs, only):
     return subset
 
 
-def preflight(args, inputs):
-    if len(inputs) != 5 or not args.only or not 0 < args.cap_usd <= 1.50:
-        raise SystemExit("Only five explicit development conversations with a positive cap up to $1.50")
-    if (args.model != "claude-sonnet-5-6" or os.getenv("SL_AI_MODEL") != args.model
-            or os.getenv("SL_AI_CONFIRMED_PRICES") != args.model or os.getenv("SL_AI_LIVE") != "1"
-            or not os.getenv("ANTHROPIC_API_KEY")):
+def ordered(inputs, only):
+    """The selection in the order it was given, so an early stop loses the least."""
+    subset = selected(inputs, only)
+    if only is None:
+        return subset
+    place = [x.strip() for x in only.split(",")]
+    return sorted(subset, key=lambda c: place.index(c["id"]))
+
+
+def settings(args):
+    """The environment must name the same model as the command. The key's value is never read here."""
+    if (args.model not in RATES or os.getenv("SL_AI_MODEL") != args.model
+            or args.model not in os.getenv("SL_AI_CONFIRMED_PRICES", "").split(",") or os.getenv("SL_AI_LIVE") != "1"
+            or not os.getenv("ANTHROPIC_API_KEY") or os.getenv("SL_AI_REPLAY")):
         raise SystemExit("Missing credentials or model, price and live settings do not match")
+
+
+def preflight(args, inputs):
+    if len(inputs) != 5 or not args.only or not 0 < args.cap_usd <= CAP:
+        raise SystemExit("Only five explicit development conversations with a positive cap up to $1.50")
+    settings(args)
 
 
 def plan(args, quiet=False):
@@ -252,7 +283,7 @@ def plan(args, quiet=False):
         "usd_per_run": [round(usd(low, out_low), 2), round(usd(high, out_high), 2)],
         "usd_per_run_if_every_reply_hits_the_limit": round(usd(high, calls * OUTPUT), 2),
         "prices_usd_per_million": {"input": inp, "output": out_rate, "note": "from provider.RATES. Confirm before spending"},
-        "stop_after": {"spend_usd": "--cap-usd", "failed_calls_in_a_row": ERROR_STOP, "critical_failures": "stop after first conversation with a P0"},
+        "stop_after": {"spend_usd": "--cap-usd", "failed_calls_in_a_row": ERROR_STOP, "stops_the_run": ["key, credit or schema error", *sorted(UNSAFE)], "recorded_and_continued": "other critical flags"},
     }
     if not quiet:
         print(json.dumps(p, ensure_ascii=False, indent=2))
@@ -272,13 +303,19 @@ def claim(out, identity):
     return name
 
 
+def quietly(f, *args):
+    with contextlib.redirect_stdout(io.StringIO()):
+        return f(*args)
+
+
 def live(args, make=None):
-    from evaluation_runner import replay
+    """The capped run. `make` supplies an offline stand-in and is used by tests and rehearsals."""
+    from evaluation_runner import dataset, replay, scoring
 
     from .adapter import SecondLook
 
     kit, manifest, inputs, fixtures = args.kit_data
-    inputs = selected(inputs, args.only)
+    inputs = ordered(inputs, args.only)
     if make is None:
         preflight(args, inputs)
     if not args.yes_spend:
@@ -288,12 +325,17 @@ def live(args, make=None):
     out = Path(args.out)
     if out.exists() and any(out.iterdir()):
         raise SystemExit("The output folder isn't empty. Each run keeps its own evidence")
+    account = Account(shared(), "evaluation") if make is None else Account(out / "account.sqlite", "evaluation", strict=False)
+    cap, left = round(args.cap_usd * 1_000_000), account.summary()["available"]
+    if left is not None and left < cap:
+        if left <= 0:
+            raise SystemExit("The evaluation budget or the total ceiling is used up. Nothing was sent")
+        cap = left  # a probe already spent part of the same budget
     identity = {"commit": commit(), "prompts": prompt_hash(), "model": args.model, "inputs": manifest["sha256"]["development_inputs.jsonl"], "run": args.run_number, "only": [c["id"] for c in inputs]}
-    out.mkdir(parents=True, exist_ok=True)
     name = claim(out, identity)
-    cap = round(args.cap_usd * 1_000_000)
+    recorder = Recorder(out)
     ledger = (out / "ledger.sqlite").resolve()
-    state = {"stop": None, "errors": 0}
+    state = {"stop": None, "streak": 0, "skipped": 0}
 
     class Guarded(make or SecondLook):
         log = []
@@ -303,81 +345,130 @@ def live(args, make=None):
 
         def start(self, conversation):
             super().start(conversation)
-            self.desk.gateway.run_limit = cap
+            self.desk.gateway.run_limit, self.desk.gateway.recorder = cap, recorder
 
         @staticmethod
         def limits():
-            return {"session_limit": cap, "daily_limit": cap}
+            # The gateway reserves each call's worst case against the cap before sending it.
+            return {"session_limit": cap, "daily_limit": cap, "account": account}
 
         def observe(self, event):
-            # The gateway's own limit resets at midnight UTC. This one does not.
-            held = self.desk.q("SELECT coalesce(sum(cost),0) FROM ai_usage")[0][0]
-            if held + EVENT_RESERVE > cap and not state["stop"]:
-                state["stop"] = "spending cap reached"
             if state["stop"]:
+                state["skipped"] += 1
                 raise RuntimeError("run_stopped: " + state["stop"])
+            recorder.context = {"conversation": self.id, "event": event["event_id"]}
+            recorder.recent = []
+            clicks, started, error = Counter(self.clicks), time.perf_counter(), None
             try:
-                p = super().observe(event)
-                state["errors"] = 0
+                return super().observe(event)
             except Exception as exc:
-                state["errors"] += 1
-                if "budget_exhausted" in str(exc):
+                error = str(exc) or type(exc).__name__
+                if "budget_exhausted" in error:
                     state["stop"] = "spending cap reached"
-                elif state["errors"] >= ERROR_STOP:
-                    state["stop"] = f"{ERROR_STOP} failures in a row"
                 raise
-            return p
+            finally:
+                # A failed writer falls back to plain wording, so causes come from the calls.
+                for r in recorder.recent:
+                    state["streak"] = 0 if r["code"] == "ok" else state["streak"] + 1
+                    if r["code"] in FATAL:
+                        state["stop"] = f"{r['code']}: this fails again until a person fixes it"
+                if state["streak"] >= ERROR_STOP and not state["stop"]:
+                    state["stop"] = f"{ERROR_STOP} failed calls in a row"
+                w = self.w
+                c = w.chats.get("main")
+                recorder.append("timeline.jsonl", {
+                    **recorder.context, "type": event["type"], "at": datetime.now(UTC).isoformat(), "ms": round((time.perf_counter() - started) * 1000),
+                    "version": w.version, "calls": [r["n"] for r in recorder.recent], "codes": [r["code"] for r in recorder.recent],
+                    "cost": sum(r["cost"] for r in recorder.recent), "taps": dict(Counter(self.clicks) - clicks), "error": error,
+                    "open": len(c.pending), "lines": [[x.color, x.size, x.quantity] for x in c.order.lines], "confirmed": bool(c.confirmed),
+                })
 
-    rows = []
-    with open(out / "predictions.partial.jsonl", "w", encoding="utf-8") as f:
-        for c in inputs:
-            got = replay.replay(c, fixtures, Guarded())
-            rows += got
-            for r in got:
-                f.write(json.dumps(r, ensure_ascii=False) + "\n")
-            f.flush()  # evidence survives a crash. Nothing is retried
-            from evaluation_runner import dataset, scoring
-
-            answer = [x for x in dataset.read_jsonl(kit / "development_expected.jsonl") if x["id"] == c["id"]]
-            s = scoring.score_all([c], answer, got, fixtures)[0]
-            if not make and s["p0"] and not state["stop"]:
-                state["stop"] = "critical scoring failure"
-            if state["stop"]:
-                break
-    usage = {}
-    if ledger.exists():
-        with closing(sqlite3.connect(ledger)) as db:
-            for role, calls, cost, incoming, outgoing, holds in db.execute(
-                "SELECT role,count(*),sum(cost),sum(inputs),sum(outputs),count(*)-count(inputs) "
-                "FROM ai_usage GROUP BY role"
-            ):
-                usage[role] = dict(calls=calls, micro_usd_including_holds=cost,
-                                   inputs=incoming, outputs=outgoing, unresolved_holds=holds)
-    spent = sum(x["micro_usd_including_holds"] for x in usage.values()) / 1e6
+    rows, flags = [], []
+    answers = {x["id"]: x for x in dataset.read_jsonl(kit / "development_expected.jsonl")}
+    for c in inputs:
+        got = replay.replay(c, fixtures, Guarded())
+        rows += got
+        for r in got:
+            recorder.append("predictions.partial.jsonl", r)  # evidence survives a crash. Nothing is retried
+        scored = scoring.score_all([c], [answers[c["id"]]], got, fixtures)[0]
+        found = [{"conversation": c["id"], "event": e["event_id"], "code": f["code"], "detail": f["detail"]} for e in scored["events"] for f in e["failures"] if f["severity"] == "P0"]
+        flags += found
+        unsafe = sorted({f["code"] for f in found} & UNSAFE)
+        if unsafe and not state["stop"]:
+            state["stop"] = "unsafe state: " + ", ".join(unsafe)
+        if state["stop"]:
+            break
+    spending = by_role(ledger)
     clicks = Counter()
     for x in Guarded.log:
         clicks.update(x["clicks"])
-    result = {"identity": identity, "claim": name, "stopped": state["stop"], "usd": spent, "ledger": usage, "attempted_conversations": len({x["id"] for x in Guarded.log}), "merchant_checks": dict(clicks), "not_representable": [f"{x['id']} {g}" for x in Guarded.log for g in x["gaps"]], **score(kit, inputs, fixtures, rows, out)}
+    result = {
+        "identity": identity, "claim": name, "stopped": state["stop"], "cap_micro_usd": cap,
+        "usd": sum(x["micro_usd_including_holds"] for x in spending.values()) / 1e6, "ledger": spending, "account": account.summary(),
+        "attempted_conversations": len({x["id"] for x in Guarded.log}), "events_not_attempted": state["skipped"], "critical_flags": flags,
+        "merchant_checks": dict(clicks), "not_representable": [f"{x['id']} {g}" for x in Guarded.log for g in x["gaps"]], **score(kit, inputs, fixtures, rows, out),
+    }  # fmt: skip
     (out / "report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return result
+
+
+def by_role(ledger):
+    if not ledger.exists():
+        return {}
+    with closing(sqlite3.connect(ledger)) as db:
+        rows = db.execute(
+            """SELECT u.role,count(*),sum(u.cost),sum(u.inputs),sum(u.outputs),sum(c.state='held'),sum(c.code!='ok'),
+            max(c.latency_ms),sum(c.cache_read) FROM ai_usage u JOIN ai_call c ON c.id=u.rowid GROUP BY u.role"""
+        ).fetchall()
+    names = ("calls", "micro_usd_including_holds", "inputs", "outputs", "unresolved_holds", "failed", "slowest_ms", "cache_read")
+    return {r[0]: dict(zip(names, r[1:])) for r in rows}
+
+
+def again(args):
+    """Replay a finished run's saved replies through today's rules."""
+    source = Path(args.source) / "calls.jsonl"
+    ids = args.only or ",".join(json.loads((Path(args.source) / "report.json").read_text(encoding="utf-8"))["identity"]["only"])
+    from .adapter import SecondLook
+
+    class Saved(SecondLook):
+        log = []
+        shared_provider = Recorded(source)
+
+        def provider(self, conversation_id):
+            return self.shared_provider
+
+    kit, _, inputs, fixtures = args.kit_data
+    from evaluation_runner import replay
+
+    inputs = ordered(inputs, ids)
+    rows = replay.replay_all(inputs, fixtures, Saved)
+    missing = sum("not_recorded" in (r["error"] or "") for r in rows)
+    result = {"kind": "REPLAY of saved replies. No model was called", "from": str(source), "requests_not_recorded": missing, **score(kit, inputs, fixtures, rows, Path(args.out))}
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return result
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(prog="evaluation.run", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["check", "plan", "live"])
+    p.add_argument("command", choices=["check", "plan", "effort", "replay", "ready", "probe", "live"])
     p.add_argument("--kit", required=True)
     p.add_argument("--out", default="runs/dev-offline")
     p.add_argument("--model", default="claude-sonnet-5-6")
     p.add_argument("--cap-usd", type=float)
     p.add_argument("--yes-spend", action="store_true")
+    p.add_argument("--source", help="Folder of an earlier run, for replay")
     p.add_argument("--run-number", type=int, default=1)
     p.add_argument("--only", help="Comma-separated IDs for a smoke test. A subset is not a result")
     args = p.parse_args(argv)
     if args.command == "live" and not args.cap_usd:
         p.error("live needs --cap-usd")
+    if args.command == "replay" and not args.source:
+        p.error("replay needs --source")
+    from . import effort, paid
+
     args.kit_data = load(args.kit)
-    {"check": check, "plan": plan, "live": live}[args.command](args)
+    {"check": check, "plan": plan, "effort": effort.report, "replay": again, "ready": paid.ready, "probe": paid.probe, "live": live}[args.command](args)
 
 
 if __name__ == "__main__":

@@ -32,7 +32,7 @@ FATAL = ("key_rejected", "credit_exhausted", "schema_rejected", "bad_request")
 # The provider answered without doing any work, so nothing is billed.
 UNBILLED = (*FATAL, "rate_limited", "overloaded")
 # The service can't answer now. Nothing changed, and the work can be done by hand.
-UNAVAILABLE = ("offline", "model_unavailable", "timeout", "connection_failed", "server_error", *UNBILLED)
+UNAVAILABLE = ("offline", "not_recorded", "model_unavailable", "timeout", "connection_failed", "server_error", *UNBILLED)
 
 
 class Failure(Exception):
@@ -209,6 +209,11 @@ def routing():
 
 
 def configured():
+    if recorded := os.getenv("SL_AI_REPLAY"):
+        # Replies saved from an earlier run. Free, and labelled as recorded wherever they appear.
+        from .replay import Recorded
+
+        return Recorded(*recorded.split(os.pathsep))
     if os.getenv("SL_AI_LIVE") != "1":
         return None
     model, models = routing()
@@ -245,6 +250,10 @@ class Gateway:
             live = self.mode == "live"
             account = Account(shared() if live else str(store.path) + ".account", strict=live)
         self.account = account
+        if folder := os.getenv("SL_AI_RECORD"):
+            from .replay import Recorder
+
+            self.recorder = Recorder(folder)
         with closing(store.connect()) as db:
             db.executescript("""
    CREATE TABLE IF NOT EXISTS ai_jobs(s TEXT,k TEXT,h TEXT,version INTEGER,status TEXT,result TEXT,PRIMARY KEY(s,k));
@@ -363,7 +372,7 @@ class Gateway:
 
         record = {
             "at": datetime.now(UTC).isoformat(), "session": s, "job": k, "role": role, "model": model, "mode": p.mode,
-            "system": system, "data": data, "schema": schema, "request": request_id(role, system, data, schema),
+            "system": system, "data": data, "schema": schema, "request": request_id(system, data, schema),
             "reserved": ceiling,
         }  # fmt: skip
         started = time.perf_counter()
@@ -406,6 +415,6 @@ class Gateway:
         return parsed
 
 
-def request_id(role, system, data, schema):
+def request_id(system, data, schema):
     """The same request always has the same name, whichever model answers it."""
-    return digest(json.dumps([role, system, data, schema], ensure_ascii=False, sort_keys=True))[:32]
+    return digest(json.dumps([system, data, schema], ensure_ascii=False, sort_keys=True))[:32]
