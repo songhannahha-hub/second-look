@@ -68,7 +68,8 @@ TOGETHER = re.compile(
 NOT_NEEDED = re.compile(r"\b(khong can|khoi can|khoi|khong nhat thiet|no need|needn.?t|(don|doesn).?t (have|need) to|not necessarily)\b")
 EITHER = re.compile(r"\b(cung (duoc|ok\w*|dc|xong|khong sao)|either way|whichever|(is|are|would be) (also )?(fine|ok|okay))\b")
 ASKED = re.compile(r"(\?|\bduoc (khong|ko|k|hong|hem)\b)")
-JOINT = re.compile(r"[,.;:!\n]+|\b(?=(?:nhung|con|rieng|ma|but|except|while|though|however|whereas)\b)")
+# A comma or point inside a number, as in 1.605.000, doesn't end a piece.
+JOINT = re.compile(r"(?:(?<!\d)[,.]|[,.](?!\d)|[;:!\n])+|\b(?=(?:nhung|con|rieng|ma|but|except|while|though|however|whereas)\b)")
 
 
 def clauses(text):

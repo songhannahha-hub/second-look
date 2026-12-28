@@ -21,7 +21,7 @@ from ..commerce.changes import Blocked
 from ..commerce.models import Amount, Change, Condition, ConditionKind, Model, Text
 from ..commerce.wording import Voice
 from ..intelligence.provider import Failure
-from .service import CUE_TEXT, Cue, Desk, DraftConflict, LineEdit, ManualReading
+from .service import CUE_TEXT, Added, Cue, Desk, DraftConflict, LineEdit, ManualReading
 
 STATIC = Path(__file__).with_name("static")
 COOKIE = "second_look_desk"
@@ -174,6 +174,8 @@ def create_app(path=".local/desk.sqlite", provider="auto", **limits):
         body = {"code": "blocked", "detail": str(exc)}
         if str(exc).startswith("STALE"):
             body["code"] = "stale"
+        elif isinstance(exc, Added):
+            body.update(code="added", words=exc.words)
         elif isinstance(exc, Cue):
             body.update(code="cue", cues=[CUE_TEXT[k] for k in exc.found])
         elif isinstance(exc, DraftConflict):

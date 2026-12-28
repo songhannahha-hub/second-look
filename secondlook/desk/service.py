@@ -17,6 +17,7 @@ from ..commerce.commands import Command
 from ..commerce.engine import accepted, material
 from ..commerce.models import Change, Condition, Model, Reading, Text
 from ..commerce.proposals import Proposal, Unsupported, validate
+from ..commerce.consent import leftover
 from ..commerce.scope import together
 from ..commerce.wording import Voice, vnd
 from ..intelligence import phrases
@@ -56,7 +57,7 @@ STYLES = {"default": "generate", "short": "shorten", "friendly": "friendlier", "
 # Words that usually carry a condition, deadline or cancellation. They never change an order.
 # They only stop a person from waving such a message through by accident.
 CUES = {
-    "condition": r"\b(neu|chi khi|chi lay|mien la|voi dieu kien|khong thi|if|only|unless|provided|as long as|otherwise)\b",
+    "condition": r"\b(neu|chi khi|chi lay|mien la|voi dieu kien|khong thi|if|only if|only when|unless|provided|as long as|otherwise)\b",
     "fee": r"\b(free ?ship\w*|mien phi|khong (them|ton|mat) (phi|ship)|no extra|free (delivery|shipping))\b",
     "deadline": r"\b(truoc (thu|ngay|chu nhat|tet|\d)|kip|cham nhat|before|by (mon|tue|wed|thu|fri|sat|sun|tomorrow|the)|deadline)",
     "cancel": r"\b(huy|cancel\w*|khong lay nua|bo don)\b",
@@ -80,6 +81,14 @@ class Cue(Blocked):
     def __init__(self, found):
         super().__init__("Record what this message requires, or confirm that it requires nothing")
         self.found = found
+
+
+class Added(Blocked):
+    """The customer said yes and something more."""
+
+    def __init__(self, words):
+        super().__init__("Check the extra words before recording a yes")
+        self.words = words
 
 
 class DraftConflict(Blocked):
@@ -317,15 +326,20 @@ class Desk:
                 questions = held["analysis"]["reading"]["questions"]
             else:
                 questions = []
-            found = cues(m.text)
-            if decision == "accept" and found and not acknowledge:
-                raise Cue(found)
-            require(decision != "accept" or not found, "Record the possible terms first, or ask for a clear answer to a new offer.")
+            found = []
+            if decision == "accept":
+                found, conditional = leftover(m.text, c.offers[c.current], w.shop, questions)
+                if conditional and not acknowledge and cues(m.text):
+                    raise Cue(cues(m.text))
+                require(not conditional, "Their yes depends on something. Record the condition, then send updated terms")
+                if found and not acknowledge:
+                    raise Added(found)
             w = self.run(sid, chat, {
                 "kind": "response", "attested": True, "questions": questions,
                 "response": {"offer": c.current, "decision": decision, "evidence": quote},
             }, expected, key)
-            self.note(sid, chat, w.version, decision, {"message": i, "cues": found})
+            # An override is kept in the history with the words the merchant was shown.
+            self.note(sid, chat, w.version, decision, {"message": i, "cues": found, "words": found})
             return w
         require(decision == "apply" and held and held["attestable"], "This message needs your own reading")
         proposal = json.loads(json.dumps(held["proposal"]))
@@ -913,7 +927,8 @@ class Desk:
                     "reply": self.suggestion(sid, w, k, order["options"], order["next"]),
                     "pending": None if pending is None else {
                         "rejected": self.rejected(sid, k),
-                        "message": pending, "count": len(c.pending), "answers_offer": linked, "terms": terms_of(c.offers[c.current]) if linked else None, "cues": [CUE_TEXT[x] for x in cues(c.messages[pending].text)],
+                        "message": pending, "count": len(c.pending), "answers_offer": linked, "terms": terms_of(c.offers[c.current]) if linked else None,
+                        "extra": self.extra(w, c, held) if linked else None, "cues": [CUE_TEXT[x] for x in cues(c.messages[pending].text)],
                         "held": None if not held else self.held_view(w, c, held, linked),
                     },
                     "likely_answered": self.likely_answered(w, k),
@@ -928,6 +943,13 @@ class Desk:
             "inbox": inbox,
             "chat": selected,
         }
+
+    @staticmethod
+    def extra(w, c, held):
+        """Words beside the yes, for the merchant to look at before recording it."""
+        asked = held["analysis"]["reading"]["questions"] if held else ()
+        words, conditional = leftover(c.messages[c.pending[0]].text, c.offers[c.current], w.shop, asked)
+        return {"words": words, "conditional": conditional}
 
     def held_view(self, w, c, held, linked):
         """What the reader understood and why it stopped, in words the merchant can check."""

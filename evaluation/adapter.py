@@ -79,6 +79,9 @@ class SecondLook:
 
     log = []  # harness diagnostics across conversations, never scored
     approves = True  # False: nobody presses anything, which shows what the software does alone
+    # When the desk shows words beside a yes, only a person can say they add nothing. A stand-in
+    # can't, so by default it leaves the yes unrecorded and the count says how often that happened.
+    dismisses = False
 
     def provider(self, conversation_id):
         p = configured()
@@ -208,6 +211,10 @@ class SecondLook:
         if kind == "unclear" or not self.approves:
             return False  # the reply asks the customer, and the message stays open
         step = kind if kind in ("accept", "refuse") else "apply"
+        if kind == "accept" and view["extra"]["words"]:
+            self.clicks["accept_with_extra_words"] += 1
+            if not self.dismisses:
+                return False
         try:
             self.desk.decide(self.sid, k, step, self.w.version, self.key(), acknowledge=True)
             return True
