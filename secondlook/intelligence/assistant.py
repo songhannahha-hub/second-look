@@ -226,7 +226,11 @@ def tools(w, c, route, interpretation=None):
             "provisional": interpretation,
             "readings": c.readings[-5:],
         },
-        "history": lambda: c.messages[-30:],
+        # No clock times: they add nothing to an answer and make every request unique.
+        "history": lambda: [
+            {"index": i, **m.model_dump(mode="json", exclude={"at"})}
+            for i, m in list(enumerate(c.messages))[-30:]
+        ],
         "changes": lambda: c.revisions[-12:],
         "availability": inventory,
         "catalog": lambda: {
