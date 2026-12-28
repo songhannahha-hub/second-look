@@ -42,6 +42,24 @@ def apply(order: Order, change: Change) -> Order:
                 rows[i].quantity = value
             continue
         attrs = op.attributes.model_dump(exclude_none=True)
+        if k == "copy":
+            # "The same again in white". Quantities come from the lines, never from a guess.
+            require(
+                ids and len(set(ids)) == len(ids) and all(i in rows for i in ids),
+                "Clarify which lines to repeat",
+            )
+            require(q is None and not op.target, "A repeated line keeps its quantity")
+            require(attrs and "unit" not in attrs, "Say what is different")
+            for i in ids:
+                new = rows[i].model_copy(update={**attrs, "id": f"{i}+{len(rows)}"})
+                same = (new.product, new.color, new.size)
+                require(
+                    new.id not in rows
+                    and all((x.product, x.color, x.size) != same for x in rows.values()),
+                    "That item is already in the order. Clarify the quantity",
+                )
+                rows[new.id] = new
+            continue
         require(
             len(ids) == len(set(ids)) and (len(ids) == 1 or k == "attributes" and ids),
             "Clarify target lines",

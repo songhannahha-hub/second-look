@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import Field
 
-from .changes import require
+from .changes import Blocked, require
 from .commands import Command
 from .engine import transition
 from .models import Amount, Model, Order, Reading, Text, Workspace
@@ -33,12 +33,29 @@ class Spoken(Model):
     role: Literal["operation", "total"]
 
 
+class Carried(Model):
+    """Digits from an earlier unclear message that this message finally explains."""
+
+    message: Amount
+    roles: list[str]
+
+
 class Proposal(Model):
     expected: Amount
     chat: Text
     reading: Reading
     numbers: list[Number]
     spoken: list[Spoken] = Field(default_factory=list)
+    carried: list[Carried] = Field(default_factory=list)
+
+
+class Unsupported(Blocked):
+    """The change is possible, but its numbers are not literally in the message."""
+
+
+def supported(ok, reason):
+    if not ok:
+        raise Unsupported(reason)
 
 
 class Preview(Model):
@@ -53,7 +70,7 @@ def validate(w: Workspace, p: Proposal) -> Preview:
         (m.start(), m.end()): m.group()
         for m in re.finditer(r"\d+(?:[.,]\d+)*", r.evidence.quote)
     }
-    require(
+    supported(
         len(tokens) == len(p.numbers)
         and set(tokens) == {(n.start, n.end) for n in p.numbers},
         "Account for every numeric span exactly once",
@@ -67,6 +84,20 @@ def validate(w: Workspace, p: Proposal) -> Preview:
                 "Clarify numeric grouping",
             )
             values[n.role, int(raw.replace(".", "").replace(",", ""))] += 1
+    waiting = w.chats[p.chat].unresolved if p.carried else []
+    require(
+        [x.message for x in p.carried] == r.settles
+        and all(x.message in waiting for x in p.carried),
+        "Only an unclear earlier message can be carried forward",
+    )
+    for x in p.carried:
+        text = w.chats[p.chat].messages[x.message].text
+        found = re.findall(r"\d+(?:[.,]\d+)*", text)
+        require(len(found) == len(x.roles), "Account for every carried number")
+        for raw, role in zip(found, x.roles):
+            if role in ("operation", "total"):
+                require(re.fullmatch(r"[0-9]{1,6}|[0-9]{1,3}[.,][0-9]{3}", raw), "Clarify numeric grouping")
+                values[role, int(raw.replace(".", "").replace(",", ""))] += 1
     expected = Counter(
         ("operation", op.quantity) for op in r.operations if op.quantity is not None
     )
@@ -100,14 +131,14 @@ def validate(w: Workspace, p: Proposal) -> Preview:
     for ref in p.spoken:
         word = unicodedata.normalize("NFC", ref.quote.casefold())
         hits = list(re.finditer(r"(?<!\w)" + re.escape(word) + r"(?!\w)", text))
-        require(word in words and len(hits) == 1, "Clarify written numeral")
+        supported(word in words and len(hits) == 1, "Clarify written numeral")
         positions = set(range(*hits[0].span()))
-        require(not positions & occupied, "Repeated numeral")
+        supported(not positions & occupied, "Repeated numeral")
         occupied.update(positions)
         values[ref.role, words[word]] += 1
     if r.total is not None:
         expected["total", r.total] += 1
-    require(values == expected, "Clarify unsupported quantity or written numeral")
+    supported(values == expected, "Clarify unsupported quantity or written numeral")
     trial = transition(
         w,
         Command(

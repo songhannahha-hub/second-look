@@ -13,6 +13,7 @@ from .models import (
     PrivateQuestion,
     Question,
     RecordSource,
+    Release,
     Revision,
     Simulation,
     SuggestedReply,
@@ -49,6 +50,47 @@ def revise(c, version, order, source, **details):
     c.current = None
 
 
+def upheld(w, c, offer):
+    """Does this exact plan still hold? Prices, dates, fees and stock are all part of it."""
+    probe = c.model_copy(
+        update={
+            "revisions": [Revision(number=0, order=offer.order, source="merchant")],
+            "pending": [],
+            "support": [],
+            "cancel_requested": False,
+            "po_conflict": False,
+        }
+    )
+    return offer.plan in review(w, probe, own=c).options
+
+
+def recheck(w, *skip):
+    """Withdraw only the offers and approvals that a new fact or hold really affects."""
+    for c in w.chats.values():
+        if any(c is s for s in skip):
+            continue
+        if c.current is not None and not upheld(w, c, c.offers[c.current]):
+            c.current = None
+        if c.confirmed and not upheld(w, c, c.confirmed.offer):
+            c.review, c.recheck = True, False
+
+
+def material(x):
+    """A reading that can alter what was agreed. A thank-you or a question cannot."""
+    return bool(
+        x.operations
+        or x.area
+        or x.conditions
+        or x.permission
+        or x.support
+        or x.released
+        or x.withdraws
+        or x.unresolved
+        or x.preferences
+        or x.intent == "cancel_request"
+    )
+
+
 def interpret(c, a, v):
     x = a.reading
     m = evidence(c, x.evidence)
@@ -69,9 +111,22 @@ def interpret(c, a, v):
         "Only requests may edit lines",
     )
     require(not x.support or not x.operations, "Separate support and purchase requests")
+    require(
+        not x.unresolved or x.intent == "report" and not (x.operations or x.settles),
+        "An unclear message cannot change anything",
+    )
+    require(set(x.settles) <= set(c.unresolved), "That message is not waiting")
     if x.intent == "hypothetical":
         require(
-            not (x.conditions or x.permission or x.area or x.support or x.preferences),
+            not (
+                x.conditions
+                or x.permission
+                or x.area
+                or x.support
+                or x.preferences
+                or x.released
+                or x.withdraws
+            ),
             "Separate trial from operational facts",
         )
         c.simulations.append(Simulation(base=v - 1, order=apply(c.order, x)))
@@ -81,6 +136,16 @@ def interpret(c, a, v):
             order.area = x.area
         if x.operations or x.area:
             revise(c, v, order, "customer", evidence=x.evidence)
+        if x.operations:
+            c.cancelled = False
+        for kind in x.released:
+            dropped = [t for t in c.conditions if t.kind == kind]
+            require(dropped, "The customer has no such condition to drop")
+            c.conditions = [t for t in c.conditions if t.kind != kind]
+            c.vouched = [t for t in c.vouched if t.kind != kind]
+            c.released += [
+                Release(condition=t, message=x.evidence.message) for t in dropped
+            ]
         # Replace soft timing preferences only. Binding requirements survive.
         if any(t.kind in ("after", "by", "before") for t in x.conditions):
             c.preferences = [
@@ -100,6 +165,57 @@ def interpret(c, a, v):
     c.questions.extend(Question(topic=t, evidence=x.evidence) for t in x.questions)
     c.readings.append(x)
     c.pending.pop(0)
+    if material(x):
+        c.current = None
+        if c.confirmed:
+            c.review, c.recheck = True, False
+    elif not accepted(c):
+        c.current = None
+    if c.recheck and not c.pending:
+        c.review = c.recheck = False
+
+
+def reject_reading(c, v):
+    """Take back a wrong reading. The message returns to the queue, so nothing it said is lost."""
+    require(c.readings, "No reading to take back")
+    x = c.readings[-1]
+    i = x.evidence.message
+    require(
+        i not in c.pending
+        and not any(r.evidence.message > i for r in c.responses)
+        and not any(o.sent > i for o in c.offers),
+        "Only the latest reading can be taken back",
+    )
+    n = len(x.conditions) + (len(x.permission.requirements) if x.permission else 0)
+    if x.intent != "hypothetical":
+        if n:
+            c.conditions = c.conditions[:-n]
+        back = [r for r in c.released if r.message == i]
+        c.conditions += [r.condition for r in back]
+        c.released = [r for r in c.released if r.message != i]
+        if x.permission:
+            c.permissions.pop()
+            c.po_conflict = False
+        if x.support:
+            c.support = c.support[:-1]
+        if x.intent == "cancel_request":
+            c.cancel_requested = False
+        if x.preferences:
+            c.preferences = c.preferences[: -len(x.preferences)]
+        last = c.revisions[-1] if c.revisions else None
+        if x.operations or x.area:
+            require(
+                last and last.evidence and last.evidence.message == i and c.undo,
+                "The order was edited after this reading. Undo that first",
+            )
+            revise(c, v, c.undo.pop(), "reject")
+    c.questions = [q for q in c.questions if q.evidence.message != i]
+    c.readings.pop()
+    c.pending.insert(0, i)
+    c.current = None
+    if c.confirmed:
+        done = c.confirmed.offer
+        c.recheck = c.order == done.order and c.conditions == done.terms
 
 
 def reply(c, version):
@@ -127,6 +243,8 @@ def view(w, c):
     offer = c.offers[c.current] if c.current is not None else None
     if any(q.answered_by is None for q in c.questions):
         r.blockers.append("Send answers to open customer questions")
+    if c.unresolved:
+        r.blockers.append("Settle an unclear customer message")
     if not offer or offer.scope != "full" or not accepted(c):
         r.blockers.append(
             "Send current full terms and obtain explicit customer acceptance"
@@ -136,8 +254,9 @@ def view(w, c):
                 "CONDITION_OPEN: " + ", ".join(violations(c, r.options[0]))
             )
     elif (
+        # A plan carries its prices, fees, dates and holds. An unrelated shop update
+        # leaves it in the current options, so an agreement about it still stands.
         offer.plan not in r.options
-        or offer.shop_version != w.shop.version
         or offer.order != c.order
         or offer.terms != c.conditions
     ):
@@ -180,6 +299,8 @@ def view(w, c):
                 "status": (
                     "unknown"
                     if not r.options
+                    else "supported"
+                    if term.kind == "other" and term in c.vouched
                     else "renegotiated"
                     if offer
                     and accepted(c)
@@ -207,6 +328,10 @@ def send_offer(w, c, a, v):
         not set(conflicts) & {"free_shipping", "no_extra_fee"} or a.scope == "schedule",
         "CONDITION_OPEN: grant required fee relief",
     )
+    require(
+        "other" not in conflicts,
+        "CONDITION_OPEN: check the customer's own requirement first",
+    )
     details = [
         f"{i.id}: {i.quantity} {i.unit} {i.product} {i.color} {i.size}"
         for i in c.order.lines
@@ -217,7 +342,7 @@ def send_offer(w, c, a, v):
         text += f" | VND unit prices {p.prices}, goods {p.goods}, discount {p.discount}, shipping {p.shipping}, total {p.total}"
     else:
         text += " | Schedule only, price and fees pending"
-    text += " | Please accept these exact terms."
+    text = a.wording or text + " | Please accept these exact terms."
     sent = append(c, "merchant", text)
     c.current = len(c.offers)
     c.offers.append(
@@ -252,10 +377,7 @@ def respond(w, c, a):
         o.sent + 1 == x.evidence.message and x.evidence.quote == m.text,
         "Require a direct, complete customer response",
     )
-    require(
-        o.shop_version == w.shop.version and o.plan in review(w, c).options,
-        "Stale offer",
-    )
+    require(o.plan in review(w, c).options, "Stale offer")
     c.responses.append(x)
     c.pending.pop(0)
     c.questions.extend(Question(topic=t, evidence=x.evidence) for t in a.questions)
@@ -282,6 +404,10 @@ def business(w, a):
     elif a.kind == "stock":
         require(a.sku in s.stock, "Unknown SKU")
         s.stock[a.sku].available = a.available
+    elif a.kind == "notes":
+        # Reference notes inform the merchant only. No offer or approval depends on them.
+        s.notes = {**s.notes, **a.notes}
+        return True
     else:
         return False
     key = (
@@ -293,10 +419,7 @@ def business(w, a):
         at=datetime.now(UTC), merchant=s.merchant.id, revision=w.version
     )
     s.version += 1
-    for c in w.chats.values():
-        c.current = None
-        if c.confirmed:
-            c.review = True
+    recheck(w)
     return True
 
 
@@ -315,12 +438,12 @@ def transition(state: Workspace, cmd: Command):
     c = w.chats[cmd.chat]
     if business(w, a):
         return w
-    if (
-        k in ("customer", "sent", "signed_po", "correct", "undo", "grant")
-        and c.confirmed
-    ):
-        c.review = True
+    if k in ("signed_po", "correct", "undo", "grant") and c.confirmed:
+        c.review, c.recheck = True, False
     if k == "customer":
+        # Unread until interpreted. A thank-you then leaves the approval alone.
+        if c.confirmed and not c.review:
+            c.review = c.recheck = True
         require(
             a.reply_to_offer is None or c.current == a.reply_to_offer,
             "Unmatched customer reply",
@@ -328,7 +451,6 @@ def transition(state: Workspace, cmd: Command):
         c.pending.append(append(c, "customer", a.text, a.reply_to_offer))
     elif k == "interpret":
         interpret(c, a, v)
-        c.current = None
     elif k == "response":
         respond(w, c, a)
     elif k == "sent":
@@ -339,7 +461,56 @@ def transition(state: Workspace, cmd: Command):
                 "Unknown or answered question",
             )
             c.questions[j].answered_by = i
+        # A new message replaces an unanswered offer. It cannot alter accepted terms.
+        if not accepted(c):
+            c.current = None
+    elif k == "answered":
+        said = [i for i, m in enumerate(c.messages) if m.author == "merchant"]
+        require(
+            a.question < len(c.questions)
+            and c.questions[a.question].answered_by is None,
+            "Unknown or answered question",
+        )
+        q = c.questions[a.question]
+        require(
+            said and said[-1] > q.evidence.message,
+            "Send an answer before marking this question answered",
+        )
+        q.answered_by = said[-1]
+    elif k == "cancel":
+        require(c.cancel_requested, "No cancellation request to decide")
+        c.cancel_requested = False
         c.current = None
+        if a.accept:
+            c.cancelled = True
+            c.confirmed = None
+            c.review = c.recheck = False
+            c.undo.clear()
+        elif c.confirmed:
+            # They asked to leave, so the earlier yes no longer counts.
+            c.review, c.recheck = True, False
+    elif k == "vouch":
+        # The merchant says it can be met. The next offer states it, and the customer still
+        # has to accept that offer.
+        term = next(
+            (t for t in c.conditions if t.kind == "other" and t.text == a.text), None
+        )
+        require(term and term not in c.vouched, "No such open requirement")
+        c.vouched.append(term)
+        c.current = None
+    elif k == "settle":
+        require(a.message in c.unresolved, "That message is not waiting")
+        next(r for r in c.readings if r.evidence.message == a.message).unresolved = False
+        c.current = None
+    elif k == "reopen":
+        require(c.cancelled, "The order is not cancelled")
+        c.cancelled = False
+    elif k == "close_support":
+        require(c.support, "No after-sales case is open")
+        c.support_closed += c.support
+        c.support = []
+    elif k == "reject_reading":
+        reject_reading(c, v)
     elif k == "private":
         c.private.append(PrivateQuestion(text=a.text, base=v - 1))
     elif k == "draft":
@@ -366,6 +537,7 @@ def transition(state: Workspace, cmd: Command):
         c.undo.clear()
     elif k == "grant":
         c.grant = a.pay
+        c.fee_decided = True
         c.current = None
     elif k == "offer":
         send_offer(w, c, a, v)
@@ -379,10 +551,8 @@ def transition(state: Workspace, cmd: Command):
             merchant=w.shop.merchant.id,
         )
         c.approvals.append(c.confirmed)
-        c.review = False
+        c.review = c.recheck = False
         c.undo.clear()
-        # Reservations become visible as a single snapshot. Invalidate competing offers.
-        for other in w.chats.values():
-            if other is not c:
-                other.current = None
+        # Reservations become visible as a single snapshot. Withdraw offers that no longer fit.
+        recheck(w, c)
     return w

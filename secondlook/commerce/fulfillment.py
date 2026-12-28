@@ -20,7 +20,8 @@ def violations(c, plan):
     return [
         x.kind
         for x in c.conditions
-        if (x.kind == "single" and len(plan.drops) > 1)
+        if (x.kind == "other" and x not in c.vouched)
+        or (x.kind == "single" and len(plan.drops) > 1)
         or (x.kind == "free_shipping" and fee)
         or (
             x.kind == "no_extra_fee"
@@ -34,10 +35,13 @@ def violations(c, plan):
     ]
 
 
-def review(w: Workspace, c: Conversation) -> Review:
+def review(w: Workspace, c: Conversation, own: Conversation | None = None) -> Review:
+    """Pass own when c is a hypothetical copy, so its real holds are not counted twice."""
     s = w.shop
     order = c.order
     r = Review()
+    if c.cancelled:
+        r.blockers.append("Order cancelled")
     if c.po_conflict:
         r.blockers.append("Resolve conflicting split request with signed PO owner")
     if c.pending:
@@ -80,7 +84,7 @@ def review(w: Workspace, c: Conversation) -> Review:
     free = Counter({"stock/" + k: v.available for k, v in s.stock.items()})
     free.update({"batch/" + k: v.quantity for k, v in s.batches.items()})
     for other in w.chats.values():
-        if other is not c and other.confirmed:
+        if other is not c and other is not own and other.confirmed:
             free.subtract(other.confirmed.offer.plan.holds)
     demand = Counter()
     for x in order.lines:
@@ -174,7 +178,9 @@ def review(w: Workspace, c: Conversation) -> Review:
         )
     )
     unmet = violations(c, r.options[0])
-    if set(unmet) & {"free_shipping", "no_extra_fee"}:
+    if "other" in unmet:
+        r.next_step = "check_requirement"
+    elif set(unmet) & {"free_shipping", "no_extra_fee"}:
         r.next_step = "review_fee_grant"
     elif unmet:
         r.next_step = "offer_alternative"

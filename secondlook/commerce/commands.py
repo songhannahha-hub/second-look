@@ -65,6 +65,8 @@ class Send(Model):
     kind: Literal["offer"]
     option: Amount
     scope: Literal["schedule", "full"]
+    # Set by trusted server code that rendered the terms. Never accepted from a browser.
+    wording: Text | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class Decide(Model):
@@ -76,11 +78,26 @@ class Decide(Model):
 
 class Grant(Model):
     kind: Literal["grant"]
-    pay: Literal["all", "extra"]
+    pay: Literal["all", "extra", "none"]
 
 
 class Simple(Model):
-    kind: Literal["undo", "reject_change", "confirm"]
+    kind: Literal["undo", "reject_change", "confirm", "reopen", "reject_reading"]
+
+
+class Cancellation(Model):
+    kind: Literal["cancel"]
+    accept: bool
+
+
+class CloseSupport(Model):
+    kind: Literal["close_support"]
+    note: Text
+
+
+class Answered(Model):
+    kind: Literal["answered"]
+    question: Amount
 
 
 class WorkshopUpdate(Model):
@@ -89,6 +106,21 @@ class WorkshopUpdate(Model):
     ready: date | None
     unavailable: bool = False
     source: Text
+
+
+class Vouch(Model):
+    kind: Literal["vouch"]
+    text: Text
+
+
+class Notes(Model):
+    kind: Literal["notes"]
+    notes: dict[Text, str]
+
+
+class Settle(Model):
+    kind: Literal["settle"]
+    message: Amount
 
 
 class Slots(Model):
@@ -123,6 +155,12 @@ Action = Annotated[
     | Decide
     | Grant
     | Simple
+    | Cancellation
+    | CloseSupport
+    | Answered
+    | Notes
+    | Vouch
+    | Settle
     | WorkshopUpdate
     | Slots
     | StockUpdate

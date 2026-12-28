@@ -22,7 +22,8 @@ class Participant(Model):
 
 
 class Merchant(Participant):
-    exchange: Text
+    exchange: Text | None
+    exchange_en: Text | None = Field(default=None, exclude_if=lambda v: v is None)
 
 
 class Customer(Participant):
@@ -49,6 +50,7 @@ class Price(Model):
 
 class Product(Model):
     name: Text
+    name_en: Text | None = Field(default=None, exclude_if=lambda v: v is None)
     unit: Text
     price: Price
 
@@ -113,6 +115,8 @@ class Shop(Model):
     discount: Discount | None = None
     version: int = 0
     today: date
+    # Reference notes such as a size chart or fabric. For the merchant's assistant only.
+    notes: dict[str, str] = Field(default={}, exclude_if=lambda v: not v)
 
     @model_validator(mode="after")
     def valid(self):
@@ -156,6 +160,7 @@ class Operation(Model):
         "each_add",
         "each_subtract",
         "per_group",
+        "copy",
     ]
     ids: list[Text]
     quantity: Qty | None = None
@@ -169,12 +174,21 @@ class Change(Model):
     total: Qty | None = None
 
 
+ConditionKind = Literal[
+    "before", "by", "after", "free_shipping", "no_extra_fee", "single", "other"
+]
+
+
 class Condition(Model):
-    kind: Literal["before", "by", "after", "free_shipping", "no_extra_fee", "single"]
+    kind: ConditionKind
     day: date | None = None
+    # A requirement the engine cannot check itself, kept in the customer's own words.
+    text: Text | None = Field(default=None, exclude_if=lambda v: v is None)
 
     @model_validator(mode="after")
     def dated(self):
+        if (self.kind == "other") != (self.text is not None):
+            raise ValueError("Text is for other requirements only")
         if (self.kind in ("before", "by", "after")) != (self.day is not None):
             raise ValueError("Date required only for deadlines")
         return self
@@ -219,7 +233,18 @@ class Reading(Change):
     permission: Permission | None = None
     support: AfterSales | None = None
     area: Text | None = None
+    # Only the customer's own words can drop one of their conditions or take back a yes.
+    released: list[ConditionKind] = Field(default=[], exclude_if=lambda v: not v)
+    withdraws: bool = Field(default=False, exclude_if=lambda v: not v)
+    # Set aside because it was unclear. It still blocks confirmation until something settles it.
+    unresolved: bool = Field(default=False, exclude_if=lambda v: not v)
+    settles: list[int] = Field(default=[], exclude_if=lambda v: not v)
     unread: list[Text] = []
+
+
+class Release(Model):
+    condition: Condition
+    message: int
 
 
 class Order(Model):
@@ -323,10 +348,27 @@ class Conversation(Model):
     cancel_requested: bool = False
     po_conflict: bool = False
     review: bool = False
+    # Empty values are left out, so workspaces saved before these existed are unchanged.
+    recheck: bool = Field(default=False, exclude_if=lambda v: not v)
+    cancelled: bool = Field(default=False, exclude_if=lambda v: not v)
+    fee_decided: bool = Field(default=False, exclude_if=lambda v: not v)
+    support_closed: list[AfterSales] = Field(default=[], exclude_if=lambda v: not v)
+    released: list[Release] = Field(default=[], exclude_if=lambda v: not v)
+    vouched: list[Condition] = Field(default=[], exclude_if=lambda v: not v)
 
     @property
     def order(self):
         return self.revisions[-1].order if self.revisions else Order()
+
+    @property
+    def unresolved(self):
+        """Customer messages nobody has understood yet, oldest first."""
+        settled = {i for r in self.readings for i in r.settles}
+        return [
+            r.evidence.message
+            for r in self.readings
+            if r.unresolved and r.evidence.message not in settled
+        ]
 
 
 class Workspace(Model):
