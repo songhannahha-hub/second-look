@@ -6,12 +6,13 @@ other shops, or an approval state. Every write names the version it was based on
 
 import os
 import re
+import socket
 from datetime import date
 from pathlib import Path
 from typing import Literal
 
 from fastapi import Cookie, FastAPI, HTTPException, Response
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field, ValidationError
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -138,7 +139,17 @@ def create_app(path=".local/desk.sqlite", provider="auto", **limits):
     desk = Desk(path, provider, **limits)
     app = FastAPI(title="Second Look desk", version="6.0", docs_url="/desk/docs", redoc_url=None, openapi_url="/desk/openapi.json")
     app.state.desk = desk
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver", os.getenv("CODEX_PREVIEW_HOST","localhost")])
+    hosts = ["localhost", "127.0.0.1", "testserver"]
+    if preview := os.getenv("CODEX_PREVIEW_HOST"):
+        # The preview proxy can address the listener by its internal host or IP.
+        # Recompute on wake, as the container addresses can change.
+        hosts.extend([preview, socket.gethostname()])
+        hosts.extend(socket.gethostbyname_ex(socket.gethostname())[2])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
+
+    @app.get("/", include_in_schema=False)
+    def home():
+        return RedirectResponse("/desk/")
 
     @app.middleware("http")
     async def headers(request, call_next):

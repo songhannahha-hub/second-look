@@ -95,3 +95,17 @@ def test_lifetime_reservation_counts_yesterday(tmp_path):
     d.post("customer", text="Hello")
     d.post("read", expect=429)
     assert d.c["pending"]
+
+
+def test_preview_proxy_host_and_landing(tmp_path, monkeypatch):
+    import socket
+
+    monkeypatch.setenv("CODEX_PREVIEW_HOST", "desk.preview.example")
+    monkeypatch.setattr(socket, "gethostbyname_ex", lambda name: (name, [], ["172.20.0.7"]))
+    client = Shop(tmp_path / "db").http
+    for host in ["172.20.0.7:3000", "desk.preview.example"]:
+        response = client.get("/", headers={"host": host})
+        assert response.status_code == 200 and response.url.path == "/desk/"
+    assert client.get("/", headers={"host": "other.example"}).status_code == 400
+    monkeypatch.delenv("CODEX_PREVIEW_HOST")
+    assert Shop(tmp_path / "local").http.get("/", headers={"host": "172.20.0.7"}).status_code == 400
