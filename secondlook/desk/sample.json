@@ -1,0 +1,391 @@
+[
+ {
+  "id": "tuan",
+  "name": "Anh Tuấn",
+  "note": {
+   "en": "Buys for his shop in District 7",
+   "vi": "Mua cho cửa hàng ở Quận 7"
+  },
+  "voice": {
+   "customer": "anh",
+   "shop": "em",
+   "language": "vi"
+  },
+  "past": [
+   {
+    "code": "NS-1042",
+    "en": "12 black sets, size L, delivered 21 Dec",
+    "vi": "12 bộ đen size L, đã giao 21/12"
+   }
+  ],
+  "messages": [
+   {
+    "from": "customer",
+    "at": "2026-12-28T09:12",
+    "text": "em cho anh 5 bộ đen và 10 bộ trắng nhé",
+    "tr": "5 black sets and 10 white sets for me, please"
+   }
+  ],
+  "script": [
+   {
+    "label": {
+     "en": "Confirms, asks about Friday",
+     "vi": "Xác nhận, hỏi thứ Sáu"
+    },
+    "text": "Ừ đúng rồi em, giao cho anh trước thứ Sáu được không?"
+   },
+   {
+    "label": {
+     "en": "Changes his mind",
+     "vi": "Đổi ý"
+    },
+    "text": "Thôi em đổi giúp anh 2 bộ trắng sang đen, tổng vẫn như cũ nhé. Size L hết nha em."
+   },
+   {
+    "label": {
+     "en": "Complains about shipping",
+     "vi": "Trách chưa báo phí ship"
+    },
+    "text": "Anh hỏi phí ship bao nhiêu mà em? Sao không trả lời anh vậy?"
+   },
+   {
+    "label": {
+     "en": "Sends his address",
+     "vi": "Gửi địa chỉ"
+    },
+    "text": "Giao về 12 đường số 5, Quận 7 nha em."
+   },
+   {
+    "label": {
+     "en": "Accepts two deliveries",
+     "vi": "Đồng ý giao 2 lần"
+    },
+    "text": "Anh đồng ý giao 2 lần nhé, cho anh xin tổng tiền với."
+   },
+   {
+    "label": {
+     "en": "Agrees to the total",
+     "vi": "Đồng ý tổng tiền"
+    },
+    "text": "Ok em, chốt vậy đi."
+   }
+  ],
+  "extras": [
+   {
+    "label": {
+     "en": "Wants the last 2 in black",
+     "vi": "Đổi 2 bộ còn lại sang đen"
+    },
+    "text": "Hay đổi luôn 2 bộ trắng còn lại sang đen cho kịp nha em"
+   }
+  ]
+ },
+ {
+  "id": "linh",
+  "name": "Chị Linh",
+  "voice": {
+   "customer": "chị",
+   "shop": "em",
+   "language": "vi"
+  },
+  "messages": [
+   {
+    "from": "customer",
+    "at": "2026-12-28T09:01",
+    "text": "Lấy chị 3 bộ màu be size M nha em",
+    "tr": "3 beige sets in size M for me, please"
+   },
+   {
+    "from": "merchant",
+    "at": "2026-12-28T09:03",
+    "text": "Dạ chị lấy 3 bộ be size M đúng không ạ? Chị nhận hàng ở đâu để em tính phí ship ạ?",
+    "tr": "So that’s 3 beige sets, size M. Is that right? Where should we deliver, so I can work out shipping?"
+   },
+   {
+    "from": "customer",
+    "at": "2026-12-28T09:18",
+    "text": "Đúng rồi em. Ship về Đà Nẵng bao nhiêu vậy em?",
+    "tr": "That’s right. How much is shipping to Da Nang?"
+   }
+  ],
+  "script": [
+   {
+    "label": {
+     "en": "Agrees",
+     "vi": "Đồng ý"
+    },
+    "text": "Ok em chốt cho chị nha"
+   }
+  ],
+  "extras": [
+   {
+    "label": {
+     "en": "Only if shipping is free",
+     "vi": "Chỉ lấy nếu freeship"
+    },
+    "text": "Chị chỉ lấy nếu freeship thôi nha em"
+   },
+   {
+    "label": {
+     "en": "Will pay shipping after all",
+     "vi": "Chịu trả ship"
+    },
+    "text": "Thôi chị trả ship cũng được"
+   },
+   {
+    "label": {
+     "en": "Changes one item",
+     "vi": "Đổi một bộ"
+    },
+    "text": "Đổi giúp chị 1 bộ be sang đen nha"
+   },
+   {
+    "label": {
+     "en": "Asks for red",
+     "vi": "Hỏi màu đỏ"
+    },
+    "text": "Thêm 2 bộ màu đỏ nữa nha em"
+   }
+  ]
+ },
+ {
+  "id": "emma",
+  "name": "Emma Wilson",
+  "note": {
+   "en": "Writes in English",
+   "vi": "Nhắn bằng tiếng Anh"
+  },
+  "voice": {
+   "customer": "bạn",
+   "shop": "shop",
+   "language": "en"
+  },
+  "messages": [
+   {
+    "from": "customer",
+    "at": "2026-12-28T09:02",
+    "text": "Hi! Do you have the navy polo in size M? I need 2. Can you ship to District 2?",
+    "tr": "Chào shop! Áo polo xanh navy size M còn không? Mình cần 2 cái. Ship về Quận 2 được không?"
+   }
+  ],
+  "script": [
+   {
+    "label": {
+     "en": "Agrees",
+     "vi": "Đồng ý"
+    },
+    "text": "Perfect, let’s confirm that"
+   }
+  ],
+  "extras": [
+   {
+    "label": {
+     "en": "Conditions on delivery",
+     "vi": "Đặt điều kiện giao"
+    },
+    "text": "Two deliveries are fine ONLY if both arrive by Friday and there is no extra fee. Otherwise cancel."
+   },
+   {
+    "label": {
+     "en": "Just exploring",
+     "vi": "Hỏi thử thôi"
+    },
+    "text": "What if I ordered 25? Just exploring. Keep the original order unchanged."
+   },
+   {
+    "label": {
+     "en": "Adds shorts",
+     "vi": "Thêm quần short"
+    },
+    "text": "Can you also add 3 beige shorts in L please"
+   },
+   {
+    "label": {
+     "en": "Don’t cancel",
+     "vi": "Đừng hủy"
+    },
+    "text": "Do NOT cancel. Keep the order active."
+   }
+  ]
+ },
+ {
+  "id": "duy",
+  "name": "Anh Duy",
+  "voice": {
+   "customer": "anh",
+   "shop": "em",
+   "language": "vi"
+  },
+  "messages": [
+   {
+    "from": "customer",
+    "at": "2026-12-28T08:41",
+    "text": "Cho anh 6 áo polo đen size L, giao Bình Thạnh nha",
+    "tr": "6 black polo shirts in size L, deliver to Binh Thanh please"
+   },
+   {
+    "from": "customer",
+    "at": "2026-12-28T08:42",
+    "text": "Anh cần trước Chủ nhật vì có sự kiện, kịp không em?",
+    "tr": "I need them before Sunday for an event. Can you make it?"
+   },
+   {
+    "from": "merchant",
+    "at": "2026-12-28T08:47",
+    "text": "Dạ polo đen size L bên em có sẵn ạ. Lịch giao trước Chủ nhật em đang kiểm tra, có em báo anh liền ạ.",
+    "tr": "We have the black polo in L. I’m checking delivery before Sunday and will tell you as soon as I know."
+   }
+  ],
+  "script": [
+   {
+    "label": {
+     "en": "Agrees",
+     "vi": "Đồng ý"
+    },
+    "text": "Ok chốt nha em"
+   }
+  ],
+  "extras": [
+   {
+    "label": {
+     "en": "Checks again",
+     "vi": "Hỏi lại"
+    },
+    "text": "Có lịch giao chưa em?"
+   }
+  ]
+ },
+ {
+  "id": "mai",
+  "name": "Chị Mai",
+  "voice": {
+   "customer": "chị",
+   "shop": "em",
+   "language": "vi"
+  },
+  "past": [
+   {
+    "code": "NS-1037",
+    "en": "1 white set, size L, delivered 26 Dec",
+    "vi": "1 bộ trắng size L, đã giao 26/12"
+   }
+  ],
+  "messages": [
+   {
+    "from": "customer",
+    "at": "2026-12-28T08:30",
+    "text": "Chị nhận hàng rồi mà size L rộng quá, đổi qua size M được không em?",
+    "tr": "I got my order but size L is too big. Can I change it to size M?"
+   }
+  ],
+  "script": [],
+  "extras": [
+   {
+    "label": {
+     "en": "Missing item",
+     "vi": "Thiếu hàng"
+    },
+    "text": "Hôm nay nhận hàng thiếu 1 bộ em ơi"
+   }
+  ]
+ },
+ {
+  "id": "minh",
+  "name": "Anh Minh",
+  "note": {
+   "en": "Signed wholesale order",
+   "vi": "Đơn sỉ đã ký"
+  },
+  "pinned": true,
+  "voice": {
+   "customer": "anh",
+   "shop": "em",
+   "language": "vi"
+  },
+  "messages": [
+   {
+    "from": "signed_po",
+    "at": "2026-12-26T14:02",
+    "text": "Đơn đặt hàng PO-118, ký 26/12. “Giao một lần. Không giao từng phần.”",
+    "tr": "Purchase order PO-118, signed 26 Dec. “Single delivery. No partial shipments.”"
+   },
+   {
+    "from": "customer",
+    "at": "2026-12-26T14:05",
+    "text": "PO anh gửi rồi đó em. 30 áo polo navy size L, 20 quần short be size M, giao Tân Bình",
+    "tr": "I’ve sent the PO. 30 navy polos in L and 20 beige shorts in M, deliver to Tan Binh"
+   },
+   {
+    "from": "merchant",
+    "at": "2026-12-26T14:20",
+    "text": "Dạ em nhận PO rồi ạ. Em kiểm tra lịch giao rồi báo anh nhé.",
+    "tr": "I’ve received the PO. I’ll check delivery and let you know."
+   }
+  ],
+  "script": [],
+  "extras": [
+   {
+    "label": {
+     "en": "Asks to split it",
+     "vi": "Muốn tách đơn"
+    },
+    "text": "Hàng nào có sẵn em cứ giao trước cho anh nha, tách ra 2 lần cũng được"
+   },
+   {
+    "label": {
+     "en": "Wholesale price for 50",
+     "vi": "Giá sỉ 50 cái"
+    },
+    "text": "Nếu anh lấy 50 áo polo thì giá sao em?"
+   }
+  ]
+ },
+ {
+  "id": "thao",
+  "name": "Chị Thảo",
+  "voice": {
+   "customer": "chị",
+   "shop": "em",
+   "language": "vi"
+  },
+  "messages": [
+   {
+    "from": "customer",
+    "at": "2026-12-27T16:10",
+    "text": "Quần short kaki xanh navy size M còn không em? Chị lấy 4 cái, giao Gò Vấp",
+    "tr": "Do you have the navy khaki shorts in M? I’d like 4, deliver to Go Vap"
+   },
+   {
+    "from": "merchant",
+    "at": "2026-12-27T16:14",
+    "text": "Dạ mẫu đó đang hết size M ạ. Em hỏi xưởng rồi báo chị ngày có lại nhé.",
+    "tr": "That one is out of stock in M. I’ll ask the workshop and tell you when it’s back.",
+    "answers": [
+     0
+    ]
+   },
+   {
+    "from": "customer",
+    "at": "2026-12-27T16:20",
+    "text": "Ok em, chị đợi được",
+    "tr": "OK, I can wait"
+   },
+   {
+    "from": "merchant",
+    "at": "2026-12-27T16:21",
+    "text": "Dạ em cảm ơn chị ạ.",
+    "tr": "Thank you!"
+   }
+  ],
+  "script": [
+   {
+    "label": {
+     "en": "Agrees",
+     "vi": "Đồng ý"
+    },
+    "text": "Ok em chốt cho chị nha"
+   }
+  ],
+  "extras": []
+ }
+]
