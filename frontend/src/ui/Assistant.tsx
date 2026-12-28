@@ -7,7 +7,7 @@ import { useDesk } from './store'
 const WHY: Record<string, Bi> = {
   offline: { en: 'Open questions need live AI, which is off. The questions above and “Try a change” still work.', vi: 'Câu hỏi tự do cần AI trực tiếp, hiện đang tắt. Các câu gợi ý và “Thử thay đổi” vẫn dùng được.' },
   timeout: { en: 'The AI took too long. Try again, or use “Try a change”.', vi: 'AI phản hồi quá lâu. Thử lại, hoặc dùng “Thử thay đổi”.' },
-  budget_exhausted: { en: 'The AI budget for this session is used up.', vi: 'Đã hết ngân sách AI của phiên này.' },
+  budget_exhausted: { en: 'The AI budget is used up. The questions above and “Try a change” still work.', vi: 'Đã hết ngân sách AI. Các câu gợi ý và “Thử thay đổi” vẫn dùng được.' },
   stale: { en: 'The order changed while this was being answered. Ask again.', vi: 'Đơn đổi trong lúc trả lời. Hỏi lại nhé.' },
 }
 

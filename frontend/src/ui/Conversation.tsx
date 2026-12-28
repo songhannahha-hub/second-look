@@ -109,16 +109,17 @@ function NoteItem({ e }: { e: Note }) {
     cancel: e.accept ? x('You cancelled the order', 'Bạn đã hủy đơn') : x('You kept the order open. The customer has to agree again.', 'Bạn vẫn giữ đơn. Khách cần đồng ý lại.'),
     reopen: x('You reopened the order', 'Bạn đã mở lại đơn'), close_support: x('You marked the after-sales case as handled', 'Bạn đã xử lý xong phần đổi trả'),
     reject_reading: x('You said this message was read wrong', 'Bạn báo tin này bị đọc sai'), checked: x('You checked this reading', 'Bạn đã kiểm tra cách đọc này'),
-    accept: x('You checked that they agreed to these exact terms', 'Bạn đã xác nhận khách đồng ý đúng điều khoản này'), refuse: x('You recorded a no to this offer', 'Bạn ghi nhận khách không đồng ý'),
+    accept: x(`You checked that “${(e.words ?? []).join('”, “')}” adds nothing to the offer`, `Bạn xác nhận “${(e.words ?? []).join('”, “')}” không thêm gì vào đề nghị`), refuse: x('You recorded a no to this offer', 'Bạn ghi nhận khách không đồng ý'),
     read_by_you: e.changed ? x('You read this message yourself and recorded what it says', 'Bạn tự đọc tin này và ghi lại nội dung') : x('You read this message yourself. It didn’t change the order.', 'Bạn đã tự đọc tin này. Đơn không đổi.') + words,
   }
-  if (e.kind === 'accept' || e.kind === 'checked') return null // shown on the message itself
+  if ((e.kind === 'accept' && !e.words?.length) || e.kind === 'checked') return null // shown on the message itself
   return <div className="priv"><Icon n="lock" s={14} /><p><span className="sr">{x('Private note: ', 'Ghi chú riêng: ')}</span>{e.kind === 'correct' ? <>{x('You corrected the order: ', 'Bạn đã sửa đơn: ')}<Diffs d={e.changes} /></> : e.text ? e.text[lang] : text[e.kind] ?? L({ en: e.kind, vi: e.kind })}</p></div>
 }
 
 const FAIL: Record<string, Bi> = {
   offline: { en: 'live AI is off', vi: 'AI trực tiếp đang tắt' }, timeout: { en: 'the AI took too long', vi: 'AI phản hồi quá lâu' }, budget_exhausted: { en: 'the AI budget is used up', vi: 'đã hết ngân sách AI' },
   model_unavailable: { en: 'the AI service is unavailable', vi: 'dịch vụ AI không khả dụng' },
+  key_rejected: { en: 'the AI key was refused', vi: 'khóa AI bị từ chối' }, credit_exhausted: { en: 'the AI account is out of credit', vi: 'tài khoản AI đã hết tiền' }, rate_limited: { en: 'the AI is busy', vi: 'AI đang quá tải' }, overloaded: { en: 'the AI is busy', vi: 'AI đang quá tải' },
 }
 
 /** The suggested reply and the merchant's own draft. They never overwrite each other. */

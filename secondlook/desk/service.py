@@ -340,7 +340,7 @@ class Desk:
                 "response": {"offer": c.current, "decision": decision, "evidence": quote},
             }, expected, key)
             # An override is kept in the history with the words the merchant was shown.
-            self.note(sid, chat, w.version, decision, {"message": i, "cues": found, "words": found})
+            self.note(sid, chat, w.version, decision, {"message": i, "words": found})
             return w
         require(decision == "apply" and held and held["attestable"], "This message needs your own reading")
         proposal = json.loads(json.dumps(held["proposal"]))
@@ -942,11 +942,18 @@ class Desk:
         inbox.sort(key=lambda r: -r["score"])
         return {
             "version": w.version,
-            "ai": {"mode": self.gateway.mode, "model": self.gateway.provider.model if self.gateway.provider else None},
+            "ai": {"mode": self.gateway.mode, "model": self.gateway.provider.model if self.gateway.provider else None, **self.spending()},
             "shop": self.shop_view(w),
             "inbox": inbox,
             "chat": selected,
         }
+
+    def spending(self):
+        """What the preview may still spend. Only a live model can spend anything."""
+        if self.gateway.mode != "live" or not self.gateway.account:
+            return {}
+        s = self.gateway.account.summary()
+        return {"budget": {"left": s["available"], "limit": s["preview"]["limit"]}}
 
     @staticmethod
     def extra(w, c, held):

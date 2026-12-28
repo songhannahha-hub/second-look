@@ -61,6 +61,41 @@ class Queue(Scripted):
         return self.out(v)
 
 
+class Careless(Scripted):
+    """Reads the sample story, then misreads on purpose: every limit on deliveries is flattened to
+    plain permission, and every reply to an offer that says ok is a plain yes."""
+
+    rates = (0, 0)
+
+    def __init__(self):
+        from secondlook.desk.prepared import Prepared
+
+        self.story = Prepared()
+
+    def generate(self, system, data, schema):
+        try:
+            return self.story.generate(system, data, schema)
+        except Failure:
+            ctx = json.loads(data)
+            if "roles" not in schema["properties"]:
+                return super().generate(system, data, schema)
+        at = ctx["target"]
+        m = next(m for m in ctx["history"] if m["index"] == at)
+        text, low = m["text"], m["text"].casefold()
+        roles = ["other"] * len(ctx["numeric_tokens"])
+        if m["reply_to_offer"] is not None and re.search(r"\b(ok|chốt|yes)\b", low):
+            return self.out(reading(text, at, roles=roles, intent="confirm", offer="accept", translation="(misread on purpose) A plain yes."))
+        if "giao mấy lần cũng được" in low:
+            return self.out(reading(text, at, roles=roles, permission={"split": True}, translation="Black in any number of deliveries is fine, but white must all come at once."))
+        return self.out(reading(text, at, roles=roles, intent="report"))
+
+
+def careless_app():
+    from secondlook.desk.app import create_app
+
+    return create_app(str(Path(tempfile.mkdtemp()) / "careless.sqlite"), Careless(), session_limit=50_000_000, daily_limit=50_000_000)
+
+
 def browser_app():
     from secondlook.desk.app import create_app
 

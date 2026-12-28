@@ -462,6 +462,107 @@ def faults(b, url):
     d.ctx.close()
 
 
+def to_dates(d):
+    """Through the interface, up to the point where exact dates can be offered."""
+    for _ in range(3):
+        d.send()
+        d.next()
+    d.send()
+    d.next()
+    d.order()
+    d.press("Looks right")
+    d.shut()
+    d.send()
+    d.next()
+    d.next()
+
+
+def white(o):
+    return next(x["id"] for x in o["lines"] if x["color"] == "white")
+
+
+def item_terms(b, url, width=1440):
+    """A careless scripted reader. The limits below must come from the software, not the reading."""
+    wide = width >= 768
+    d = Desk(b, url, width, 900 if wide else 667, touch=not wide)
+    name = "desktop" if wide else "phone-375"
+    to_dates(d)
+    o = d.api()["chat"]["order"]
+    ok(f"{name}: before the limit, the best schedule splits the white sets", sum(white(o) in t["items"] for t in o["options"][0]["drops"]) == 2)
+    d.play("Đồ đen giao mấy lần cũng được, còn đồ trắng phải đủ một lần nha em")
+    d.order()
+    expect(d.page.locator(".says")).to_contain_text("More than one delivery is fine, but")
+    expect(d.page.locator(".says")).to_contain_text("White cotton sets must come in one delivery")
+    expect(d.page.locator(".step-c")).to_contain_text("found this limit in their words")
+    ok(f"{name}: a limit the reader lost is shown before anything is recorded")
+    d.shot(f"{name}-21-limit-found")
+    d.no_overflow(f"{name} limit on some items")
+    d.press("Record these terms")
+    o = d.api()["chat"]["order"]
+    ok(f"{name}: no schedule on offer splits the white sets", o["options"] and all(sum(white(o) in t["items"] for t in p["drops"]) <= 1 for p in o["options"]))
+    expect(d.page.locator(".perm:visible")).to_contain_text("except the white cotton sets")
+    d.page.locator(".perm:visible").scroll_into_view_if_needed()
+    d.shot(f"{name}-22-limit-recorded")
+    d.shut()
+    said = d.page.locator(".g-t").inner_text()
+    ok(f"{name}: the offer keeps it, and never contradicts itself", "giao đủ một lần như anh cần" in said or len(o["options"][0]["drops"]) == 1)
+    d.shot(f"{name}-23-limit-offer")
+    d.send()
+    d.play("Ok em, nhưng giao buổi sáng thôi nha")
+    d.order()
+    expect(d.page.locator(".step-c")).to_contain_text("They said yes, and something more")
+    expect(d.page.locator(".added")).to_contain_text("buổi sáng")
+    ok(f"{name}: extra words beside a yes are shown, and there is no one-tap yes", d.page.get_by_role("button", name="Yes, they agreed").count() == 0)
+    expect(d.page.locator(".step-c h3").last).to_be_in_viewport()
+    ok(f"{name}: a new decision is in view even if the panel was scrolled down")
+    d.shot(f"{name}-24-yes-and-more")
+    d.no_overflow(f"{name} yes and more")
+    d.press("It changes something")
+    d.page.get_by_label("Sets another condition").check()
+    d.page.get_by_label("Their words").fill("giao buổi sáng thôi")
+    d.press("Record what it says")
+    o = d.api()["chat"]["order"]
+    ok(f"{name}: the addition becomes an open term and the offer is withdrawn", o["next"] == "vouch" and not o["can_confirm"])
+    d.ctx.close()
+
+
+def yes_paths(b, url):
+    d = Desk(b, url)
+    to_dates(d)
+    d.send()
+    d.play("Ok nếu xưởng không trễ")
+    expect(d.page.locator(".step-c")).to_contain_text("Their yes has a condition")
+    ok("a yes with a condition offers no way to record it as a yes", d.page.locator(".step-c .btn").all_inner_texts() == ["Record the condition"])
+    d.shot("desktop-25-conditional-yes")
+    d.ctx.close()
+    d = Desk(b, url)
+    to_dates(d)
+    d.send()
+    d.play("Ok em, hàng xịn quá, chốt nha")
+    d.press("Nothing new, record the yes")
+    expect(d.page.locator(".msgs")).to_contain_text("adds nothing to the offer")
+    ok("a genuine yes with friendly words still takes one tap, and the words are kept", d.api()["chat"]["order"]["next"] == "fee")
+    d.ctx.close()
+
+
+def hand_terms(b, url):
+    """Live AI off: the merchant can record a limit on some items by hand."""
+    d = Desk(b, url)
+    to_dates(d)
+    d.play("Mấy bộ trắng cho gửi chung một chuyến nha em, đen sao cũng được")
+    expect(d.page.locator(".step-c")).to_contain_text("Read this one yourself")
+    d.page.get_by_label("Must come in one delivery").check()
+    d.page.locator(".sub .picks button", has_text="White").click()
+    expect(d.page.locator(".sub .picks button[aria-pressed=true]")).to_have_text("White L")
+    d.page.wait_for_timeout(250)
+    d.shot("desktop-26-hand-limit")
+    d.press("Record what it says")
+    o = d.api()["chat"]["order"]
+    ok("a hand reading can cover some of the items", [t["lines"] for t in o["conditions"] if t["kind"] == "single"] == [[white(o)]] and all(sum(white(o) in t["items"] for t in p["drops"]) <= 1 for p in o["options"]))
+    ok("a page on another site can't write", d.page.request.post(url + "/desk/api/session?fresh=true", headers={"Origin": "https://other.example"}).status == 403)
+    d.ctx.close()
+
+
 def layouts(b, url):
     for w, h in ((320, 640), (390, 844), (768, 1024), (1024, 768), (1280, 800)):
         d = Desk(b, url, w, h, touch=w < 700)
@@ -484,6 +585,7 @@ def main():
     with tempfile.TemporaryDirectory() as folder, sync_playwright() as p:
         normal, url = serve("secondlook.desk.app:create_app", folder)
         mock, mock_url = serve("desk_mocks:browser_app", folder)
+        careless, careless_url = serve("desk_mocks:careless_app", folder)
         path = shutil.which("chromium") or shutil.which("google-chrome") or p.chromium.executable_path
         b = p.chromium.launch(executable_path=path, args=["--no-sandbox"])
         try:
@@ -496,6 +598,11 @@ def main():
             phone(b, url)
             print("-- faults (scripted mock provider)")
             faults(b, mock_url)
+            print("-- limits on some items, and what else is in a yes (reader misreads on purpose)")
+            item_terms(b, careless_url)
+            item_terms(b, careless_url, 375)
+            yes_paths(b, careless_url)
+            hand_terms(b, url)
             print("-- layouts")
             layouts(b, url)
             ok("no script errors in any page", not errors or print(json.dumps(errors, indent=1)))
@@ -503,6 +610,7 @@ def main():
             b.close()
             normal.terminate()
             mock.terminate()
+            careless.terminate()
     print(f"{len(passed)} checks passed")
 
 

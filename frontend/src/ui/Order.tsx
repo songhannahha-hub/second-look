@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { addDays, cap, colorName, dayLabel, money, num } from '../text'
 import type { EditLine, Line, OrderView, Requirement } from '../types'
 import { Btn, Delta, Icon, Quote, Swatch, useX } from './kit'
@@ -20,12 +20,15 @@ export function Order({ inSheet, onReply }: { inSheet?: boolean; onReply?: () =>
   const addBtn = o.status !== 'cancelled' && !adding && <Btn v="text" icon="plus" className="add" onClick={() => { setAdding(true); setOpen(null) }}>{x('Add item', 'Thêm món')}</Btn>
   const urgent = ['read', 'change', 'cancel', 'po', 'aftersales', 'cancelled'].includes(o.next)
   const fix = () => { const bad = o.missing[0]?.line ?? o.unsold[0] ?? (o.lines.length === 1 ? o.lines[0].id : null); if (bad) { setOpen(bad); setAdding(false) } else setAdding(true) }
+  // A new decision starts at the top, even when the panel was scrolled down to the checklist.
+  const panel = useRef<HTMLDivElement>(null), due = urgent ? `${conv.id} ${o.next} ${conv.pending?.message ?? ''}` : ''
+  useEffect(() => { if (due) panel.current?.scrollTo({ top: 0 }) }, [due])
   const step = <Step key={`${conv.id}${o.next}${conv.pending?.message ?? ''}`} onReply={onReply} onEdit={fix} />
   const status = { cancelled: x('Cancelled', 'Đã hủy'), review: x('Needs review', 'Cần xem lại'), confirmed: x('Confirmed', 'Đã chốt'), draft: o.lines.length ? x('Draft', 'Nháp') : '' }[o.status]
   const units = new Set(o.lines.map((k) => k.unit)), word = units.size === 1 && o.lines[0]?.unit === 'bộ' ? x(n === 1 ? 'set' : 'sets', 'bộ') : x(n === 1 ? 'item' : 'items', 'món'), m = o.money
   return (
     <section className={`order ${job?.kind === 'reading' ? 'reading' : ''} ${o.status}`} aria-label={x('Order', 'Đơn hàng')} aria-busy={job?.kind === 'reading'}>
-      <div className="order-s">
+      <div className="order-s" ref={panel}>
         {!inSheet && <header className="order-h"><h2>{x('Order', 'Đơn hàng')}</h2>{status && <span className={`st ${o.status === 'review' ? 'warn' : o.status}`}>{o.status === 'confirmed' && <Icon n="check" s={16} />}{status}</span>}<span className="grow" />{addBtn}</header>}
         {inSheet && status && <p className={`st ${o.status === 'review' ? 'warn' : o.status}`}>{status}</p>}
         {urgent && step}
@@ -69,7 +72,8 @@ export function Order({ inSheet, onReply }: { inSheet?: boolean; onReply?: () =>
         {(o.lines.length > 0 || left.length > 0) && o.status !== 'cancelled' && <div className="checks" id="checks">
           {(o.status !== 'confirmed' || left.length > 0) && o.lines.length > 0 && <h3>{left.length ? x('Before you can confirm', 'Trước khi chốt đơn') : x('Everything is settled', 'Đã xong hết')}</h3>}
           <ul>{left.map((r, i) => <Check key={r.id + i} r={r} go={go} />)}{(all || (!left.length && o.status !== 'confirmed') ? okd : []).map((r, i) => <Check key={'ok' + r.id + i} r={r} go={go} />)}</ul>
-          {o.released.map((r, i) => <p key={i} className="mute">{x('They dropped a condition: ', 'Khách đã bỏ điều kiện: ')}{L(r.label)} <button type="button" className="u" onClick={() => go([`m${r.msg}`])}>{x('See where', 'Xem tin')}</button></p>)}
+          {o.permission && <p className={`mute perm ${o.permission.state}`}><Icon n={o.permission.state === 'granted' ? 'check' : 'alert'} s={15} /><span>{L(o.permission.label)}. {o.permission.msg !== null && <button type="button" className="u" onClick={() => go([`m${o.permission!.msg}`])}>{x('See where', 'Xem tin')}</button>}</span></p>}
+          {o.released.map((r, i) => <p key={i} className="mute">{r.gone ? x('No longer applies, they removed the items: ', 'Không còn áp dụng, khách đã bỏ món: ') : x('They dropped a condition: ', 'Khách đã bỏ điều kiện: ')}{L(r.label)} <button type="button" className="u" onClick={() => go([`m${r.msg}`])}>{x('See where', 'Xem tin')}</button></p>)}
           {o.fallback && left.some((r) => ['by', 'before', 'no_extra_fee', 'free_shipping', 'single'].includes(r.id)) && <p className="warn note">{x('They said to cancel if this can’t be met.', 'Khách nói nếu không đáp ứng được thì hủy.')}</p>}
           {(left.length > 0 || o.status === 'confirmed') && okd.length > 0 && <button type="button" className="link u" aria-expanded={all} onClick={() => setAll(!all)}>{all ? x('Hide what’s settled', 'Ẩn mục đã xong') : x(`Show ${okd.length} settled`, `Xem ${okd.length} mục đã xong`)}</button>}
         </div>}

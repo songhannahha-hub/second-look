@@ -37,3 +37,7 @@ input[type=date] { font: inherit; border: 1px solid var(--line-strong); border-r
 /* A saved draft and a status stay on one line. The status gives way first. */
 .row-3 { white-space: nowrap } .row-3 .row-d { flex: none } .row-3 .row-s { min-width: 0; overflow: hidden; text-overflow: ellipsis } .row-3 .count { flex: none }
 html[lang=vi] .inbox .tabs:not(.big) button { padding-inline: 5px }
+/* Words beside a yes, and what they allow for deliveries */
+.added { display: grid; gap: 6px; justify-items: start } .added mark { padding: 2px 6px; font-weight: 600; overflow-wrap: anywhere }
+.perm { display: flex; gap: 7px } .perm .ic { flex: none; margin-top: 3px } .perm.withdrawn .ic, .perm.restricted .ic { color: var(--warn) }
+.sub .picks { display: flex; flex-wrap: wrap; gap: 6px } .sub.two .picks { grid-column: 1 / -1 }
