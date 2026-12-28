@@ -119,7 +119,7 @@ class Claude:
 
 
 def wire_schema(model):
-    """Every field required. Optional fields are limited to 24 per request and slow compilation.
+    """Every field required. Bound complexity across supported model versions.
 
     A field that doesn't apply is sent as null, false or an empty list, which the Pydantic
     model accepts, so nothing downstream changes.
@@ -156,6 +156,7 @@ class Gateway:
     ):
         self.store, self.provider = store, provider
         self.limits = session_limit, daily_limit
+        self.run_limit = None
         self.mode = (
             provider.mode
             if provider
@@ -235,6 +236,9 @@ class Gateway:
                 all(x + ceiling <= limit for x, limit in zip(used, self.limits)),
                 "budget_exhausted",
             )
+            if self.run_limit is not None:
+                lifetime = db.execute("SELECT coalesce(sum(cost),0) FROM ai_usage").fetchone()[0]
+                check(lifetime + ceiling <= self.run_limit, "budget_exhausted")
             n = db.execute(
                 "INSERT INTO ai_usage VALUES(?,?,?,?,?,?,NULL,NULL)",
                 (s, k, day, p.model, role, ceiling),

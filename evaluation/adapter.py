@@ -234,16 +234,16 @@ class SecondLook:
     def offer_sent(self, event):
         """Record the shop's exact terms as an engine offer when the engine has that same plan."""
         k, o = self.chat(event), event["offer"]
-        want = Counter((x["product"], x["color"], x["size"], x["quantity"]) for x in o["lines"])
+        want = Counter((x["product"], x["color"], x["size"], x["unit"], x["quantity"]) for x in o["lines"])
         c = self.w.chats[k]
-        have = Counter((x.product, x.color, x.size, x.quantity) for x in c.order.lines)
+        have = Counter((x.product, x.color, x.size, x.unit, x.quantity) for x in c.order.lines)
         for grant in dict.fromkeys((c.grant, "extra", "all")):
             if want != have:
                 break
             w = self.w.model_copy(deep=True)
             w.chats[k].grant = grant
             r = engine_view(w, w.chats[k])["review"]
-            hit = next((n for n, p in enumerate(r.options) if [str(d.day) for d in p.drops] == sorted(set(o["days"])) and (o["scope"] != "full" or p.total == o["total"])), None)
+            hit = next((n for n, p in enumerate(r.options) if len(p.drops) == o["trips"] and [str(d.day) for d in p.drops] == sorted(o["days"]) and (o["scope"] != "full" or p.total == o["total"])), None)
             if hit is None:
                 continue
             try:

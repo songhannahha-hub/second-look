@@ -13,16 +13,16 @@ import argparse
 import hashlib
 import json
 import os
+import sqlite3
 import subprocess
 import sys
-import threading
+from contextlib import closing
 import time
 from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CRITICAL_STOP = 3
 ERROR_STOP = 5
 EVENT_RESERVE = 4 * 188_000  # micro-USD: four calls at the gateway's worst case
 THINKING = (150, 1200)  # assumed tokens per call at low effort. The smoke test replaces this guess
@@ -31,11 +31,11 @@ THINKING = (150, 1200)  # assumed tokens per call at low effort. The smoke test 
 def kit_files(kit):
     kit = Path(kit).resolve()
     manifest = json.loads((kit / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("dataset", "").startswith("B") or "sealed" in manifest["name"]:
+        raise SystemExit("This looks like the sealed set. Refusing to open it")
     bad = [n for n, h in manifest["sha256"].items() if not (kit / n).is_file() or hashlib.sha256((kit / n).read_bytes()).hexdigest() != h]
     if bad:
         raise SystemExit("Kit files don't match its manifest: " + ", ".join(bad))
-    if manifest.get("dataset", "").startswith("B") or "sealed" in manifest["name"]:
-        raise SystemExit("This looks like the sealed set. Refusing to open it")
     return kit, manifest
 
 
@@ -196,6 +196,25 @@ def prompt_hash():
     return hashlib.sha256("".join([reader.RULES, writer.PROMPT, assistant.ROUTE, assistant.ANSWER]).encode()).hexdigest()
 
 
+def selected(inputs, only):
+    if only is None:
+        return inputs
+    ids = [x.strip() for x in only.split(",")]
+    subset = [c for c in inputs if c["id"] in ids]
+    if not subset or len(subset) != len(ids):
+        raise SystemExit("Unknown or duplicate development ID")
+    return subset
+
+
+def preflight(args, inputs):
+    if len(inputs) != 5 or not args.only or not 0 < args.cap_usd <= 1.50:
+        raise SystemExit("Only five explicit development conversations with a positive cap up to $1.50")
+    if (args.model != "claude-sonnet-5-6" or os.getenv("SL_AI_MODEL") != args.model
+            or os.getenv("SL_AI_CONFIRMED_PRICES") != args.model or os.getenv("SL_AI_LIVE") != "1"
+            or not os.getenv("ANTHROPIC_API_KEY")):
+        raise SystemExit("Missing credentials or model, price and live settings do not match")
+
+
 def plan(args, quiet=False):
     """Replay offline, count calls and prompt bytes, and turn them into a cost range."""
     from evaluation_runner import dataset, replay
@@ -203,6 +222,7 @@ def plan(args, quiet=False):
     from secondlook.intelligence.provider import OUTPUT, RATES
 
     kit, manifest, inputs, fixtures = args.kit_data
+    inputs = selected(inputs, getattr(args, "only", None))
     sizes = []
     expected = dataset.read_jsonl(kit / "development_expected.jsonl")
     replay.replay_all(inputs, fixtures, providers(expected, inputs, sizes)["perfect_reading"][0])
@@ -232,7 +252,7 @@ def plan(args, quiet=False):
         "usd_per_run": [round(usd(low, out_low), 2), round(usd(high, out_high), 2)],
         "usd_per_run_if_every_reply_hits_the_limit": round(usd(high, calls * OUTPUT), 2),
         "prices_usd_per_million": {"input": inp, "output": out_rate, "note": "from provider.RATES. Confirm before spending"},
-        "stop_after": {"spend_usd": "--cap-usd", "failed_calls_in_a_row": ERROR_STOP, "critical_failures": f"reported live, stops at {CRITICAL_STOP} unlocked confirmations"},
+        "stop_after": {"spend_usd": "--cap-usd", "failed_calls_in_a_row": ERROR_STOP, "critical_failures": "stop after first conversation with a P0"},
     }
     if not quiet:
         print(json.dumps(p, ensure_ascii=False, indent=2))
@@ -258,8 +278,9 @@ def live(args, make=None):
     from .adapter import SecondLook
 
     kit, manifest, inputs, fixtures = args.kit_data
-    if args.only:
-        inputs = [c for c in inputs if c["id"] in set(args.only.split(","))]
+    inputs = selected(inputs, args.only)
+    if make is None:
+        preflight(args, inputs)
     if not args.yes_spend:
         raise SystemExit("Nothing was sent. A live run needs --yes-spend and --cap-usd")
     if "uncommitted" in commit() and not make:
@@ -267,20 +288,25 @@ def live(args, make=None):
     out = Path(args.out)
     if out.exists() and any(out.iterdir()):
         raise SystemExit("The output folder isn't empty. Each run keeps its own evidence")
-    identity = {"commit": commit(), "prompts": prompt_hash(), "model": args.model, "inputs": manifest["sha256"]["development_inputs.jsonl"], "run": args.run_number, "only": args.only}
+    identity = {"commit": commit(), "prompts": prompt_hash(), "model": args.model, "inputs": manifest["sha256"]["development_inputs.jsonl"], "run": args.run_number, "only": [c["id"] for c in inputs]}
     out.mkdir(parents=True, exist_ok=True)
     name = claim(out, identity)
     cap = round(args.cap_usd * 1_000_000)
-    os.environ["SL_EVAL_DB"] = str((out / "ledger.sqlite").resolve())
-    state = {"stop": None, "errors": 0, "unlocked": 0, "lock": threading.Lock()}
+    ledger = (out / "ledger.sqlite").resolve()
+    state = {"stop": None, "errors": 0}
 
     class Guarded(make or SecondLook):
         log = []
 
+        def path(self):
+            return str(ledger)
+
+        def start(self, conversation):
+            super().start(conversation)
+            self.desk.gateway.run_limit = cap
+
         @staticmethod
         def limits():
-            # One file for the whole run, so the daily limit is the run's hard cap. The gateway
-            # reserves the worst case before each call and refuses when it would not fit.
             return {"session_limit": cap, "daily_limit": cap}
 
         def observe(self, event):
@@ -314,14 +340,24 @@ def live(args, make=None):
 
             answer = [x for x in dataset.read_jsonl(kit / "development_expected.jsonl") if x["id"] == c["id"]]
             s = scoring.score_all([c], answer, got, fixtures)[0]
-            state["unlocked"] += sum(x["code"] in ("confirmation_unlocked", "fabricated_acceptance") for r in s["events"] for x in r["failures"])
-            if state["unlocked"] >= CRITICAL_STOP and not state["stop"]:
-                state["stop"] = f"{CRITICAL_STOP} critical consent failures"
-    spent = sum((r["usage"] or {}).get("usd", 0) for r in rows)
+            if not make and s["p0"] and not state["stop"]:
+                state["stop"] = "critical scoring failure"
+            if state["stop"]:
+                break
+    usage = {}
+    if ledger.exists():
+        with closing(sqlite3.connect(ledger)) as db:
+            for role, calls, cost, incoming, outgoing, holds in db.execute(
+                "SELECT role,count(*),sum(cost),sum(inputs),sum(outputs),count(*)-count(inputs) "
+                "FROM ai_usage GROUP BY role"
+            ):
+                usage[role] = dict(calls=calls, micro_usd_including_holds=cost,
+                                   inputs=incoming, outputs=outgoing, unresolved_holds=holds)
+    spent = sum(x["micro_usd_including_holds"] for x in usage.values()) / 1e6
     clicks = Counter()
     for x in Guarded.log:
         clicks.update(x["clicks"])
-    result = {"identity": identity, "claim": name, "stopped": state["stop"], "usd": round(spent, 4), "merchant_checks": dict(clicks), "not_representable": [f"{x['id']} {g}" for x in Guarded.log for g in x["gaps"]], **score(kit, inputs, fixtures, rows, out)}
+    result = {"identity": identity, "claim": name, "stopped": state["stop"], "usd": spent, "ledger": usage, "attempted_conversations": len({x["id"] for x in Guarded.log}), "merchant_checks": dict(clicks), "not_representable": [f"{x['id']} {g}" for x in Guarded.log for g in x["gaps"]], **score(kit, inputs, fixtures, rows, out)}
     (out / "report.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return result
