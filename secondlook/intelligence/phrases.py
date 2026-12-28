@@ -10,6 +10,7 @@ from ..commerce.wording import (
     Voice,
     color,
     deadline,
+    which,
     joined,
     lines,
     total_units,
@@ -315,8 +316,17 @@ def lexicon(w, c, analysis, voice):
     if last and "checking" not in x.text and not reopened:
         dated = [t for t in last.conditions if t.day]
         if dated and "delivery_date" not in topics and not ready:
-            vi, en = deadline(dated)[1:] if deadline(dated) else ("sau " + day_text(dated[-1].day)[0], "after " + day_text(dated[-1].day)[1])
+            t = dated[-1]
+            word = {"before": ("trước", "before"), "by": ("chậm nhất", "by"), "after": ("sau", "after")}[t.kind]
+            vi, en = (f"{a} {b}" for a, b in zip(word, day_text(t.day)))
+            if t.lines:
+                name = which(s, order, t.lines)
+                vi, en = f"{name[0]} {vi}", f"{en} for {name[1]}"
             x.add("heard_date", "{Me} ghi nhận {you} cần giao " + vi + ", {me} kiểm tra lịch rồi báo {you}{soft}.", f"I've noted you need delivery {en}. I'll check the schedule and let you know.", 2, True)
+        apart = [t for t in [*last.conditions, *(last.permission.requirements if last.permission else [])] if t.kind == "single" and t.lines]
+        if apart:
+            name = which(s, order, [i for t in apart for i in t.lines])
+            x.add("heard_together", "{Me} ghi nhận " + name[0] + " phải giao đủ một lần{soft}.", f"Noted: {name[1]} should come in one delivery.", 2, True)
         if any(t.kind == "other" for t in last.conditions):
             x.add("heard_term", "Yêu cầu của {you} {me} ghi nhận rồi, {me} xem có làm được không rồi báo {you} nhé.", "I've noted what you need. Let me check whether we can do it and tell you.", 2, True)
         if any(t.kind in ("free_shipping", "no_extra_fee") for t in last.conditions) and c.grant == "none" and "shipping_fee" not in topics:

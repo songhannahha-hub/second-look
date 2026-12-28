@@ -17,6 +17,7 @@ from ..commerce.commands import Command
 from ..commerce.engine import accepted, material
 from ..commerce.models import Change, Condition, Model, Reading, Text
 from ..commerce.proposals import Proposal, Unsupported, validate
+from ..commerce.scope import together
 from ..commerce.wording import Voice, vnd
 from ..intelligence import phrases
 from ..intelligence.api import Job, Service
@@ -347,9 +348,11 @@ class Desk:
             "fee": any(t.kind in ("free_shipping", "no_extra_fee", "other") for t in body.conditions) or "free_shipping" in body.released or "no_extra_fee" in body.released,
             "deadline": any(t.day or t.kind == "other" for t in body.conditions),
             "cancel": body.cancel,
-            "single": any(t.kind == "single" for t in body.conditions) or body.split,
+            "single": any(t.kind == "single" for t in body.conditions) or (body.split and not together(text)[2]),
         }
         found = [k for k in cues(text) if not recorded[k]]
+        if body.split and "single" not in found and together(text)[2] and not recorded["single"]:
+            found.append("single")  # permission was recorded, but part of the message limits it
         if found and not body.acknowledge:
             raise Cue(found)
         ops = self.edits(w, c, body.lines, f"m{i}-") if body.lines is not None else []
@@ -941,12 +944,19 @@ class Desk:
             except Blocked:
                 pass
         terms = [Condition.model_validate(t) for t in r["conditions"] + ((r["permission"] or {}).get("requirements") or [])]
-        says = [condition(t) for t in terms]
+        try:
+            from ..commerce.changes import apply
+
+            after = apply(c.order, Change(operations=r["operations"]))
+        except Blocked:
+            after = c.order
+        says = [condition(t, w, after) for t in terms]
         if r["permission"] and r["permission"]["split"]:
-            says.insert(0, both("Two deliveries are allowed", "Cho phép giao 2 lần"))
+            part = any(t.kind == "single" for t in terms)
+            says.insert(0, both("More than one delivery is fine, but:", "Giao nhiều lần được, nhưng:") if part else both("More than one delivery is fine for the whole order", "Cả đơn giao nhiều lần cũng được"))
         if r["permission"] and r["permission"]["otherwise_cancel"]:
             says.append(both("Otherwise cancel", "Nếu không thì hủy"))
-        says += [both("Drops this condition: " + condition(t)["en"], "Bỏ điều kiện: " + condition(t)["vi"]) for t in c.conditions if t.kind in r.get("released", [])]
+        says += [both("Drops this condition: " + condition(t, w, c.order)["en"], "Bỏ điều kiện: " + condition(t, w, c.order)["vi"]) for t in c.conditions if t.kind in r.get("released", [])]
         if r["area"]:
             says.append(both(f"Delivery area: {'in the city' if r['area'] == 'city' else 'outside the city'}", f"Khu vực giao: {'nội thành' if r['area'] == 'city' else 'tỉnh'}"))
         says += [both("Asks about " + topic(t)["en"], "Hỏi về " + topic(t)["vi"]) for t in r["questions"]]
@@ -962,7 +972,7 @@ class Desk:
         )
         if response in ("accept", "refuse") and kind not in ("accept", "refuse", "unclear", "derived"):
             kind = "terms"
-        return {"kind": kind, "says": says, "changes": rows, "reason": held.get("reason")}
+        return {"kind": kind, "says": says, "changes": rows, "reason": held.get("reason"), "narrowed": bool(held.get("narrowed"))}
 
     @staticmethod
     def shop_view(w):

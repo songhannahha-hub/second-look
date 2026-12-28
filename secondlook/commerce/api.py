@@ -1,7 +1,6 @@
 """Standalone local synthetic API. One SQLite transaction per command."""
 
 import sqlite3
-import unicodedata
 from contextlib import closing
 from datetime import UTC, datetime
 from secrets import token_urlsafe
@@ -16,15 +15,8 @@ from .engine import transition, view
 from .fulfillment import Review, review
 from .models import Condition, Conversation, Model, Order, Revision, Shop, Workspace
 from .proposals import Preview, Proposal, validate
+from .scope import fold  # noqa: F401  used by callers of this module
 from .shop import demo
-
-
-def fold(text):
-    return "".join(
-        ch
-        for ch in unicodedata.normalize("NFD", text.casefold().replace("đ", "d"))
-        if not unicodedata.combining(ch)
-    )
 
 
 class ConditionState(Model):

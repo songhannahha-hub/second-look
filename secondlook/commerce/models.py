@@ -184,9 +184,13 @@ class Condition(Model):
     day: date | None = None
     # A requirement the engine cannot check itself, kept in the customer's own words.
     text: Text | None = Field(default=None, exclude_if=lambda v: v is None)
+    # The order lines a delivery term is about. Empty means the whole order.
+    lines: list[Text] = Field(default=[], max_length=60, exclude_if=lambda v: not v)
 
     @model_validator(mode="after")
     def dated(self):
+        if self.lines and self.kind not in ("single", "before", "by", "after"):
+            raise ValueError("Only a delivery term can cover some of the lines")
         if (self.kind == "other") != (self.text is not None):
             raise ValueError("Text is for other requirements only")
         if (self.kind in ("before", "by", "after")) != (self.day is not None):
@@ -245,6 +249,23 @@ class Reading(Change):
 class Release(Model):
     condition: Condition
     message: int
+    # The customer removed the items it was about, rather than dropping it in words.
+    gone: bool = Field(default=False, exclude_if=lambda v: not v)
+
+
+class Withdrawn(Model):
+    """A permission the customer took back. Kept for the record, never treated as current."""
+
+    permission: Permission
+    message: int
+
+
+class Rescoped(Model):
+    """How a term changed when goods moved between lines, so undoing the move restores it."""
+
+    depth: int
+    before: Condition
+    after: Condition | None
 
 
 class Order(Model):
@@ -355,6 +376,8 @@ class Conversation(Model):
     support_closed: list[AfterSales] = Field(default=[], exclude_if=lambda v: not v)
     released: list[Release] = Field(default=[], exclude_if=lambda v: not v)
     vouched: list[Condition] = Field(default=[], exclude_if=lambda v: not v)
+    withdrawn: list[Withdrawn] = Field(default=[], exclude_if=lambda v: not v)
+    rescoped: list[Rescoped] = Field(default=[], exclude_if=lambda v: not v)
 
     @property
     def order(self):

@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 
 from .changes import apply, require
 from .commands import Command
-from .fulfillment import review, violations
+from .fulfillment import broken, review, scoped_out, violations
 from .models import (
     Approval,
     Conversation,
@@ -14,11 +14,14 @@ from .models import (
     Question,
     RecordSource,
     Release,
+    Rescoped,
     Revision,
     Simulation,
     SuggestedReply,
+    Withdrawn,
     Workspace,
 )
+from .scope import follow
 
 
 def append(c, author, text, reply_to_offer=None):
@@ -48,6 +51,36 @@ def revise(c, version, order, source, **details):
         c.undo.append(c.order)
     c.revisions.append(Revision(number=version, order=order, source=source, **details))
     c.current = None
+
+
+def carry(c, operations, order, message=None):
+    """Terms follow their goods through a move. A message index means the customer moved them."""
+    kept = []
+    for t in c.conditions:
+        now = follow(t, operations, order, customer=message is not None)
+        if now is None:
+            c.released.append(Release(condition=t, message=message, gone=True))
+        else:
+            kept.append(now)
+        if now != t:
+            c.rescoped.append(Rescoped(depth=len(c.undo), before=t, after=now))
+    c.conditions = kept
+
+
+def restore(c, depth):
+    """Undo what carry did for every order change from this depth on."""
+    while c.rescoped and c.rescoped[-1].depth >= depth:
+        x = c.rescoped.pop()
+        if x.after is None:
+            c.conditions.append(x.before)
+            c.released = [r for r in c.released if not (r.gone and r.condition == x.before)]
+        elif x.after in c.conditions:
+            c.conditions[c.conditions.index(x.after)] = x.before
+
+
+def step_back(c):
+    restore(c, len(c.undo))
+    return c.undo.pop()
 
 
 def upheld(w, c, offer):
@@ -136,6 +169,20 @@ def interpret(c, a, v):
             order.area = x.area
         if x.operations or x.area:
             revise(c, v, order, "customer", evidence=x.evidence)
+            carry(c, x.operations, order, x.evidence.message)
+        terms = [*x.conditions, *(x.permission.requirements if x.permission else [])]
+        require(
+            {i for t in terms for i in t.lines} <= {row.id for row in order.lines},
+            "Clarify which items this applies to",
+        )
+        # Taking back a yes, or asking for one delivery after all, ends an earlier permission.
+        if x.withdraws or any(t.kind == "single" and not t.lines for t in terms):
+            c.withdrawn += [
+                Withdrawn(permission=p, message=x.evidence.message)
+                for p in c.permissions
+                if p.split
+            ]
+            c.permissions = [p for p in c.permissions if not p.split]
         if x.operations:
             c.cancelled = False
         for kind in x.released:
@@ -190,12 +237,14 @@ def reject_reading(c, v):
     if x.intent != "hypothetical":
         if n:
             c.conditions = c.conditions[:-n]
-        back = [r for r in c.released if r.message == i]
+        back = [r for r in c.released if r.message == i and not r.gone]
         c.conditions += [r.condition for r in back]
-        c.released = [r for r in c.released if r.message != i]
+        c.released = [r for r in c.released if r.message != i or r.gone]
         if x.permission:
             c.permissions.pop()
             c.po_conflict = False
+        c.permissions += [p.permission for p in c.withdrawn if p.message == i]
+        c.withdrawn = [p for p in c.withdrawn if p.message != i]
         if x.support:
             c.support = c.support[:-1]
         if x.intent == "cancel_request":
@@ -208,7 +257,7 @@ def reject_reading(c, v):
                 last and last.evidence and last.evidence.message == i and c.undo,
                 "The order was edited after this reading. Undo that first",
             )
-            revise(c, v, c.undo.pop(), "reject")
+            revise(c, v, step_back(c), "reject")
     c.questions = [q for q in c.questions if q.evidence.message != i]
     c.readings.pop()
     c.pending.insert(0, i)
@@ -304,10 +353,10 @@ def view(w, c):
                     else "renegotiated"
                     if offer
                     and accepted(c)
-                    and term.kind in violations(c, offer.plan)
+                    and term in broken(c, offer.plan)
                     and term.kind in ("by", "before", "after", "single")
                     else "unmet"
-                    if term.kind in violations(c, offer.plan if offer else r.options[0])
+                    if term in broken(c, offer.plan if offer else r.options[0])
                     else "supported"
                 ),
             }
@@ -324,6 +373,10 @@ def send_offer(w, c, a, v):
     p = r.options[a.option]
     # Fees are grants, never silently waived by accepting a date change.
     conflicts = violations(c, p)
+    require(
+        not scoped_out(c, p, r.options),
+        "CONDITION_OPEN: another schedule keeps what the customer asked for these items",
+    )
     require(
         not set(conflicts) & {"free_shipping", "no_extra_fee"} or a.scope == "schedule",
         "CONDITION_OPEN: grant required fee relief",
@@ -486,6 +539,7 @@ def transition(state: Workspace, cmd: Command):
             c.confirmed = None
             c.review = c.recheck = False
             c.undo.clear()
+            c.rescoped.clear()
         elif c.confirmed:
             # They asked to leave, so the earlier yes no longer counts.
             c.review, c.recheck = True, False
@@ -525,14 +579,15 @@ def transition(state: Workspace, cmd: Command):
         c.po_conflict = False
         c.current = None
     elif k == "correct":
-        revise(
-            c, v, apply(c.order, a.correction), "merchant", reason=a.correction.reason
-        )
+        order = apply(c.order, a.correction)
+        revise(c, v, order, "merchant", reason=a.correction.reason)
+        carry(c, a.correction.operations, order)
     elif k == "undo":
         require(c.undo, "No draft change to undo")
-        revise(c, v, c.undo.pop(), "undo")
+        revise(c, v, step_back(c), "undo")
     elif k == "reject_change":
         require(c.confirmed and c.review, "No proposed change")
+        restore(c, 0)
         revise(c, v, c.confirmed.offer.order, "reject")
         c.undo.clear()
     elif k == "grant":
@@ -553,6 +608,7 @@ def transition(state: Workspace, cmd: Command):
         c.approvals.append(c.confirmed)
         c.review = c.recheck = False
         c.undo.clear()
+        c.rescoped.clear()
         # Reservations become visible as a single snapshot. Withdraw offers that no longer fit.
         recheck(w, c)
     return w

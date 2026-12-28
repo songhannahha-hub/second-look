@@ -345,7 +345,7 @@ class SecondLook:
             "area": c.order.area,
             "intents": list(dict.fromkeys(intents)),
             "open_questions": list(dict.fromkeys(topic(q.topic) for q in c.questions if q.answered_by is None)),
-            "conditions": [{"kind": t.kind, "value": t.day.isoformat() if t.day else None, "status": "open", **({"text": t.text} if t.text else {})} for t in c.conditions]
+            "conditions": [{"kind": t.kind + ("_line" if t.lines else ""), "value": t.day.isoformat() if t.day else None, "status": "open", **({"text": t.text} if t.text else {})} for t in c.conditions]
             + ([{"kind": "single", "value": None, "status": "open"}] if c.po and c.po.single else []),
             "permissions": {"split": self.split(c)},
             "offer_response": response,
@@ -361,12 +361,14 @@ class SecondLook:
 
     @staticmethod
     def split(c):
-        if any(t.kind == "single" for t in c.conditions):
+        # Permission limited to some items is a restricted permission, never a plain yes.
+        if any(t.kind == "single" and not t.lines for t in c.conditions):
             return "refused"
-        if not c.permissions or not any(p.split for p in c.permissions):
+        if not any(p.split for p in c.permissions):
             return "none"
         last = [p for p in c.permissions if p.split][-1]
-        return "conditional" if last.requirements else "granted"
+        kept = any(t.kind == "single" for t in c.conditions)
+        return "conditional" if last.requirements or kept else "granted"
 
     def evidence(self, k, c):
         if not self.heard:

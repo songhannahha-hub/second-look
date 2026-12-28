@@ -6,6 +6,7 @@ from itertools import combinations
 from pydantic import Field
 
 from .models import Conversation, Drop, Model, Plan, Workspace
+from .scope import covers
 
 
 class Review(Model):
@@ -16,23 +17,42 @@ class Review(Model):
 
 
 def violations(c, plan):
+    """The kinds of condition a plan doesn't meet."""
+    return [x.kind for x in broken(c, plan)]
+
+
+def broken(c, plan):
+    """The customer's conditions a plan doesn't meet. A scoped term looks only at its own lines."""
     fee = plan.shipping
-    return [
-        x.kind
-        for x in c.conditions
-        if (x.kind == "other" and x not in c.vouched)
-        or (x.kind == "single" and len(plan.drops) > 1)
-        or (x.kind == "free_shipping" and fee)
-        or (
-            x.kind == "no_extra_fee"
-            and len(plan.drops) > 1
-            and c.grant == "none"
-            and fee
-        )
-        or (x.kind == "after" and plan.drops[0].day <= x.day)
-        or (x.kind == "before" and plan.drops[-1].day >= x.day)
-        or (x.kind == "by" and plan.drops[-1].day > x.day)
-    ]
+    out = []
+    for x in c.conditions:
+        if x.kind == "other":
+            bad = x not in c.vouched
+        elif x.kind == "free_shipping":
+            bad = fee
+        elif x.kind == "no_extra_fee":
+            bad = len(plan.drops) > 1 and c.grant == "none" and fee
+        else:
+            days = [d.day for d in plan.drops if covers(x, d.items)]
+            # A term whose lines are missing from the plan can't be shown to hold.
+            bad = not days or {
+                "single": lambda d=days: len(d) > 1,
+                "after": lambda d=days, x=x: d[0] <= x.day,
+                "before": lambda d=days, x=x: d[-1] >= x.day,
+                "by": lambda d=days, x=x: d[-1] > x.day,
+            }[x.kind]()
+        if bad:
+            out.append(x)
+    return out
+
+
+def scoped_out(c, plan, options):
+    """Terms for part of the order that this plan breaks although another plan keeps them."""
+    mine = [t for t in broken(c, plan) if t.lines]
+    best = min(
+        ([t for t in broken(c, p) if t.lines] for p in options), key=len, default=[]
+    )
+    return mine if len(mine) > len(best) else []
 
 
 def review(w: Workspace, c: Conversation, own: Conversation | None = None) -> Review:
@@ -117,13 +137,25 @@ def review(w: Workspace, c: Conversation, own: Conversation | None = None) -> Re
         r.blockers.append("Verify incoming batch readiness with workshop")
         return r
 
-    def allocate(trips):
+    # Goods that must stay together can wait for the second trip as a group.
+    groups = list(
+        dict.fromkeys(
+            tuple(t.lines) for t in c.conditions if t.lines and t.kind in ("single", "after")
+        )
+    )[:4]
+    special = {i for t in c.conditions for i in t.lines}
+    first = sorted(keys, key=lambda i: i not in special)
+
+    def allocate(trips, waiting=frozenset()):
         remaining = {x.id: x.quantity for x in order.lines}
         held = Counter()
         drops = []
         for t in trips:
             items = Counter()
-            for i, k in keys.items():
+            for i in first:
+                k = keys[i]
+                if i in waiting and t is not trips[-1]:
+                    continue
                 pools = ["stock/" + k] + [
                     "batch/" + j
                     for j, b in s.batches.items()
@@ -164,7 +196,9 @@ def review(w: Workspace, c: Conversation, own: Conversation | None = None) -> Re
     if not (c.po and c.po.single):
         for a, b in combinations(slots, 2):
             if a.arrival < b.arrival:
-                allocate([a, b])
+                for n in range(len(groups) + 1):
+                    for later in combinations(groups, n):
+                        allocate([a, b], frozenset(i for g in later for i in g))
     if not r.options:
         r.next_step = "verify_courier"
         r.blockers.append("Verify courier arrival after stock is ready")

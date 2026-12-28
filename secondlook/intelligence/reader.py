@@ -10,6 +10,7 @@ from ..commerce.changes import Blocked
 from ..commerce.commands import Command
 from ..commerce.engine import transition
 from ..commerce.models import Amount, Model, Reading, Text
+from ..commerce.scope import narrow
 from ..commerce.proposals import (
     Carried,
     Number,
@@ -51,6 +52,9 @@ Indicate offer response separately, without authorizing it. Revocation, ambiguit
 on inventory, implied quantities without numeric support or any unrepresentable clause require unread details.
 Record any other binding requirement (a price ceiling, an hour, a day to avoid, a rule for one item) with kind other
 and text copied exactly from the message. Never drop or paraphrase it, and never turn it into a different kind.
+When single, before, by or after covers only some items, put those line ids in lines. Leave lines empty for the whole order.
+Never widen a permission. If black may come in parts but white must come together, return the split permission with a
+requirement of kind single whose lines are the white lines.
 Use released for condition kinds the customer explicitly drops (e.g. agreeing to pay a fee they refused before), and
 withdraws when they take back an earlier yes. Never release a condition because it is unmet or was not repeated.
 List in unclear the facts the shop still has to ask for because of this message, empty when nothing is missing. Fill
@@ -154,6 +158,7 @@ def memory(w, c, target):
         "preferences": c.preferences,
         "conditions": c.conditions,
         "permissions": c.permissions,
+        "withdrawn_permissions": c.withdrawn,
         "questions": c.questions,
         "responses": c.responses,
         "current_offer": c.current,
@@ -258,6 +263,7 @@ def read(call, w, chat):
             t.kind != "other" or unicodedata.normalize("NFC", t.text) in said,
             "invalid_evidence",
         )
+    narrowed = narrow(r, m.text, c.order, w.shop)
     if r.area and r.area not in w.shop.shipping:
         hold("area", "Verify delivery area")
     if result.address != "neutral":
@@ -295,6 +301,8 @@ def read(call, w, chat):
         "spans": spans,
         "proposal": proposal.model_dump(mode="json"),
         "valid": False,
+        # Limits the server found in the customer's words that the reading had left out or loose.
+        "narrowed": [t.model_dump(mode="json") for t in narrowed],
         "holds": holds,
         # True when a person only has to check it. Anything the reader could not read is not.
         "attestable": bool(holds)

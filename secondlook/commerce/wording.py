@@ -5,6 +5,7 @@ from datetime import date
 from typing import Literal
 
 from .models import Model, Order, Shop
+from .scope import together
 
 COLORS = {
     "black": "đen",
@@ -132,9 +133,28 @@ def drop(shop, order, d):
     return f"{vi} {dvi}", f"{en} on {den}"
 
 
+def which(shop, order, ids):
+    """Name some of the lines: 'bộ thun cotton trắng' and 'the white cotton sets'."""
+    rows = [x for x in order.lines if x.id in ids]
+    out = {}
+    for x in rows:
+        p = shop.products.get(x.product or "")
+        vi, en = color(x.color)
+        name = (p.name.lower(), plural((p.name_en or p.name).lower(), 2)) if p else (x.unit or "món", "items")
+        # The size matters only when another size of the same thing isn't covered.
+        apart = x.size and any(
+            (y.product, y.color) == (x.product, x.color) and y.id not in ids for y in order.lines
+        )
+        a, b = " ".join(k for k in (name[0], vi) if k), " ".join(k for k in (en, name[1]) if k)
+        out[(f"{a} size {x.size}", f"{b} in {x.size}") if apart else (a, b)] = 1
+    vi, en = joined(list(out)) if out else ("phần này", "these items")
+    return vi, "the " + en if out else en
+
+
 def deadline(terms):
+    """The latest deadline for the whole order. Deadlines for some items are checked line by line."""
     for t in reversed(terms):
-        if t.kind in ("before", "by"):
+        if t.kind in ("before", "by") and not t.lines:
             vi, en = day(t.day)
             return (
                 t,
@@ -142,6 +162,56 @@ def deadline(terms):
                 f"before {en}" if t.kind == "before" else f"by {en}",
             )
     return None
+
+
+def late_items(terms, d):
+    """Lines in one delivery that arrive after the date the customer gave for them."""
+    limit = deadline(terms)
+    out = set(d.items) if limit and late(limit[0], d.day) else set()
+    for t in terms:
+        if t.lines and t.kind in ("before", "by") and late(t, d.day):
+            out |= set(d.items) & set(t.lines)
+    return out
+
+
+def about_items(shop, order, plan, terms, voice):
+    """What this schedule does to each limit on deliveries, said outright to the customer."""
+    you = voice.customer
+    vi, en = [], []
+
+    def add(a, b):
+        vi.append(a[0].upper() + a[1:])
+        en.append(b[0].upper() + b[1:])
+
+    for t in terms:
+        days = [d.day for d in plan.drops if not t.lines or set(d.items) & set(t.lines)]
+        name = which(shop, order, t.lines) if t.lines else None
+        if t.kind == "single" and len(days) > 1:
+            if name:
+                add(f"riêng {name[0]} phải giao {len(days)} lần, chưa đúng ý {you} muốn nhận đủ một lần.",
+                    f"{name[1]} would come in {len(days)} deliveries, although you asked for them all at once.")
+            else:
+                add(f"lịch này giao {len(days)} lần, chưa đúng ý {you} muốn nhận một lần.",
+                    f"this takes {len(days)} deliveries, although you asked for one.")
+        elif t.kind == "single" and name and len(plan.drops) > 1:
+            add(f"{name[0]} giao đủ một lần như {you} cần.", f"{name[1]} all come in one delivery, as you asked.")
+        elif name and t.kind in ("before", "by") and any(late(t, d) for d in days):
+            when, word = day(t.day), ("trước", "before") if t.kind == "before" else ("chậm nhất", "by")
+            add(f"{name[0]} giao trễ hơn ngày {you} cần ({word[0]} {when[0]}).",
+                f"{name[1]} would arrive later than you asked for ({word[1]} {when[1]}).")
+        elif t.kind == "after" and days and days[0] <= t.day:
+            when = day(t.day)
+            add(f"{name[0] + ' ' if name else ''}giao sớm hơn {you} muốn (sau {when[0]}).",
+                f"{name[1] if name else 'delivery'} would arrive earlier than you asked for (after {when[1]}).")
+        elif t.kind == "other":
+            # The merchant vouched for these words. Never repeat them as a promise beside a
+            # schedule that may not keep them.
+            if len(plan.drops) > 1 and together(t.text)[2]:
+                add(f"{you} có dặn “{t.text}”, mà lịch này giao {len(plan.drops)} lần. {you[0].upper() + you[1:]} xem giúp có được không nhé.",
+                    f"you asked: “{t.text}”. This schedule has {len(plan.drops)} deliveries, so please check that it works for you.")
+            else:
+                add(f"{voice.shop} giữ đúng yêu cầu của {you}: “{t.text}”.", f"we'll keep to what you asked: “{t.text}”.")
+    return vi, en
 
 
 def late(term, d):
@@ -173,10 +243,9 @@ def offer(shop: Shop, order: Order, plan, terms, scope, voice: Voice):
             en.append(
                 f"{'The part on ' if some else ''}{days[1]} is later than you asked for ({limit[2]})."
             )
-        for t in terms:
-            if t.kind == "other":
-                vi.append(f"{me[0].upper() + me[1:]} giữ đúng yêu cầu của {you}: “{t.text}”.")
-                en.append(f"We'll keep to what you asked: “{t.text}”.")
+        more = about_items(shop, order, plan, terms, voice)
+        vi += more[0]
+        en += more[1]
         vi.append(
             f"{You} đồng ý lịch này không{soft}? Phí ship và tổng tiền {me} báo {you} sau."
         )
@@ -210,10 +279,9 @@ def offer(shop: Shop, order: Order, plan, terms, scope, voice: Voice):
         days = joined([day(d.day) for d in missed])
         vi.append(f"Lưu ý {days[0]} trễ hơn ngày {you} cần ({limit[1]}).")
         en.append(f"Please note {days[1]} is later than you asked for ({limit[2]}).")
-    for t in terms:
-        if t.kind == "other":
-            vi.append(f"{me[0].upper() + me[1:]} giữ đúng yêu cầu của {you}: “{t.text}”.")
-            en.append(f"We'll keep to what you asked: “{t.text}”.")
+    more = about_items(shop, order, plan, terms, voice)
+    vi += more[0]
+    en += more[1]
     vi.append(f"{You} đồng ý thì nhắn {me} để chốt đơn nhé.")
     en.append("If you agree to all of this, reply and I'll confirm the order.")
     return "\n".join(vi), "\n".join(en)

@@ -5,16 +5,16 @@ from hashlib import sha256
 
 from ..commerce.engine import accepted
 from ..commerce.engine import view as engine_view
-from ..commerce.fulfillment import violations
+from ..commerce.fulfillment import broken, scoped_out
 from ..commerce.wording import (
     Voice,
     color,
     day,
-    deadline,
-    late,
+    late_items,
     offer,
     plural,
     vnd,
+    which,
 )
 from ..intelligence.phrases import TOPICS
 
@@ -51,7 +51,18 @@ def topic(t):
     return both(en.removeprefix("the ").removeprefix("a "), vi)
 
 
-def condition(t):
+def condition(t, w=None, order=None):
+    """What a term asks for. A term about some items starts with their names."""
+    base = plain_condition(t)
+    if not t.lines or order is None:
+        return base
+    vi, en = which(w.shop, order, t.lines)
+    en = en.removeprefix("the ")
+    rest = both("must come in one delivery", "phải giao đủ một lần") if t.kind == "single" else both(base["en"][0].lower() + base["en"][1:], base["vi"][0].lower() + base["vi"][1:])
+    return both(f"{en[0].upper() + en[1:]} {rest['en']}" if t.kind == "single" else f"{en[0].upper() + en[1:]}: {rest['en']}", f"{vi[0].upper() + vi[1:]} {rest['vi']}")
+
+
+def plain_condition(t):
     if t.kind == "other":
         return both(f"“{t.text}”", f"“{t.text}”")
     if t.day:
@@ -99,12 +110,15 @@ def refused(c, plan):
 
 def options(w, c, r, voice):
     """Every plan the engine found, best first for this customer."""
-    limit = deadline(c.conditions)
     out = []
     for i, p in enumerate(r.options):
-        unmet = violations(c, p)
+        # Never show a schedule that breaks a term about some items while another one keeps it.
+        if scoped_out(c, p, r.options):
+            continue
+        missed = broken(c, p)
+        unmet = [t.kind for t in missed]
         on_time = sum(
-            sum(d.items.values()) for d in p.drops if not (limit and late(limit[0], d.day))
+            n for d in p.drops for k, n in d.items.items() if k not in late_items(c.conditions, d)
         )
         ask_dates = (set(unmet) & DATED or len(p.drops) > 1) and not agreed_schedule(c, p)
         scope = "schedule" if ask_dates else "full"
@@ -124,7 +138,7 @@ def options(w, c, r, voice):
                         "label": bi(day(d.day)),
                         "qty": sum(d.items.values()),
                         "items": d.items,
-                        "late": bool(limit and late(limit[0], d.day)),
+                        "late": bool(late_items(c.conditions, d)),
                     }
                     for d in p.drops
                 ],
@@ -134,6 +148,7 @@ def options(w, c, r, voice):
                 "total": p.total,
                 "text": both(en, vi),
                 "_plan": p,
+                "_broken": missed,
             }
         )
     out.sort(
@@ -285,8 +300,25 @@ def next_step(c, r, opts, missing, unsold, can_confirm, decided):
     return "recap"
 
 
+def permission(w, c):
+    """Whether they allow more than one delivery, and for what. Only an exact offer uses a yes."""
+    said = lambda p: next((r.evidence.message for r in reversed(c.readings) if r.permission == p), None)  # noqa: E731
+    active = [p for p in c.permissions if p.split]
+    if active:
+        kept = {i for t in c.conditions if t.kind == "single" for i in t.lines}
+        if not kept:
+            return {"state": "granted", "label": both("Fine with more than one delivery", "Giao nhiều lần cũng được"), "msg": said(active[-1])}
+        vi, en = which(w.shop, c.order, kept)
+        return {"state": "restricted", "label": both(f"Fine with more than one delivery, except {en}", f"Giao nhiều lần cũng được, trừ {vi}"), "msg": said(active[-1])}
+    if c.withdrawn:
+        return {"state": "withdrawn", "label": both("Took back their permission for several deliveries", "Đã rút lại việc cho giao nhiều lần"), "msg": c.withdrawn[-1].message}
+    return None
+
+
 def evidence_of(c, t):
     """The message that set this condition, so the merchant can check the exact words."""
+    for x in reversed(c.rescoped):
+        t = x.before if x.after == t else t
     for r in reversed(c.readings):
         if t in r.conditions or (r.permission and t in r.permission.requirements):
             return r.evidence.message
@@ -330,7 +362,7 @@ def checklist(w, c, r, opts, missing, unsold, short, detail):
             ]))
     for t, state in zip(c.conditions, detail["condition_status"]):
         status = state["status"]
-        if status == "supported" and pick and t.kind in pick["unmet"]:
+        if status == "supported" and pick and t in pick["_broken"]:
             status = "unmet"
         note = {
             "unknown": both("Not verified yet", "Chưa xác minh"),
@@ -339,7 +371,9 @@ def checklist(w, c, r, opts, missing, unsold, short, detail):
             "unmet": both("Can’t be met yet", "Chưa đáp ứng được"),
         }[status]
         if status == "unmet" and t.kind in ("before", "by") and pick:
-            good, total = pick["on_time"], sum(d["qty"] for d in pick["drops"])
+            mine = {i for i in t.lines} or {x.id for x in c.order.lines}
+            total = sum(n for d in pick["drops"] for k, n in d["items"].items() if k in mine)
+            good = total - sum(n for d in pick["_plan"].drops for k, n in d.items.items() if k in mine & late_items([t], d))
             note = both(f"{good} on time, {total - good} not", f"{good} kịp, {total - good} không kịp") if good else both("Too late with the current dates", "Lịch hiện tại không kịp")
         if status == "unmet" and pick and agreed_schedule(c, pick["_plan"]) and t.kind in DATED:
             status, note = "renegotiated", both("Customer accepted these dates", "Khách đã đồng ý các ngày này")
@@ -349,7 +383,9 @@ def checklist(w, c, r, opts, missing, unsold, short, detail):
             note = both("You said you can meet this. It goes into the offer", "Bạn xác nhận làm được. Sẽ ghi vào lời đề nghị") if ok else both("Only you can check this", "Chỉ bạn kiểm tra được")
         if status == "unmet" and t.kind in ("free_shipping", "no_extra_fee"):
             note = both("You decide whether to cover it", "Shop quyết định có chịu phí không")
-        add(t.kind, status in ("supported", "renegotiated"), condition(t), note, "shop" if t.kind == "other" or "fee" in t.kind or "ship" in t.kind else "customer", evidence_of(c, t))
+        if status == "unmet" and t.kind == "single":
+            note = both("No schedule keeps these together yet", "Chưa có lịch nào giao đủ một lần") if pick else both("Can’t be met yet", "Chưa đáp ứng được")
+        add(t.kind, status in ("supported", "renegotiated"), condition(t, w, c.order), note, "shop" if t.kind == "other" or "fee" in t.kind or "ship" in t.kind else "customer", evidence_of(c, t))
     for q, x in enumerate(c.questions):
         if x.answered_by is None:
             rows.append({"id": "question", "index": q, "ok": False, "who": "shop", "label": topic(x.topic), "detail": None, "msg": x.evidence.message})
@@ -468,8 +504,9 @@ def order_view(w, c, voice, decided):
         "requirements": reqs,
         "left": sum(not x["ok"] for x in reqs),
         "grant": c.grant,
-        "conditions": [{**t.model_dump(mode="json"), "label": condition(t), "msg": evidence_of(c, t)} for t in c.conditions],
-        "released": [{"label": condition(x.condition), "msg": x.message} for x in c.released],
+        "conditions": [{**t.model_dump(mode="json"), "label": condition(t, w, c.order), "msg": evidence_of(c, t)} for t in c.conditions],
+        "released": [{"label": condition(x.condition), "msg": x.message, "gone": x.gone} for x in c.released],
+        "permission": permission(w, c),
         "fallback": detail["cancellation_fallback"],
         "pending_change": diffs(c.confirmed.offer.order, c.order) if c.confirmed and c.order != c.confirmed.offer.order else [],
         "agreed_total": c.confirmed.offer.plan.total if c.confirmed else None,

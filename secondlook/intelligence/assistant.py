@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import Field
 
 from ..commerce.changes import apply
-from ..commerce.engine import view
+from ..commerce.engine import carry, view
 from ..commerce.fulfillment import review, violations
 from ..commerce.models import Change, Model, Revision, Text
 from .provider import check
@@ -141,6 +141,9 @@ def trial(w, c, route):
     fork = w.model_copy(deep=True)
     other = next(fork.chats[k] for k, v in w.chats.items() if v is c)
     other.revisions.append(Revision(number=w.version, order=order, source="merchant"))
+    if route.trial:
+        # The customer's limits on some items follow those items into the what-if.
+        carry(other, route.trial.operations, order)
     if route.cover_shipping:
         other.grant = "all"
     new = price(fork, other, route.percent)
@@ -246,6 +249,8 @@ def tools(w, c, route, interpretation=None):
         "workshop": lambda: s.batches,
         "permissions": lambda: {
             "permissions": c.permissions,
+            "limits_on_permission": "Items named in a condition's lines are excluded from any permission to split.",
+            "withdrawn": c.withdrawn,
             "conditions": c.conditions,
             "offers": c.offers[-5:],
             "responses": c.responses,
