@@ -128,7 +128,11 @@ TOPICS = {
 }
 
 
-def compose(call, w, c, analysis, style, previous=None):
+def compose(call, w, c, analysis, style, previous=None, voice=None):
+    if voice:
+        from .phrases import compose as speak
+
+        return speak(call, w, c, analysis, style, previous, voice)
     uncertain = bool(c.pending)
     f, topics = facts(w, c, uncertain)
     if analysis:

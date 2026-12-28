@@ -63,6 +63,8 @@ class Service:
     def __init__(self, gateway):
         self.g = gateway
         self.store = gateway.store
+        # The desk supplies how the two sides address each other and what was last heard.
+        self.context = lambda sid, chat, w: (None, None)
 
     def history(self, sid, chat):
         with closing(self.store.connect()) as db:
@@ -133,13 +135,15 @@ class Service:
                     check(j.action not in ("read", "reread"), "no_pending_message")
                     candidate = w
                 if j.action not in ("read", "reread"):
+                    voice, heard = self.context(sid, j.chat, w)
                     result["reply"] = compose(
                         call,
                         candidate,
                         candidate.chats[j.chat],
-                        reading["analysis"] if reading else None,
+                        reading["analysis"] if reading else heard,
                         j.action,
                         prev,
+                        voice,
                     )
             result = json.loads(json.dumps(result, ensure_ascii=False))
             self.g.finish(sid, k, "ok", result)

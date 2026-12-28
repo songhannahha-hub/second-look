@@ -30,17 +30,17 @@ def digest(text):
     return sha256(text.encode()).hexdigest()
 
 
+PERSONAL = r"(?i)\b[\w.+-]+@[\w.-]+\.[a-z]+\b|(?:\+?84|0)(?:[ .-]?\d){8,10}\b|\b\d{9,}\b"
+ADDRESS = r"(?i)\b\d+[a-z]?\s+(?:đường|duong|phố|pho|street|road|ngõ)\b[^,\n]*"
+
+
 def redact(text):
-    text = re.sub(
-        r"(?i)\b[\w.+-]+@[\w.-]+\.[a-z]+\b|(?:\+?84|0)(?:[ .-]?\d){8,10}\b|\b\d{9,}\b",
-        "[redacted]",
-        text,
-    )
-    return re.sub(
-        r"(?i)\b\d+[a-z]?\s+(?:đường|duong|phố|pho|street|road|ngõ)\b[^,\n]*",
-        "[address]",
-        text,
-    )
+    return re.sub(ADDRESS, "[address]", re.sub(PERSONAL, "[redacted]", text))
+
+
+def masked(text):
+    """Spans of the original text that the provider never sees."""
+    return [m.span() for p in (PERSONAL, ADDRESS) for m in re.finditer(p, text)]
 
 
 def clean(x):
@@ -190,7 +190,8 @@ class Gateway:
         data = json.dumps(clean(payload), ensure_ascii=False)
         size = len((system + data + json.dumps(schema)).encode()) + 8192
         check(size <= 64000, "context_limit")
-        inp, out = RATES[p.model]
+        rates = getattr(p, "rates", None) or RATES[p.model]
+        inp, out = rates
         ceiling = size * inp + OUTPUT * out
         with closing(self.store.connect()) as db:
             db.execute("BEGIN IMMEDIATE")
@@ -215,7 +216,8 @@ class Gateway:
             db.commit()
         answer = p.generate(system, data, schema)
         check(
-            0 < answer.incoming <= size and 0 <= answer.outgoing <= OUTPUT,
+            (0 < answer.incoming <= size or rates == (0, 0))
+            and 0 <= answer.outgoing <= OUTPUT,
             "invalid_usage",
         )
         with closing(self.store.connect()) as db:
