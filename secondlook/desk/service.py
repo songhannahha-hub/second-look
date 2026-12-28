@@ -24,7 +24,7 @@ from ..intelligence import phrases
 from ..intelligence.api import Job, Service
 from ..intelligence.assistant import Route
 from ..intelligence.assistant import trial as run_trial
-from ..intelligence.provider import Failure, Gateway, configured, digest
+from ..intelligence.provider import UNAVAILABLE, Failure, Gateway, configured, digest
 from . import sample
 from .prepared import Prepared, template
 from .view import (
@@ -41,9 +41,9 @@ from .view import (
 )
 
 FALLBACK = {
-    "offline",
-    "timeout",
-    "model_unavailable",
+    *UNAVAILABLE,
+    "refused",
+    "no_model_for_role",
     "budget_exhausted",
     "invalid_output",
     "invalid_provider_response",
@@ -118,7 +118,7 @@ class ManualReading(Model):
 
 
 class Desk:
-    def __init__(self, path=".local/desk.sqlite", provider="auto", session_limit=None, daily_limit=None):
+    def __init__(self, path=".local/desk.sqlite", provider="auto", session_limit=None, daily_limit=None, account=None):
         if path != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.store = Store(path)
@@ -132,6 +132,7 @@ class Desk:
             provider,
             env("SL_AI_SESSION_MICRO", 1000000) if session_limit is None else session_limit,
             env("SL_AI_DAILY_MICRO", 3000000) if daily_limit is None else daily_limit,
+            account,
         )
         self.ai = Service(self.gateway)
         self.ai.private_history = self.private_history
@@ -463,7 +464,7 @@ class Desk:
         try:
             job = Job(key=key, expected=expected, chat=chat, action=STYLES[style])
             r = self.write(sid, job)
-            if self.gateway.mode == "recorded_example":
+            if self.gateway.mode == "recorded_example" or self.gateway.provider and self.gateway.route("writer")[0] == "none":
                 source = "template"
         except Failure as exc:
             if str(exc) not in FALLBACK:
@@ -490,8 +491,11 @@ class Desk:
         if cached:
             return cached["reply"]
 
+        # With no model for the writer, the plain sentences are the choice and not a failure.
+        plain = g.provider is not None and g.route("writer")[0] == "none"
+
         def call(*args):
-            return g.call(sid, job.key, *args)
+            return template(*args) if plain else g.call(sid, job.key, *args)
 
         try:
             r = phrases.compose(call, w, w.chats[job.chat], self.heard(sid, job.chat, w), job.action, None, self.voice(sid, job.chat))

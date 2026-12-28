@@ -17,7 +17,8 @@ from ..commerce.commands import Command
 from ..commerce.models import Amount, Model, Text
 from ..commerce.proposals import Proposal, validate
 from .assistant import ask
-from .provider import Failure, Gateway, check, configured, digest
+from .guard import same_origin
+from .provider import UNAVAILABLE, Failure, Gateway, check, configured, digest
 from .reader import read
 from .writer import compose
 
@@ -207,6 +208,11 @@ def create_app(
     app.add_middleware(
         TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"]
     )
+    same_origin(app, "/ai/")
+
+    @app.get("/ai/budget")
+    def budget():
+        return {"mode": g.mode, "account": g.account.summary() if g.account else None}
 
     @app.exception_handler(Failure)
     async def failure(_, exc):
@@ -221,7 +227,7 @@ def create_app(
             status_code=429
             if code == "budget_exhausted"
             else 503
-            if code in ("offline", "model_unavailable", "timeout")
+            if code in UNAVAILABLE
             else 409,
         )
 

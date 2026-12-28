@@ -20,7 +20,8 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 from ..commerce.changes import Blocked
 from ..commerce.models import Amount, Change, Condition, ConditionKind, Model, Text
 from ..commerce.wording import Voice
-from ..intelligence.provider import Failure
+from ..intelligence.guard import same_origin
+from ..intelligence.provider import UNAVAILABLE, Failure
 from .service import CUE_TEXT, Added, Cue, Desk, DraftConflict, LineEdit, ManualReading
 
 STATIC = Path(__file__).with_name("static")
@@ -147,6 +148,8 @@ def create_app(path=".local/desk.sqlite", provider="auto", **limits):
         hosts.extend(socket.gethostbyname_ex(socket.gethostname())[2])
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)
 
+    same_origin(app, "/desk/api")
+
     @app.get("/", include_in_schema=False)
     def home():
         return RedirectResponse("/desk/")
@@ -166,7 +169,7 @@ def create_app(path=".local/desk.sqlite", provider="auto", **limits):
     @app.exception_handler(Failure)
     async def failure(_, exc):
         code = str(exc)
-        status = 429 if code == "budget_exhausted" else 503 if code in ("offline", "model_unavailable", "timeout") else 409
+        status = 429 if code == "budget_exhausted" else 503 if code in UNAVAILABLE else 409
         return JSONResponse({"code": code}, status)
 
     @app.exception_handler(Blocked)
@@ -211,7 +214,7 @@ def create_app(path=".local/desk.sqlite", provider="auto", **limits):
         except HTTPException:
             pass
         sid = desk.start()
-        response.set_cookie(COOKIE, sid, httponly=True, samesite="strict", max_age=60 * 60 * 24 * 30, path="/desk")
+        response.set_cookie(COOKIE, sid, httponly=True, samesite="strict", secure=bool(os.getenv("CODEX_PREVIEW_HOST")), max_age=60 * 60 * 24 * 30, path="/desk")
         return desk.view(sid)
 
     @app.get(api + "/view")
@@ -229,6 +232,13 @@ def create_app(path=".local/desk.sqlite", provider="auto", **limits):
 
         n, i, o, cost = desk.q("SELECT count(*),coalesce(sum(inputs),0),coalesce(sum(outputs),0),coalesce(sum(cost),0) FROM ai_usage WHERE s=?", digest(sid))[0]
         return {"calls": n, "input_tokens": i, "output_tokens": o, "charged_or_held_micro_usd": cost, "session_limit": desk.gateway.limits[0]}
+
+    @app.get(api + "/budget")
+    def budget(sid: str | None = Sid):
+        """What this preview may still spend, whatever the session, day or server restart."""
+        session(sid)
+        g = desk.gateway
+        return {"mode": g.mode, "account": g.account.summary() if g.account else None, "session_limit": g.limits[0], "daily_limit": g.limits[1]}
 
     @app.post(api + "/chats")
     def new_chat(x: NewChat, sid: str | None = Sid):
