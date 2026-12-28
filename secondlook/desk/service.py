@@ -55,7 +55,7 @@ STYLES = {"default": "generate", "short": "shorten", "friendly": "friendlier", "
 # Words that usually carry a condition, deadline or cancellation. They never change an order.
 # They only stop a person from waving such a message through by accident.
 CUES = {
-    "condition": r"\b(neu|chi khi|chi lay|mien la|voi dieu kien|khong thi|only|unless|provided|as long as|otherwise)\b",
+    "condition": r"\b(neu|chi khi|chi lay|mien la|voi dieu kien|khong thi|if|only|unless|provided|as long as|otherwise)\b",
     "fee": r"\b(free ?ship\w*|mien phi|khong (them|ton|mat) (phi|ship)|no extra|free (delivery|shipping))\b",
     "deadline": r"\b(truoc (thu|ngay|chu nhat|tet|\d)|kip|cham nhat|before|by (mon|tue|wed|thu|fri|sat|sun|tomorrow|the)|deadline)",
     "cancel": r"\b(huy|cancel\w*|khong lay nua|bo don)\b",
@@ -124,6 +124,7 @@ class Desk:
             env("SL_AI_DAILY_MICRO", 3000000) if daily_limit is None else daily_limit,
         )
         self.ai = Service(self.gateway)
+        self.ai.private_history = self.private_history
         self.ai.context = lambda sid, chat, w: (self.voice(sid, chat), self.heard(sid, chat, w))
         with closing(self.store.connect()) as db:
             db.executescript("""
@@ -310,12 +311,15 @@ class Desk:
             require(m.reply_to_offer is not None and m.reply_to_offer == c.current, "This message does not answer a current offer")
             if held:
                 require(self.pure(held), "They added something new. Apply the change, then send updated terms")
+                require(held["analysis"]["offer_response"] == decision,
+                        "The reading does not support this decision. Ask for a fresh, explicit answer.")
                 questions = held["analysis"]["reading"]["questions"]
             else:
                 questions = []
-            found = [k for k in cues(m.text) if k != "deadline"]
+            found = cues(m.text)
             if decision == "accept" and found and not acknowledge:
                 raise Cue(found)
+            require(decision != "accept" or not found, "Record the possible terms first, or ask for a clear answer to a new offer.")
             w = self.run(sid, chat, {
                 "kind": "response", "attested": True, "questions": questions,
                 "response": {"offer": c.current, "decision": decision, "evidence": quote},
@@ -556,7 +560,9 @@ class Desk:
         with closing(self.store.connect()) as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT draft,draft_rev,draft_after FROM desk_chat WHERE s=? AND chat=?", (s, chat)).fetchone()
-            if row[1] != revision and row[0] != text:
+            if row[0] == text:
+                return {"text": text, "revision": row[1]}
+            if row[1] != revision:
                 db.rollback()
                 raise DraftConflict("This draft was changed in another window")
             after = row[2] if row[0] and text else len(w.chats[chat].messages) if text else None
@@ -572,6 +578,22 @@ class Desk:
         self.q("UPDATE desk_chat SET seen=max(seen,?) WHERE s=? AND chat=?", n, digest(sid), chat)
 
     # ---- private help. Nothing here can write to the order or to the customer.
+    def private_history(self, sid, chat):
+        """Only completed turns from this desk conversation, in display order."""
+        rows = self.q(
+            "SELECT q,body,version FROM desk_private WHERE s=? AND chat=? ORDER BY n DESC LIMIT 16",
+            digest(sid), chat,
+        )
+        history = []
+        for q, body, version in reversed(rows):
+            card = json.loads(body)
+            history.append({
+                "version": version, "question": json.loads(q)["vi"],
+                "answer": {"text": card["text"]["vi"]},
+                "route": card.get("route", {"tools":[]}),
+            })
+        return history
+
     def private(self, sid, chat, question, key, body, version):
         s = digest(sid)
         self.q(
@@ -586,8 +608,11 @@ class Desk:
         require(c.order.lines, "There is no order to try this on")
         if expected is not None:
             require(w.version == expected, "STALE: reload workspace")
-        t = run_trial(w, c, Route(tools=["trial"], trial=change))
-        return self.private(sid, chat, question or both("What if this changes?", "Nếu đổi thế này thì sao?"), key, self.trial_card(sid, chat, w, c, t), w.version)
+        route = Route(tools=["trial"], trial=change)
+        t = run_trial(w, c, route)
+        card = self.trial_card(sid, chat, w, c, t)
+        card["route"] = route.model_dump(mode="json")
+        return self.private(sid, chat, question or both("What if this changes?", "Nếu đổi thế này thì sao?"), key, card, w.version)
 
     def try_transfer(self, sid, chat, line, quantity, color, size, expected, key):
         """'Move 2 from white to black', asked as a question. Uses the real reducer and prices."""
@@ -622,7 +647,11 @@ class Desk:
         fit = sorted(plans, key=lambda p: (len(p["unmet_conditions"]), len(p["drops"]), p["drops"][-1].day))
         from ..commerce.wording import day, joined, lines
 
-        if fit:
+        unresolved = not after.lines or any(reason.startswith("Resolve product") for reason in t["blockers"])
+        if unresolved:
+            delivery = both("Check the product, colour and size before quoting stock or dates.",
+                            "Kiểm tra sản phẩm, màu và size trước khi báo hàng hay ngày giao.")
+        elif fit:
             p = fit[0]
             vi, en = joined([(f"{sum(d.items.values())} {day(d.day)[0]}", f"{sum(d.items.values())} on {day(d.day)[1]}") for d in p["drops"]])
             delivery = both(en + ("" if not p["unmet_conditions"] else ", still misses a condition"), vi + ("" if not p["unmet_conditions"] else ", vẫn chưa đạt điều kiện"))
@@ -638,8 +667,20 @@ class Desk:
         ok = not t["shortages"]
         now = bool(t["actual_shortages"])
         lead = both("That would clear the shortage.", "Như vậy sẽ đủ hàng.") if ok and now else both("Everything would still be on the shelf.", "Hàng vẫn có sẵn đủ.") if ok else both("It would still be short.", "Như vậy vẫn thiếu hàng.")
+        if unresolved:
+            lead = both("This combination hasn’t been verified.", "Chưa xác minh được mẫu này.")
         ask = both(f"Would you like to change the order to {en}?", f"{voice.yes}{you} đổi đơn thành {vi} được không{voice.soft}?")
-        if voice.yes:
+        if unresolved:
+            # Missing sizes can be clarified without promising a particular SKU.
+            known = all(
+                x.product in w.shop.products and x.unit == w.shop.products[x.product].unit
+                and any(v.variant.product == x.product and v.variant.color == x.color
+                        and x.size in (None, v.variant.size) for v in w.shop.stock.values())
+                for x in after.lines
+            )
+            ask = both("Before changing the order, which sizes would you like?",
+                       "Dạ trước khi đổi đơn, mình chọn size nào cho từng màu ạ?") if known and after.lines else None
+        if voice.yes and ask:
             ask["vi"] = ask["vi"].replace(voice.yes, voice.yes.strip() + " ", 1)
         return {
             "text": both(f"{lead['en']} {move['en']}", f"{lead['vi']} {move['vi']}"),
@@ -650,7 +691,7 @@ class Desk:
                 "goods_before": a,
                 "goods_after": b,
                 "delivery": delivery,
-                "ask": ask if after.lines and not any(x.quantity <= 0 for x in after.lines) else None,
+                "ask": ask if (unresolved or ok) and not c.po_conflict and not (c.po and c.po.lines is not None and c.po.lines != after.lines) else None,
             },
             "source": "engine",
         }
@@ -731,7 +772,7 @@ class Desk:
             "text": both(a["text"], a["text"]),
             "basis": [{"label": both("Based on", "Dựa trên"), "value": names.get(k, both(k, k)), "msg": None} for k in a["sources"]],
             "unknown": both("Not known: " + ", ".join(a["missing"]), "Chưa biết: " + ", ".join(a["missing"])) if a["missing"] else None,
-            "trial": card, "source": "ai",
+            "trial": card, "source": "ai", "route": out["route"],
             "proposed": [x for x in out["results"]["trial"]["proposed"]["lines"]] if card else None,
         }, w.version)
 

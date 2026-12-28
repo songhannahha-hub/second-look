@@ -4,6 +4,7 @@ The browser can ask for actions. It cannot send prices, totals, offer wording, s
 other shops, or an approval state. Every write names the version it was based on.
 """
 
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -137,7 +138,7 @@ def create_app(path=".local/desk.sqlite", provider="auto", **limits):
     desk = Desk(path, provider, **limits)
     app = FastAPI(title="Second Look desk", version="6.0", docs_url="/desk/docs", redoc_url=None, openapi_url="/desk/openapi.json")
     app.state.desk = desk
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver", os.getenv("CODEX_PREVIEW_HOST","localhost")])
 
     @app.middleware("http")
     async def headers(request, call_next):

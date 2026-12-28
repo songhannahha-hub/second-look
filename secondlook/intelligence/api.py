@@ -61,6 +61,7 @@ class Review(Request):
 
 class Service:
     def __init__(self, gateway):
+        self.private_history = None
         self.g = gateway
         self.store = gateway.store
         # The desk supplies how the two sides address each other and what was last heard.
@@ -117,6 +118,8 @@ class Service:
                     for x in history
                     if "private" in x
                 ][-16:]
+                if self.private_history is not None:
+                    dialogue = self.private_history(sid, j.chat)
                 result["private"] = ask(call, w, c, j.question, dialogue, latest)
             elif j.action in ("translate", "explain"):
                 check(prev, "no_current_reply")

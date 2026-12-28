@@ -37,7 +37,7 @@ export function ReadStep({ onEdit }: { onEdit: () => void }) {
   const frame = (title: string, body: React.ReactNode, acts: React.ReactNode, note?: string) => <section className="step-c" aria-label={x('Next step', 'Việc tiếp theo')}><h3>{title}</h3>{quote}{body}{note && <p className="mute">{note}</p>}{warn}<div className="acts">{acts}</div>{more}</section>
 
   if (held && !own) switch (held.kind) {
-    case 'accept': return frame(x(`Did ${conv.name} agree to these exact terms?`, `${conv.name} đồng ý đúng các điều khoản này?`), <>{terms}{says}</>, <><Btn v="main" disabled={saving} onClick={() => decide('accept')}>{x('Yes, they agreed', 'Đúng, khách đồng ý')}</Btn>{wrong}</>, x('Only your check of their words records a yes. AI can’t accept for them.', 'Chỉ khi bạn kiểm tra lời khách thì mới ghi là đồng ý. AI không thể đồng ý thay.'))
+    case 'accept': return p.cues.length ? frame(x('Check the attached terms', 'Kiểm tra điều kiện đi kèm'), terms, wrong, x('Record the terms or ask for a clear answer before accepting.', 'Ghi lại điều kiện hoặc hỏi lại khách trước khi xác nhận.')) : frame(x(`Did ${conv.name} agree to these exact terms?`, `${conv.name} đồng ý đúng các điều khoản này?`), <>{terms}{says}</>, <><Btn v="main" disabled={saving} onClick={() => decide('accept')}>{x('Yes, they agreed', 'Đúng, khách đồng ý')}</Btn>{wrong}</>, x('Only your check of their words records a yes. AI can’t accept for them.', 'Chỉ khi bạn kiểm tra lời khách thì mới ghi là đồng ý. AI không thể đồng ý thay.'))
     case 'refuse': return frame(x('They seem to be saying no', 'Có vẻ khách không đồng ý'), says, <><Btn v="main" disabled={saving} onClick={() => decide('refuse')}>{x('Record a no', 'Ghi là không đồng ý')}</Btn>{wrong}</>)
     case 'cancel': return frame(x('They seem to want to cancel', 'Có vẻ khách muốn hủy đơn'), null, <><Btn v="main" disabled={saving} onClick={() => decide('apply')}>{x('Yes, they want to cancel', 'Đúng, khách muốn hủy')}</Btn>{wrong}</>, x('This records their request. You decide what happens next.', 'Thao tác này chỉ ghi yêu cầu. Bạn quyết định bước tiếp theo.'))
     case 'withdraws': return frame(x('They seem to be taking back their yes', 'Có vẻ khách rút lại lời đồng ý'), says, <><Btn v="main" disabled={saving} onClick={() => decide('apply')}>{x('Yes, record that', 'Đúng, ghi lại')}</Btn>{wrong}</>)
@@ -51,7 +51,8 @@ export function ReadStep({ onEdit }: { onEdit: () => void }) {
     <h3>{x('Read this one yourself', 'Bạn tự đọc tin này nhé')}</h3>{quote}<p className="mute">{L(why)}</p>{more}
     {again && <div className="acts"><Btn onClick={() => api.retryRead(conv.id, p.message)}>{x('Try the AI again', 'Thử lại AI')}</Btn></div>}
     {p.answers_offer && terms}
-    {p.answers_offer && <div className="acts"><Btn v="main" disabled={saving} onClick={() => decide('accept')}>{x('They agreed to my exact offer', 'Khách đồng ý đúng đề nghị')}</Btn><Btn disabled={saving} onClick={() => decide('refuse')}>{x('They said no', 'Khách không đồng ý')}</Btn></div>}
+    {p.answers_offer && !!p.cues.length && <p className="mute">{x('Check the conditions below. Ask for a clear answer to the updated offer.', 'Kiểm tra điều kiện bên dưới và hỏi lại khách về đề nghị mới.')}</p>}
+    {p.answers_offer && !held && <div className="acts">{!p.cues.length && <Btn v="main" disabled={saving} onClick={() => decide('accept')}>{x('They agreed to my exact offer', 'Khách đồng ý đúng đề nghị')}</Btn>}<Btn disabled={saving} onClick={() => decide('refuse')}>{x('They said no', 'Khách không đồng ý')}</Btn></div>}
     <ManualForm guard={guard} warn={warn} changed={() => setCue(null)} />
   </section>
 }
