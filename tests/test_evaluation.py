@@ -187,5 +187,5 @@ def test_live_run_is_guarded(data, tmp_path, monkeypatch):
     assert r["stopped"] is None and r["usd"] > 0
     with pytest.raises(SystemExit, match="already claimed"):
         run.live(SimpleNamespace(**args, out=str(tmp_path / "two")), make)
-    r = run.live(SimpleNamespace(**{**args, "cap_usd": 0.7, "only": None, "run_number": 2}, out=str(tmp_path / "three")), make)
-    assert r["stopped"] == "spending cap reached" and r["usd"] <= 0.7
+    r = run.live(SimpleNamespace(**{**args, "cap_usd": 1.5, "only": None, "run_number": 2}, out=str(tmp_path / "three")), make)
+    assert r["stopped"] == "spending cap reached" and r["usd"] <= 1.5

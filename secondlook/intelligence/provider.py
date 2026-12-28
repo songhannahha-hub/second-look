@@ -14,7 +14,9 @@ from pydantic import BaseModel, ValidationError
 
 # Standard global microdollars per million tokens expressed as USD/MTok.
 RATES = {"claude-sonnet-5-6": (2, 10), "claude-sonnet-5-5": (2, 10)}
-OUTPUT = 2400
+# Current Sonnet models always think, and thinking counts toward this limit and is billed as output.
+OUTPUT = 6000
+EFFORT = "low"
 
 
 class Failure(Exception):
@@ -78,7 +80,7 @@ class Claude:
             api_key=key,
             base_url="https://api.anthropic.com",
             max_retries=0,
-            timeout=35.0,
+            timeout=60.0,
             http_client=http,
         )
 
@@ -91,23 +93,47 @@ class Claude:
                 messages=[{"role": "user", "content": data}],
                 service_tier="standard_only",
                 inference_geo="global",
-                output_config={"format": {"type": "json_schema", "schema": schema}},
+                output_config={
+                    "effort": EFFORT,
+                    "format": {"type": "json_schema", "schema": schema},
+                },
             )
         except anthropic.APITimeoutError:
             raise Failure("timeout") from None
         except anthropic.APIError:
             raise Failure("model_unavailable") from None
+        # A reply may open with thinking blocks. They are never stored, shown or parsed.
+        said = [b for b in r.content if b.type not in ("thinking", "redacted_thinking")]
+        check(r.stop_reason != "max_tokens", "output_limit")
         check(
             r.model == self.model
             and r.id
             and r.stop_reason == "end_turn"
-            and len(r.content) == 1
-            and r.content[0].type == "text"
+            and len(said) == 1
+            and said[0].type == "text"
             and not r.usage.cache_creation_input_tokens
             and not r.usage.cache_read_input_tokens,
             "invalid_provider_response",
         )
-        return Usage(r.content[0].text, r.usage.input_tokens, r.usage.output_tokens)
+        return Usage(said[0].text, r.usage.input_tokens, r.usage.output_tokens)
+
+
+def wire_schema(model):
+    """Every field required. Optional fields are limited to 24 per request and slow compilation.
+
+    A field that doesn't apply is sent as null, false or an empty list, which the Pydantic
+    model accepts, so nothing downstream changes.
+    """
+
+    def tighten(x):
+        if isinstance(x, dict):
+            x = {k: tighten(v) for k, v in x.items() if k != "default"}
+            if isinstance(x.get("properties"), dict):
+                x["required"] = list(x["properties"])
+            return x
+        return [tighten(v) for v in x] if isinstance(x, list) else x
+
+    return tighten(anthropic.transform_schema(model))
 
 
 def configured():
@@ -186,7 +212,7 @@ class Gateway:
         s = digest(sid)
         check(self.provider, self.mode)
         p = self.provider
-        schema = anthropic.transform_schema(output)
+        schema = wire_schema(output)
         data = json.dumps(clean(payload), ensure_ascii=False)
         size = len((system + data + json.dumps(schema)).encode()) + 8192
         check(size <= 64000, "context_limit")

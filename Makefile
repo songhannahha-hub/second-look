@@ -1,5 +1,5 @@
 PY = .venv/bin/python
-.PHONY: setup test demo four eval kit-checks mutants live-smoke
+.PHONY: setup test demo desk desk-web desk-check dev-eval four eval kit-checks mutants live-smoke
 
 setup:            ## create .venv with pinned versions
 	python3 -m venv .venv
@@ -8,6 +8,14 @@ test:             ## every offline test, no network or key
 	$(PY) -m pytest
 demo:             ## open http://127.0.0.1:8000
 	$(PY) -m secondlook serve
+desk:             ## the merchant desk, http://127.0.0.1:8012/desk/
+	$(PY) -m uvicorn secondlook.desk.app:create_app --factory --host 127.0.0.1 --port 8012 --no-access-log
+desk-web:         ## rebuild the interface after editing frontend/ (needs Node 22)
+	cd frontend && npm ci && npm run build
+desk-check:       ## click through the desk in Chromium (needs Playwright)
+	python3 scripts/desk_check.py
+dev-eval:         ## offline check of the evaluation adapter. make dev-eval KIT=/path/to/unpacked/kit
+	$(PY) -m evaluation.run check --kit $(KIT)
 four:             ## one conversation, four next steps, in the terminal
 	$(PY) -m secondlook four T02
 kit-checks:       ## the supplied integrity checks and SQL baseline

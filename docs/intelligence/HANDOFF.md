@@ -1,5 +1,7 @@
 # React and TypeScript handoff · local AI API v1
 
+> Round 6A connected React through a separate service. See [the merchant desk](../desk/README.md). The `/ai` API below still works as described.
+
 The prototype remains separate. Treat the server as the only source of order versions, quantities, possible plans, prices, permissions, reservations and approvals. Remove client-side interpretation and planning when connecting it. The API has no send, confirm, reserve, grant, refund or cancellation endpoint. Keep the trusted v1 commands service off the public network.
 
 Use the local OpenAPI document at /openapi.json for request types. [Example JSON](examples.json) captures mock HTTP bodies from an existing version 3 draft. The initial two lines are synthetic setup. No keys or customer records from production are required.

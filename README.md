@@ -14,6 +14,14 @@ The video follows one order through four stock scenarios, traces a decision to t
 
 [Evaluation](docs/TECHNICAL_NOTE.md) · [Architecture](docs/DECISIONS.md) · [Learning guide](docs/LEARNING_GUIDE.md) · [Validation record](PROGRESS.md)
 
+## New: the merchant desk
+
+A living order beside a Vietnamese customer conversation. Each change is stitched to the words that caused it, and nothing can be confirmed until the customer has agreed to the exact terms.
+
+[![An order change stitched to the customer's message](docs/img/desk/desktop-02-change.png)](docs/desk/README.md)
+
+Run `make setup && make desk`, then open http://127.0.0.1:8012/desk/. It works without a key, using prepared examples written by hand. [How it works and its limits](docs/desk/README.md) · [Verification](docs/desk/ROUND_6A.md) · [Evaluation readiness](docs/evaluation/READINESS.md)
+
 ## Try it offline
 
 Use Python 3.12 or 3.13 with venv and Make. The lightweight synthetic dataset and Vietnamese fonts are included. Installation needs package access. The demo needs no API key or login.

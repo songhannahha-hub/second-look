@@ -45,6 +45,7 @@ FALLBACK = {
     "budget_exhausted",
     "invalid_output",
     "invalid_provider_response",
+    "output_limit",
     "invalid_usage",
     "unsupported_claim",
     "context_limit",

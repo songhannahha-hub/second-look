@@ -1,5 +1,19 @@
 # Validation record
 
+## Round 6A: the merchant desk
+
+The React prototype now runs on the real order engine through one local service. Codex's own Round 6A code was never pushed, so it was rebuilt from the verified prototype archive and commit `4749662`.
+
+| | Status |
+|---|---|
+| [Merchant desk](docs/desk/README.md) | Working offline: conversations, replies, conditions, approvals, drafts, private help |
+| [Recovery, changes and test results](docs/desk/ROUND_6A.md) | 283 Python tests, 90 desk checks and 48 original browser checks passed |
+| [Evaluation adapter and live plan](docs/evaluation/READINESS.md) | Checked offline on all 80 development conversations. Not run live |
+| Live AI | **Never called in this round.** Two faults that would have broken it were fixed |
+| Public deployment | Unchanged |
+
+Next: approve and run the five-conversation smoke test, have a native Vietnamese clothing seller read the wording, then record the demo.
+
 ## Public deployment
 
 Render reported a successful deployment of [4406fc8](https://github.com/songhannahha-hub/second-look/commit/4406fc841e3792808568a14cb49fe12a6168d648) to [Second Look](https://second-look-5gdy.onrender.com/). The [public browser check](https://github.com/songhannahha-hub/second-look/actions/runs/50572670019) compared the HTML, JavaScript and CSS against that revision. Chromium opened the desk in two anonymous sessions at desktop and phone widths. It confirmed the offline reader, cookie protections, independent stock holds, all four mobile scenarios and 104 scenario switches across the 26 interactive examples. The displayed application data matched all six recorded Claude reports. The interactive examples are distinct from the 26 test conversations.

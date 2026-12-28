@@ -752,3 +752,64 @@ def test_speed_of_a_view(shop):
 
 def test_scripted_provider_is_labelled_mock():
     assert Scripted.mode == "mock"
+
+
+# ---- the live request shape, checked with a mocked transport
+
+
+def limits(schema):
+    optional = unions = 0
+    banned = set()
+
+    def walk(x):
+        nonlocal optional, unions
+        if isinstance(x, dict):
+            if isinstance(x.get("properties"), dict):
+                optional += len(set(x["properties"]) - set(x.get("required", [])))
+                assert x["additionalProperties"] is False
+            unions += "anyOf" in x or isinstance(x.get("type"), list)
+            banned.update(k for k in x if k in ("minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "maxItems", "oneOf", "default"))
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    walk(schema)
+    return optional, unions, banned
+
+
+def test_schemas_fit_the_documented_limits():
+    from secondlook.intelligence.assistant import Answer, Route
+    from secondlook.intelligence.provider import wire_schema
+    from secondlook.intelligence.reader import Analysis
+    from secondlook.intelligence.writer import Composition
+
+    for model in (Analysis, Composition, Route, Answer):
+        optional, unions, banned = limits(wire_schema(model))
+        assert optional <= 24 and unions <= 16 and not banned, (model.__name__, optional, unions, banned)
+
+
+@pytest.mark.parametrize("stop,ok", [("end_turn", True), ("max_tokens", False)])
+def test_thinking_blocks_are_ignored_and_never_kept(tmp_path, stop, ok):
+    import httpx2
+
+    from secondlook.intelligence.provider import Claude
+
+    text, seen = "alo em", []
+    full = reading(text, 1, intent="report")
+    full["reading"] |= {"operations": [], "total": None, "permission": None, "support": None, "area": None, "released": [], "withdraws": False, "unresolved": False, "settles": [], "questions": [], "preferences": [], "conditions": [], "unread": []}
+    full |= {"carried": []}
+
+    def handler(req):
+        body = json.loads(req.content)
+        seen.append(body)
+        content = [{"type": "thinking", "thinking": "PRIVATE THOUGHT", "signature": "s"}, {"type": "text", "text": json.dumps(full, ensure_ascii=False)}]
+        return httpx2.Response(200, json={"id": "msg_1", "type": "message", "role": "assistant", "model": "claude-sonnet-5-6", "stop_reason": stop, "stop_sequence": None, "content": content, "usage": {"input_tokens": 900, "output_tokens": 400}})
+
+    d = Shop(tmp_path / "db", Claude("claude-sonnet-5-6", "offline-test", httpx2.Client(transport=httpx2.MockTransport(handler))))
+    r = d.say(text, read=200 if ok else 409)
+    assert (r.get("applied") is True) if ok else r["code"] == "output_limit"
+    assert seen[0]["output_config"]["effort"] == "low" and "thinking" not in seen[0] and seen[0]["max_tokens"] >= 4000
+    assert not {"temperature", "top_p", "top_k", "tool_choice"} & seen[0].keys()
+    assert "PRIVATE THOUGHT" not in "".join(map(str, sqlite3.connect(tmp_path / "db").iterdump()))

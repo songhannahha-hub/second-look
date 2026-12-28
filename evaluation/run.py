@@ -24,7 +24,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CRITICAL_STOP = 3
 ERROR_STOP = 5
-EVENT_RESERVE = 4 * 152_000  # micro-USD: four calls at the gateway's worst case
+EVENT_RESERVE = 4 * 188_000  # micro-USD: four calls at the gateway's worst case
+THINKING = (150, 1200)  # assumed tokens per call at low effort. The smoke test replaces this guess
 
 
 def kit_files(kit):
@@ -217,7 +218,8 @@ def plan(args, quiet=False):
     # Vietnamese JSON varies between roughly 2.5 and 4 bytes per token. Both ends are shown.
     low, high = total / 4, total / 2.5
     typical = {"reader": 450, "writer": 80, "planner": 120, "assistant": 180}
-    out_low = sum(r["calls"] * typical[k] for k, r in by.items())
+    answer = sum(r["calls"] * typical[k] for k, r in by.items())
+    out_low, out_high = answer + calls * THINKING[0], answer * 2 + calls * THINKING[1]
     usd = lambda i, o: (i * inp + o * out_rate) / 1e6  # noqa: E731
     p = {
         "sends": "nothing. This is an estimate",
@@ -225,8 +227,9 @@ def plan(args, quiet=False):
         "inputs_sha256": manifest["sha256"]["development_inputs.jsonl"],
         "conversations": len(inputs), "calls_per_run": calls, "by_role": by,
         "input_tokens_per_run": [round(low), round(high)],
-        "output_tokens_per_run": [out_low, out_low * 2],
-        "usd_per_run": [round(usd(low, out_low), 2), round(usd(high, out_low * 2), 2)],
+        "output_tokens_per_run": [out_low, out_high],
+        "output_note": "includes an assumed 150 to 1,200 thinking tokens per call",
+        "usd_per_run": [round(usd(low, out_low), 2), round(usd(high, out_high), 2)],
         "usd_per_run_if_every_reply_hits_the_limit": round(usd(high, calls * OUTPUT), 2),
         "prices_usd_per_million": {"input": inp, "output": out_rate, "note": "from provider.RATES. Confirm before spending"},
         "stop_after": {"spend_usd": "--cap-usd", "failed_calls_in_a_row": ERROR_STOP, "critical_failures": f"reported live, stops at {CRITICAL_STOP} unlocked confirmations"},
