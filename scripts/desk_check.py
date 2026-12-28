@@ -143,6 +143,9 @@ def story(d, shots=None):
     ok("only 6 white are on the shelf, so 2 are short", v["short"][0]["short"] == 2)
     if d.wide:
         ok("the message is stitched to both lines", d.page.locator(".thread .st").count() == 2)
+    expect(d.page.locator(".m.customer").last).to_be_in_viewport()
+    ok("latest change stays in the chat viewport beside the reply",
+       d.page.locator(".msgs").evaluate("el => el.scrollHeight - el.clientHeight - el.scrollTop < 4"))
     snap("02-change")
     d.send()
     d.next()

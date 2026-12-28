@@ -9,11 +9,11 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 export function Conversation({ onBack, strip, onAsk }: { onBack?: () => void; strip?: React.ReactNode; onAsk?: () => void }) {
   const { conv, api, focusMsg, job, lang, tr, view } = useDesk(), x = useX()
   const foreign = conv.voice.language !== lang, showTr = foreign && tr
-  const box = useRef<HTMLDivElement>(null), stick = useRef(true), top = useRef(0), [below, setBelow] = useState(false)
+  const box = useRef<HTMLDivElement>(null), stick = useRef(true), top = useRef(0), navigating = useRef(false), [below, setBelow] = useState(false)
   const n = conv.events.length
   const toEnd = (smooth = true) => box.current?.scrollTo({ top: box.current.scrollHeight, behavior: smooth && !calm() ? 'smooth' : 'auto' })
   useLayoutEffect(() => { stick.current = true; setBelow(false); toEnd(false) }, [conv.id])
-  useEffect(() => { const last = conv.events[n - 1]; if (stick.current || (last?.type === 'message' && last.from === 'merchant')) toEnd(); else setBelow(true) }, [n])
+  useLayoutEffect(() => { navigating.current = false; const last = conv.events[n - 1]; if (stick.current || (last?.type === 'message' && last.from === 'merchant')) toEnd(); else setBelow(true) }, [n])
   useEffect(() => { const el = box.current; if (!el) return; const ro = new ResizeObserver(() => { if (stick.current) toEnd(false) }); ro.observe(el); if (el.firstElementChild) ro.observe(el.firstElementChild); return () => ro.disconnect() }, [conv.id])
   useEffect(() => {
     if (!focusMsg?.ids.length || focusMsg.auto) return
@@ -33,7 +33,9 @@ export function Conversation({ onBack, strip, onAsk }: { onBack?: () => void; st
       </header>
       {strip}
       <div className="msgs-w">
-        <div className="msgs" ref={box} tabIndex={0} role="log" aria-label={x('Messages', 'Tin nhắn')} onScroll={(e) => { const t = e.currentTarget, end = t.scrollHeight - t.scrollTop - t.clientHeight < 60; if (end) { stick.current = true; setBelow(false) } else if (t.scrollTop < top.current - 2) stick.current = false; top.current = t.scrollTop }}>
+        <div className="msgs" ref={box} tabIndex={0} role="log" aria-label={x('Messages', 'Tin nhắn')} onWheel={() => { navigating.current = true }} onTouchMove={() => { navigating.current = true }}
+          onPointerDown={() => { navigating.current = true }} onKeyDown={() => { navigating.current = true }}
+          onScroll={(e) => { const t = e.currentTarget, end = t.scrollHeight - t.scrollTop - t.clientHeight < 60; if (end) { stick.current = true; navigating.current = false; setBelow(false) } else if (navigating.current && t.scrollTop < top.current - 2) stick.current = false; top.current = t.scrollTop }}>
           <div className="msgs-in">
             {!n && <div className="none"><p>{x(`${conv.name} hasn’t written yet.`, `${conv.name} chưa nhắn gì.`)}</p><p>{x('Use the demo bar at the bottom of the screen to write as this customer.', 'Dùng thanh demo ở cuối màn hình để nhắn thay khách.')}</p></div>}
             {conv.events.map((e) => {

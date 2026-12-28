@@ -90,7 +90,7 @@ mark { background: linear-gradient(transparent 8%, var(--marker) 8% 92%, transpa
 .chat-t { min-width: 0 } .chat-t h1 { font-size: var(--t-l); font-variation-settings: var(--flare); overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .chat-t p { font-size: var(--t-s); color: var(--ink-2); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .chat-h .tr { font-weight: 500; color: var(--ink-2) }
 .msgs-w { position: relative; flex: 1 0 96px; min-height: 96px }
-.msgs { height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable }
+.msgs { overflow-anchor: none; height: 100%; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable }
 .msgs:focus-visible { outline-offset: -3px }
 .msgs-in { min-height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--s5) var(--s6) var(--s4); max-width: 860px; margin: 0 auto }
 .jump { position: absolute; left: 50%; bottom: 10px; translate: -50% 0; background: var(--ink); color: #fff; border-radius: 20px; box-shadow: none }@media (hover: hover) { .jump:hover { background: var(--ink-2) } }
@@ -201,7 +201,7 @@ select, .form input, .form textarea, .by input, .demo-s textarea { width: 100%; 
 /* ---- phone */
 .phone .chat-h { min-height: 56px; padding-right: var(--s3) } .phone .msgs-in { padding-inline: var(--s4) } .phone .m { max-width: 86% } .phone .dock { padding-inline: var(--s3); padding-bottom: var(--s2) }
 .phone .inbox { border: 0 } .phone .avatar { display: grid } .phone .chat-h .avatar { display: none } .phone .chat-h .tr { font-size: var(--t-s); padding-inline: 4px; white-space: normal; text-align: right; line-height: 1.2 }
-.phone .ghost { width: 100%; margin-bottom: var(--s2) } .phone .g-a { gap: 4px } .phone .ghost { position: relative } .phone .why { position: absolute; top: -1px; right: 6px; font-size: var(--t-s); min-height: 40px } .phone .g-a .btn-text { padding-inline: 5px } .phone .hello { font-size: var(--t-s); padding-left: var(--s4) } .phone .demo { padding-inline: var(--s4) var(--s3); gap: var(--s2) }
+.phone .ghost .g-s { max-height: max(68px, 14dvh) } .phone .ghost { width: 100%; margin-bottom: var(--s2) } .phone .g-a { gap: 4px } .phone .ghost { position: relative } .phone .why { position: absolute; top: -1px; right: 6px; font-size: var(--t-s); min-height: 40px } .phone .g-a .btn-text { padding-inline: 5px } .phone .hello { font-size: var(--t-s); padding-left: var(--s4) } .phone .demo { padding-inline: var(--s4) var(--s3); gap: var(--s2) }
 .strip { display: flex; align-items: center; gap: var(--s2); width: 100%; min-height: 48px; padding: 5px var(--s3) 5px var(--s4); border-bottom: 1px solid var(--line); background: var(--canvas); font-size: 14px } .strip-n { flex: 1; min-width: 0; display: grid; line-height: 1.35 } .strip-n > span { font-size: var(--t-s); color: var(--ink-2) } .strip-s { color: var(--ink-2); text-align: right } .strip-s.on { color: var(--bottle); font-weight: 650 }
 @media (max-width: 767px) {
   select, input, textarea { font-size: 16px !important }
@@ -210,3 +210,8 @@ select, .form input, .form textarea, .by input, .demo-s textarea { width: 100%; 
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; scroll-behavior: auto !important } }
 @media (forced-colors: active) { mark { outline: 1px solid } .swatch i { forced-color-adjust: none } }
+
+@media (max-height: 740px) {
+  .phone .m.customer { max-width: 97% }
+  .phone .tag, .phone .tag button:first-child:not(.u) { column-gap: 8px }
+}

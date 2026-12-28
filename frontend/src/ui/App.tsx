@@ -38,7 +38,7 @@ function Desk() {
   const showInbox = !slim && (!phone || screen === 'inbox'), showChat = !phone || screen === 'chat'
   return (
     <div className={`app ${phone ? 'phone' : ''} ${rail ? 'is-rail' : ''} ${slim ? 'slim' : ''}`}>
-      {!seen && <aside className="hello" aria-label={x('About this demo', 'Về bản demo')}><p>{x('You run Nhà Sợi, a fictional clothing shop, and Anh Tuấn just messaged. Nothing is really sent.', 'Bạn là chủ Nhà Sợi, một shop quần áo hư cấu, và Anh Tuấn vừa nhắn. Không có gì được gửi thật.')} <button type="button" onClick={() => setSheet('about')}>{x('What’s real here?', 'Phần nào là thật?')}</button></p><Btn v="icon" aria-label={x('Dismiss', 'Đóng')} onClick={api.seen}><Icon n="close" s={18} /></Btn></aside>}
+      {!seen && <aside className="hello" aria-label={x('About this demo', 'Về bản demo')}><p>{phone ? x('Fictional shop · Nothing is sent.', 'Shop hư cấu · Không gửi tin thật.') : x('You run Nhà Sợi, a fictional clothing shop, and Anh Tuấn just messaged. Nothing is really sent.', 'Bạn là chủ Nhà Sợi, một shop quần áo hư cấu, và Anh Tuấn vừa nhắn. Không có gì được gửi thật.')} <button type="button" onClick={() => setSheet('about')}>{x('What’s real here?', 'Phần nào là thật?')}</button></p><Btn v="icon" aria-label={x('Dismiss', 'Đóng')} onClick={api.seen}><Icon n="close" s={18} /></Btn></aside>}
       <div className="cols">
         {showInbox && (phone ? <main className="only"><h1 className="sr">{x('Conversations', 'Hội thoại')}</h1>{inbox()}</main> : inbox())}
         {showChat && <Conversation onBack={phone ? () => setScreen('inbox') : slim ? () => setSheet('inbox') : undefined} onAsk={phone ? () => setSheet('ask') : undefined} strip={phone ? <Strip onOpen={() => setSheet('order')} /> : undefined} />}
